@@ -1,0 +1,12 @@
+{
+  "indicator": "SE.PRE.ENRR",
+  "name": "School enrollment, preprimary (% gross)",
+  "source_id": "2",
+  "source": "World Development Indicators",
+  "source_note": "Gross enrollment ratio is the ratio of total enrollment, regardless of age, to the population of the age group that officially corresponds to the level of education shown. Preprimary education refers to programs at the initial stage of organized instruction, designed primarily to introduce very young children to a school-type environment and to provide a bridge between home and school.",
+  "source_organization": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://uis.unesco.org/bdds, publisher: UNESCO Institute for Statistics (UIS)",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SE.PRE.ENRR?format=json&per_page=30000&date=1990%3A2024&source=2",
+  "downloaded_utc": "2026-11-28T22:51:47+00:00",
+  "rows": 9310,
+  "non_null": 5589
+}

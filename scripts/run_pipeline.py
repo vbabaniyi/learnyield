@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STEPS = ["m01_dataset_intelligence.py", "m02_forensics.py", "m03_feasibility_sweep.py", "m04_build.py", "m05_eda.py"]
+STEPS = ["m01_dataset_intelligence.py", "m02_forensics.py", "m03_feasibility_sweep.py", "m04_build.py", "m05_eda.py", "m06_statistics.py"]
 if "--download" in sys.argv:
     STEPS.insert(0, "m02_download_external.py")
 for s in STEPS:

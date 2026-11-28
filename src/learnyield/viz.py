@@ -155,8 +155,8 @@ def fig_lays_change(ch: pd.DataFrame) -> go.Figure:
     fig.update_xaxes(title="Change in learning-adjusted years of school, 2017 → 2020")
     fig.update_yaxes(title="Countries")
     med = ch.change.median()
-    return style(fig, f"Learning barely moved: the median country gained {med:+.2f} learning-adjusted years in three years",
-                 f"Countries with real 2017 and 2020 values (n={len(ch)}). The 20 countries whose 2020 value repeats 2018 are excluded", legend=False)
+    return style(fig, f"No detectable progress in learning: the median country changed by {med:+.2f} learning-adjusted years, 2017–2020",
+                 f"Countries with real 2017 and 2020 values (n={len(ch)}); 47% improved. Median 95% CI −0.16 to +0.06; Wilcoxon p = 0.11. The 20 carried-forward countries are excluded", legend=False)
 
 
 # ---------------------------------------------------------------------------------------------

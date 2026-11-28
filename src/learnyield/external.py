@@ -27,6 +27,7 @@ INDICATORS = {
     "SE.XPD.SECO.PC.ZS": "Government expenditure per student, secondary (% of GDP per capita)",
     "NY.GDP.PCAP.CD": "GDP per capita (current US$), converts % of GDP per capita into US$",
     "SE.PRM.UNER": "Children out of school, primary (UIS via WDI), Nigeria primary-age estimate",
+    "SE.PRE.ENRR": "Pre-primary gross enrolment ratio (sensitivity: share of the enrolment leak at ages 4-5)",
 }
 
 

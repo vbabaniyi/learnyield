@@ -11,7 +11,7 @@ Status: TODO / IN PROGRESS / DONE / N/A. Evidence lives in `reports/`, `artifact
 | 3 | Research question discovery (critic review) | Yes | DONE (v1 flagship rejected by critic, v2 adopted) | 10 or more candidate questions scored; flagship plus 2–3 supporting; differentiation matrix; scientific-critic review resolved |
 | 4 | Harmonisation and analytical tables | Yes | DONE | `data/processed/country_panel.parquet` and `country_latest.parquet` built by a tested pipeline; transformation ledger |
 | 5 | Discovery EDA: brief analyses A–E ★ | Yes | DONE | Each of the 10 analyses in brief §5 has a number, a labelled chart and a footer; insight register |
-| 6 | Statistical investigation | Yes | TODO | Bootstrap CIs for headline numbers; associations tested with stated n; null results reported |
+| 6 | Statistical investigation | Yes | DONE | Bootstrap CIs for headline numbers; associations tested with stated n; null results reported |
 | 7 | Predictive baseline | Light | TODO | Baseline for LAYS from enrolment and spending, with country-level holdout CV |
 | 8 | ML benchmarking | Light | TODO | One regularised linear model and one tree model vs baseline; reported only if it clearly beats the baseline (brief §9.4) |
 | 9 | Feature ablation / information value | Light | TODO | Does adding spending improve LAYS prediction over enrolment alone? |
