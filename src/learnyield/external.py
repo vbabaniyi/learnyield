@@ -14,6 +14,7 @@ import requests
 from .paths import EXTERNAL
 
 API = "https://api.worldbank.org/v2"
+WB_TO_OWID = {"XKX": "OWID_KOS"}  # Kosovo: World Bank code -> OWID code used in the supplied files
 HEADERS = {"User-Agent": "learnyield-research-script/0.1"}
 
 # code -> purpose (brief.md section 6; codes verified against the API on 2026-11-28)
@@ -71,6 +72,7 @@ def fetch(code: str, force: bool = False, date: str = "1990:2024") -> pd.DataFra
 def load(code: str) -> pd.DataFrame:
     """Country rows only (ISO3 present; WB aggregates have ISO3-like codes but are filtered via region metadata)."""
     df = pd.read_csv(EXTERNAL / f"wb_{code}.csv")
+    df["code"] = df["code"].replace(WB_TO_OWID)
     agg = set(json.loads((EXTERNAL / "wb_aggregates.json").read_text()))
     return df[df.code.notna() & ~df.code.isin(agg)].dropna(subset=["value"])
 
@@ -91,7 +93,7 @@ def fetch_country_meta(force: bool = False) -> pd.DataFrame:
     """ISO3 -> World Bank region and income group (for income-group comparisons and regional sums)."""
     out = EXTERNAL / "wb_countries.csv"
     if out.exists() and not force:
-        return pd.read_csv(out)
+        return pd.read_csv(out).replace({"code": WB_TO_OWID})
     r = requests.get(f"{API}/country", params={"format": "json", "per_page": 400}, headers=HEADERS, timeout=60)
     r.raise_for_status()
     rows = [{"code": c["id"], "entity": c["name"], "region": c["region"]["value"].strip(), "income": c["incomeLevel"]["value"].strip()}

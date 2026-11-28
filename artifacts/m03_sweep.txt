@@ -1,0 +1,21 @@
+n 172
+                       eys   lays  lost  waste
+income                                        
+High income          13.39  10.72  2.67   0.20
+Low income            7.34   4.34  2.87   0.44
+Lower middle income  10.16   6.13  3.83   0.39
+Upper middle income  12.35   8.10  4.04   0.34
+corr eys-lays 0.924  corr eys-waste -0.686
+underperf (most negative LAYS resid): {'GHA': {'eys': 12.12, 'lays': 5.96, 'res': -2.67}, 'PHL': {'eys': 12.95, 'lays': 7.49, 'res': -1.95}, 'GUY': {'eys': 12.2, 'lays': 6.76, 'res': -1.95}, 'DOM': {'eys': 11.87, 'lays': 6.56, 'res': -1.83}, 'HTI': {'eys': 11.38, 'lays': 6.15, 'res': -1.75}, 'NGA': {'eys': 10.19, 'lays': 5.04, 'res': -1.7}, 'NPL': {'eys': 12.25, 'lays': 7.23, 'res': -1.53}, 'WSM': {'eys': 12.24, 'lays': 7.25, 'res': -1.5}}
+overperf: {'SGP': {'eys': 13.92, 'lays': 12.81, 'res': 2.42}, 'MAC': {'eys': 12.9, 'lays': 11.57, 'res': 2.18}, 'HKG': {'eys': 13.54, 'lays': 11.89, 'res': 1.87}, 'EST': {'eys': 13.48, 'lays': 11.72, 'res': 1.75}, 'JPN': {'eys': 13.64, 'lays': 11.74, 'res': 1.62}, 'KOR': {'eys': 13.59, 'lays': 11.68, 'res': 1.61}}
+n 134
+{'Intercept': -3.673, 'np.log(gdp)': 0.955, 'np.log(spend_usd)': 0.479} {'Intercept': 0.0652, 'np.log(gdp)': 0.135, 'np.log(spend_usd)': 0.374} R2 0.798
+gdp-only R2 0.788
+{'High income': 1213.0, 'Low income': 26.0, 'Lower middle income': 76.0, 'Upper middle income': 293.0}
+pri n 153 girls lag(<0.97) 22 boys lag(>1.03) 13 median 0.999
+sec n 166 girls lag(<0.97) 32 boys lag(>1.03) 66 median 1.018
+ter n 180 girls lag(<0.97) 46 boys lag(>1.03) 127 median 1.226
+sec girls lag & ter women lead 7 of 155
+OOS girls majority(>0.55) 17 boys majority(<0.45) 51 n 140
+school-age pri pop growth 2010-20 median 0.119 top {'QAT': 0.82, 'TKM': 0.78, 'KAZ': 0.71, 'ARM': 0.65, 'MNG': 0.53, 'KWT': 0.53}
+NGA {'lays': 5.0383425, 'eys': 10.1899995803833, 'lost': 5.151657080383301, 'waste': 0.505560087588298, 'income': 'Lower middle income', 'region': 'Sub-Saharan Africa', 'res': -1.7001386727430026}

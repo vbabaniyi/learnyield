@@ -22,3 +22,5 @@
 | D018 | 2026-11-28 | Lost learning years = HCI EYS − LAYS for the same HCI wave (latest: 2020, carried forward for 80 countries); never as a trend | Supplied LAYS identical to HCI | METHOD |
 | D019 | 2026-11-28 | Legacy 8-country South Asia definition used to reconcile with the supplied "South Asia (WB)" aggregate | WB reclassified AFG and PAK | DATA |
 | D020 | 2026-11-28 | Candidate flagship: "the data goes dark where the children are". Only 28% (≥2015) / 62% (≥2010) of the 2019 World OOS total is backed by recent country figures; South Asia 0.9% with 2015 | forensics `oos_visibility` | FINDING (exploratory) |
+| D021 | 2026-11-28 | The project agents in .claude/agents/ load only at session start, so in this session the critic and verifier run as general-purpose agents given the same instructions verbatim | Agent type 'source-verifier' not found mid-session | TECH |
+| D022 | 2026-11-28 | Full-profile set is 94 countries (same-year drop-off pairs), superseding the 103 in D012 | build.py T20 | DATA |
