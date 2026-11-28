@@ -1,0 +1,12 @@
+{
+  "indicator": "SE.XPD.SECO.PC.ZS",
+  "name": "Government expenditure per student, secondary (% of GDP per capita)",
+  "source_id": "2",
+  "source": "World Development Indicators",
+  "source_note": "Government expenditure per student is the average general government expenditure (current, capital, and transfers) per student in the given level of education, expressed as a percentage of GDP per capita.",
+  "source_organization": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://uis.unesco.org/bdds, publisher: UNESCO Institute for Statistics (UIS)",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SE.XPD.SECO.PC.ZS?format=json&per_page=30000&date=1990%3A2024&source=2",
+  "downloaded_utc": "2026-11-28T22:22:08+00:00",
+  "rows": 9310,
+  "non_null": 1677
+}

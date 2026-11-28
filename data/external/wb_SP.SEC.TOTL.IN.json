@@ -1,0 +1,12 @@
+{
+  "indicator": "SP.SEC.TOTL.IN",
+  "name": "School age population, secondary education, both sexes (number)",
+  "source_id": "12",
+  "source": "Education Statistics",
+  "source_note": "Population of the age-group theoretically corresponding to secondary education as indicated by theoretical entrance age and duration.",
+  "source_organization": "UNESCO Institute for Statistics",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SP.SEC.TOTL.IN?format=json&per_page=30000&date=1990%3A2024&source=12",
+  "downloaded_utc": "2026-11-28T22:21:53+00:00",
+  "rows": 9520,
+  "non_null": 7627
+}

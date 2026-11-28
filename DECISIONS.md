@@ -15,3 +15,10 @@
 | D011 | 2026-11-28 | data/raw protected by the OS read-only flag (primary) plus `Edit(/data/raw/**)` deny | The docs say deny rules don't cover subprocess writes | TECH |
 | D012 | 2026-11-28 | The brief's "104" reproduces under: OOS ≥2015, LAYS 2020, secondary ≥2015, no-edu 2020. The typology uses a 103-country full-profile set (OOS, pri and sec ≥2010, LAYS, no-edu 2020); every comparison states its n | m01 script output | DATA |
 | D013 | 2026-11-28 | Paradigm: descriptive/diagnostic, clustering typology, transparent ranking index, scenario impact ranges; light LAYS prediction only if it beats baseline | Manifest; no target, observational data | METHOD |
+| D014 | 2026-11-28 | School-age population codes corrected to SP.PRM.TOTL.IN / SP.SEC.TOTL.IN | The brief's SP.PRM.TOTL / SP.SEC.TOTL are invalid in the WB API (checked 2026-11-28) | DATA (brief corrected) |
+| D015 | 2026-11-28 | Pakistan is not a "better-covered" peer: no OOS rows. Kept as a peer for LAYS, no-edu and parity only | Coverage CSV | DATA (brief corrected) |
+| D016 | 2026-11-28 | Nigeria spending waste is not computed: no WDI spending-per-student data. Shown as a data gap, not estimated | WDI API returned no NGA values | DATA |
+| D017 | 2026-11-28 | Drop-off uses same-year primary/secondary NER pairs only | Only 80/187 countries share a latest year | METHOD |
+| D018 | 2026-11-28 | Lost learning years = HCI EYS − LAYS for the same HCI wave (latest: 2020, carried forward for 80 countries); never as a trend | Supplied LAYS identical to HCI | METHOD |
+| D019 | 2026-11-28 | Legacy 8-country South Asia definition used to reconcile with the supplied "South Asia (WB)" aggregate | WB reclassified AFG and PAK | DATA |
+| D020 | 2026-11-28 | Candidate flagship: "the data goes dark where the children are". Only 28% (≥2015) / 62% (≥2010) of the 2019 World OOS total is backed by recent country figures; South Asia 0.9% with 2015 | forensics `oos_visibility` | FINDING (exploratory) |

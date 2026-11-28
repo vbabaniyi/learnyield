@@ -1,0 +1,12 @@
+{
+  "indicator": "HD.HCI.LAYS",
+  "name": "Learning-Adjusted Years of School",
+  "source_id": "63",
+  "source": "Human Capital Index",
+  "source_note": "Learning-adjusted years of school are calculated by multiplying the estimates of expected years of school by the ratio of most recent harmonized test scores to 625.",
+  "source_organization": "World Bank staff calculation based on methodology in Filmer et al. (2018).  http://documents.worldbank.org/curated/en/243261538075151093/Learning-Adjusted-Years-of-Schooling-LAYS-Defining-A-New-Macro-Measure-of-Education",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/HD.HCI.LAYS?format=json&per_page=30000&date=1990%3A2024&source=63",
+  "downloaded_utc": "2026-11-28T22:22:00+00:00",
+  "rows": 2387,
+  "non_null": 601
+}

@@ -1,0 +1,559 @@
+{
+ "oos_rate_join": {
+  "oos_country_rows": 2024,
+  "with_pop": 1924,
+  "rate_gt_1": 0,
+  "rate_max": 0.821,
+  "rate_median": 0.087
+ },
+ "oos_rate_gt_0.6_from2010": [
+  {
+   "code": "BFA",
+   "year": 2010,
+   "oos": 2635197.0,
+   "pop_school": 5080955.0,
+   "rate": 0.519
+  },
+  {
+   "code": "CAF",
+   "year": 2011,
+   "oos": 742657.0,
+   "pop_school": 1454542.0,
+   "rate": 0.511
+  },
+  {
+   "code": "TCD",
+   "year": 2017,
+   "oos": 2603017.0,
+   "pop_school": 5074854.0,
+   "rate": 0.513
+  },
+  {
+   "code": "MLI",
+   "year": 2018,
+   "oos": 2954880.0,
+   "pop_school": 5827261.0,
+   "rate": 0.507
+  },
+  {
+   "code": "NER",
+   "year": 2010,
+   "oos": 3220507.0,
+   "pop_school": 5104502.0,
+   "rate": 0.631
+  },
+  {
+   "code": "NER",
+   "year": 2011,
+   "oos": 3231421.0,
+   "pop_school": 5337825.0,
+   "rate": 0.605
+  },
+  {
+   "code": "NER",
+   "year": 2014,
+   "oos": 3492873.0,
+   "pop_school": 6102117.0,
+   "rate": 0.572
+  },
+  {
+   "code": "NER",
+   "year": 2015,
+   "oos": 3546027.0,
+   "pop_school": 6378288.0,
+   "rate": 0.556
+  },
+  {
+   "code": "NER",
+   "year": 2017,
+   "oos": 3615014.0,
+   "pop_school": 6947237.0,
+   "rate": 0.52
+  },
+  {
+   "code": "SSD",
+   "year": 2011,
+   "oos": 1644264.0,
+   "pop_school": 2994079.0,
+   "rate": 0.549
+  },
+  {
+   "code": "SSD",
+   "year": 2015,
+   "oos": 2003570.0,
+   "pop_school": 3236026.0,
+   "rate": 0.619
+  }
+ ],
+ "oos_jumps_x2_consecutive": {
+  "n": 6,
+  "examples": [
+   {
+    "code": "CRI",
+    "year": 2018,
+    "prev": 54988.0,
+    "oos": 22837.0,
+    "jump": 0.42
+   },
+   {
+    "code": "FRA",
+    "year": 2005,
+    "prev": 596254.0,
+    "oos": 199023.0,
+    "jump": 0.33
+   },
+   {
+    "code": "GBR",
+    "year": 2014,
+    "prev": 263468.0,
+    "oos": 99585.0,
+    "jump": 0.38
+   },
+   {
+    "code": "GBR",
+    "year": 2017,
+    "prev": 60261.0,
+    "oos": 131319.0,
+    "jump": 2.18
+   },
+   {
+    "code": "KOR",
+    "year": 2015,
+    "prev": 196898.0,
+    "oos": 89902.0,
+    "jump": 0.46
+   },
+   {
+    "code": "SYR",
+    "year": 2013,
+    "prev": 864827.0,
+    "oos": 2233645.0,
+    "jump": 2.58
+   }
+  ]
+ },
+ "oos_latest_year_distribution": {
+  "1976": 1,
+  "1980": 1,
+  "1984": 1,
+  "1994": 1,
+  "2000": 1,
+  "2002": 1,
+  "2003": 1,
+  "2004": 1,
+  "2005": 2,
+  "2006": 2,
+  "2007": 3,
+  "2008": 1,
+  "2009": 3,
+  "2010": 4,
+  "2011": 5,
+  "2012": 4,
+  "2013": 5,
+  "2014": 4,
+  "2015": 14,
+  "2016": 6,
+  "2017": 11,
+  "2018": 65,
+  "2019": 43
+ },
+ "oos_girls_share_latest": {
+  "count": 180.0,
+  "mean": 0.472,
+  "std": 0.107,
+  "min": 0.063,
+  "25%": 0.422,
+  "50%": 0.477,
+  "75%": 0.526,
+  "max": 0.933
+ },
+ "lays_owid_vs_hci": {
+  "2010": {
+   "n": 103,
+   "max_abs_diff": 0.0
+  },
+  "2017": {
+   "n": 156,
+   "max_abs_diff": 0.0
+  },
+  "2018": {
+   "n": 166,
+   "max_abs_diff": 0.0
+  },
+  "2020": {
+   "n": 172,
+   "max_abs_diff": 0.0
+  }
+ },
+ "eys_carried_forward_2020": {
+  "n": 80,
+  "same_as_lays_cf": 20,
+  "lays_cf_only": [],
+  "eys_cf_only": [
+   "ARE",
+   "ARG",
+   "AUS",
+   "AUT",
+   "BEL",
+   "BGR",
+   "BRA",
+   "BTN",
+   "CAF",
+   "CAN",
+   "CHE",
+   "CHL",
+   "CZE",
+   "DEU",
+   "DMA",
+   "DNK",
+   "ESP",
+   "EST",
+   "ETH",
+   "FIN",
+   "FJI",
+   "FRA",
+   "FSM",
+   "GBR",
+   "GRC",
+   "HRV",
+   "HUN",
+   "IRL",
+   "ISL",
+   "ISR",
+   "ITA",
+   "JPN",
+   "KIR",
+   "KNA",
+   "KOR",
+   "LBN",
+   "LTU",
+   "LUX",
+   "LVA",
+   "MEX",
+   "MLT",
+   "MYS",
+   "NLD",
+   "NOR",
+   "NZL",
+   "PAN",
+   "PLW",
+   "PNG",
+   "POL",
+   "PRT",
+   "RUS",
+   "SGP",
+   "SVK",
+   "SVN",
+   "SWE",
+   "TJK",
+   "TON",
+   "TUR",
+   "USA",
+   "VUT"
+  ]
+ },
+ "eys_years": {
+  "2010": 119,
+  "2017": 156,
+  "2018": 172,
+  "2020": 172
+ },
+ "lost_years_negative": 0,
+ "lays_change_2017_2018_real": {
+  "n": 157,
+  "mean": 0.038,
+  "abs_gt_1": 5
+ },
+ "nga_lays": {
+  "2010": NaN,
+  "2017": 4.25,
+  "2018": 5.0383425,
+  "2020": 5.0383425
+ },
+ "pri_ner_quality": {
+  "rows": 1665,
+  "eq_100": 0,
+  "zeros": 0,
+  "max": 99.97004
+ },
+ "sec_ner_quality": {
+  "rows": 1856,
+  "eq_100": 19,
+  "zeros": 0,
+  "max": 100.0
+ },
+ "tertiary_gt_100": 128,
+ "pre1950_zero_share": 0.123,
+ "dropoff_latest_same_year": {
+  "n_countries": 157,
+  "n_from_2010": 125,
+  "negative_drop": 12,
+  "desc": {
+   "count": 157.0,
+   "mean": 20.1,
+   "std": 18.7,
+   "min": -6.7,
+   "25%": 4.9,
+   "50%": 15.0,
+   "75%": 30.4,
+   "max": 72.2
+  }
+ },
+ "dropoff_negative_examples": [
+  {
+   "code": "KAZ",
+   "year": 2006,
+   "pri": 89.9,
+   "sec": 94.7,
+   "dropoff": -4.8
+  },
+  {
+   "code": "KNA",
+   "year": 2008,
+   "pri": 93.8,
+   "sec": 97.4,
+   "dropoff": -3.6
+  },
+  {
+   "code": "HRV",
+   "year": 2011,
+   "pri": 87.6,
+   "sec": 94.4,
+   "dropoff": -6.7
+  },
+  {
+   "code": "BGR",
+   "year": 2017,
+   "pri": 86.4,
+   "sec": 89.0,
+   "dropoff": -2.6
+  }
+ ],
+ "pri_sec_latest_year_mismatch": {
+  "n": 187,
+  "same_year": 80,
+  "gap_gt_3y": 66
+ },
+ "world_no_edu_series": {
+  "1820": 82.81073,
+  "1900": 66.8,
+  "1950": 51.0,
+  "1980": 37.0,
+  "2000": 18.5,
+  "2010": 21.5,
+  "2015": 14.0,
+  "2020": 13.0
+ },
+ "basic_sum_100": 0,
+ "basic_integer_valued": 0.9668674698795181,
+ "no_edu_change_2015_2020": {
+  "n": 166,
+  "increase": 0,
+  "zero": 53,
+  "decrease": 113,
+  "largest_increase": {
+   "URY": 0.0,
+   "UKR": 0.0,
+   "TTO": 0.0,
+   "WSM": 0.0,
+   "VNM": 0.0
+  }
+ },
+ "ssa_no_edu_2000_2010": {
+  "1990": 54.8,
+  "2000": 34.6,
+  "2010": 41.6
+ },
+ "spend_pri_latest": {
+  "n": 172,
+  "from_2010": 155,
+  "desc": {
+   "count": 172.0,
+   "mean": 15.1,
+   "std": 7.5,
+   "min": 0.2,
+   "25%": 9.6,
+   "50%": 14.3,
+   "75%": 19.5,
+   "max": 49.1
+  },
+  "gt_60pct": []
+ },
+ "nga_spend": {
+  "SE.XPD.PRIM.PC.ZS": [],
+  "SE.XPD.SECO.PC.ZS": []
+ },
+ "coverage_bias_full_profile": [
+  {
+   "full": false,
+   "n": 106,
+   "lays_mean": 7.24,
+   "no_edu_mean": 9.86
+  },
+  {
+   "full": true,
+   "n": 103,
+   "lays_mean": 8.35,
+   "no_edu_mean": 10.96
+  }
+ ],
+ "no_oos_data_but_has_lays": {
+  "n": 19,
+  "lays_mean": 6.79,
+  "lowest_lays": [
+   {
+    "entity": "Uganda",
+    "lays_real": 4.33,
+    "no_edu_2020": 15.0
+   },
+   {
+    "entity": "Tanzania",
+    "lays_real": 4.47,
+    "no_edu_2020": 12.0
+   },
+   {
+    "entity": "Afghanistan",
+    "lays_real": 4.95,
+    "no_edu_2020": NaN
+   },
+   {
+    "entity": "Gambia",
+    "lays_real": 5.0,
+    "no_edu_2020": 31.0
+   },
+   {
+    "entity": "Zambia",
+    "lays_real": 5.02,
+    "no_edu_2020": 5.0
+   },
+   {
+    "entity": "Nigeria",
+    "lays_real": 5.04,
+    "no_edu_2020": 23.0
+   },
+   {
+    "entity": "Pakistan",
+    "lays_real": 5.07,
+    "no_edu_2020": 43.0
+   },
+   {
+    "entity": "Gabon",
+    "lays_real": 6.02,
+    "no_edu_2020": 5.0
+   },
+   {
+    "entity": "Haiti",
+    "lays_real": 6.15,
+    "no_edu_2020": 16.0
+   },
+   {
+    "entity": "Micronesia (country)",
+    "lays_real": 6.2,
+    "no_edu_2020": NaN
+   }
+  ]
+ },
+ "oos_recency_vs_lays": [
+  {
+   "oos_stale": false,
+   "size": 139,
+   "mean": 8.42
+  },
+  {
+   "oos_stale": true,
+   "size": 41,
+   "mean": 6.71
+  }
+ ],
+ "oos_visibility": {
+  "latest_from_2015": {
+   "world_2019_m": 257.0,
+   "countries_with_data": 139,
+   "sum_latest_m": 71.9,
+   "visible_share": 0.28,
+   "Sub-Saharan Africa": {
+    "aggregate_2019_m": 102.4,
+    "countries_with_data": 26,
+    "sum_latest_m": 39.1,
+    "visible_share": 0.382,
+    "missing": [
+     "AGO",
+     "BEN",
+     "BWA",
+     "CAF",
+     "COD",
+     "COG",
+     "GAB",
+     "GIN",
+     "GMB",
+     "GNB",
+     "GNQ",
+     "KEN",
+     "LBR",
+     "NAM",
+     "NGA",
+     "SDN",
+     "SEN",
+     "SOM",
+     "TZA",
+     "UGA",
+     "ZMB",
+     "ZWE"
+    ]
+   },
+   "South Asia": {
+    "aggregate_2019_m": 93.5,
+    "countries_with_data": 3,
+    "sum_latest_m": 0.9,
+    "visible_share": 0.009,
+    "missing": [
+     "AFG",
+     "BGD",
+     "IND",
+     "MDV",
+     "PAK"
+    ]
+   }
+  },
+  "latest_from_2010": {
+   "world_2019_m": 257.0,
+   "countries_with_data": 161,
+   "sum_latest_m": 160.2,
+   "visible_share": 0.623,
+   "Sub-Saharan Africa": {
+    "aggregate_2019_m": 102.4,
+    "countries_with_data": 33,
+    "sum_latest_m": 49.9,
+    "visible_share": 0.487,
+    "missing": [
+     "BWA",
+     "COD",
+     "COG",
+     "GAB",
+     "GMB",
+     "GNB",
+     "GNQ",
+     "KEN",
+     "NAM",
+     "NGA",
+     "SEN",
+     "SOM",
+     "TZA",
+     "UGA",
+     "ZMB"
+    ]
+   },
+   "South Asia": {
+    "aggregate_2019_m": 93.5,
+    "countries_with_data": 5,
+    "sum_latest_m": 72.7,
+    "visible_share": 0.778,
+    "missing": [
+     "AFG",
+     "MDV",
+     "PAK"
+    ]
+   }
+  }
+ }
+}

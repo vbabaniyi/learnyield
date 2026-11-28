@@ -1,0 +1,12 @@
+{
+  "indicator": "SE.PRM.UNER",
+  "name": "Children out of school, primary",
+  "source_id": "2",
+  "source": "World Development Indicators",
+  "source_note": "Children out of school are the number of primary-school-age children not enrolled in primary or secondary school.",
+  "source_organization": "Data API, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources, note: The data are obtained through the UIS API.  Detailed documentation is available at: https://api.uis.unesco.org/api/public/documentation/, publisher: UNESCO Institute for Statistics (UIS), type: Bulk file (csv), date accessed: 2026-03-19, date published: 2026-02",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SE.PRM.UNER?format=json&per_page=30000&date=1990%3A2024&source=2",
+  "downloaded_utc": "2026-11-28T22:22:18+00:00",
+  "rows": 9310,
+  "non_null": 3910
+}

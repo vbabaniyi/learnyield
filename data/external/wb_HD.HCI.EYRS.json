@@ -1,0 +1,12 @@
+{
+  "indicator": "HD.HCI.EYRS",
+  "name": "Expected Years of School",
+  "source_id": "63",
+  "source": "Human Capital Index",
+  "source_note": "Expected years of school is calculated as the sum of age-specific enrollment rates between ages 4 and 17. Age-specific enrollment rates are approximated using school enrollment rates at different levels: pre-primary enrollment rates approximate the age-specific enrolment rates for 4 and 5 year-olds; the primary rate approximates for 6-11 year-olds; the lower-secondary rate approximates for 12-14 year-olds; and the upper-secondary approximates for 15-17 year-olds. Most recent estimates are used.  Year of most recent primary enrollment rate used is shown  in data notes.",
+  "source_organization": "World Bank staff estimates based on data from UNESCO Institute for Statistics, supplemented with data provided by World Bank staff.",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/HD.HCI.EYRS?format=json&per_page=30000&date=1990%3A2024&source=63",
+  "downloaded_utc": "2026-11-28T22:21:57+00:00",
+  "rows": 2387,
+  "non_null": 624
+}
