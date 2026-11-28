@@ -113,3 +113,44 @@ def child_weighted_gender(L: pd.DataFrame, min_year: int = 2015) -> dict:
     x = L[L.oos_year >= min_year].dropna(subset=["oos"])
     return {"countries_boys_majority": int((x.oos_m > x.oos_f).sum()), "countries_girls_majority": int((x.oos_f > x.oos_m).sum()),
             "children_girls_m": x.oos_f.sum() / 1e6, "children_boys_m": x.oos_m.sum() / 1e6, "n": len(x)}
+
+
+def lays_change_17_20(L: pd.DataFrame) -> pd.DataFrame:
+    """Brief §5.8: change since 2017, excluding the 20 countries whose 2020 value repeats 2018."""
+    x = L[~L.lays_carried_forward].dropna(subset=["lays_2017", "lays_2020"])
+    return x.assign(change=x.lays_2020 - x.lays_2017)[["entity", "lays_2017", "lays_2020", "change", "income"]]
+
+
+# Flagship: 14-year yield decomposition ------------------------------------------------
+def decomposition(L: pd.DataFrame) -> pd.DataFrame:
+    x = L.dropna(subset=["eys", "lays_2020"]).copy()
+    x = x.rename(columns={"yield_learning": "learn", "leak_quality": "quality", "leak_enrolment": "enrol"})
+    return x[["entity", "region", "income", "learn", "quality", "enrol", "learnyield", "dominant_leak", "pop_school_w", "lays_carried_forward"]]
+
+
+def weighted(df: pd.DataFrame, cols=("learn", "quality", "enrol"), w="pop_school_w") -> pd.Series:
+    d = df.dropna(subset=[w])
+    return pd.Series({c: np.average(d[c], weights=d[w]) for c in cols} | {"n": len(d), "children_m": d[w].sum() / 1e6})
+
+
+def decomposition_by_income(D: pd.DataFrame) -> pd.DataFrame:
+    g = D.dropna(subset=["income"]).groupby("income").apply(weighted, include_groups=False).reindex(INCOME_ORDER)
+    g["share_quality_dominant"] = D.groupby("income").dominant_leak.apply(lambda s: (s == "Quality").mean()).reindex(INCOME_ORDER)
+    return g
+
+
+def bootstrap_weighted(D: pd.DataFrame, n_boot: int = 2000, seed: int = 0) -> pd.DataFrame:
+    """Country-resampling bootstrap CI for child-weighted mean leak years (World)."""
+    rng = np.random.default_rng(seed)
+    d = D.dropna(subset=["pop_school_w"])
+    vals = np.empty((n_boot, 3))
+    for b in range(n_boot):
+        s = d.iloc[rng.integers(0, len(d), len(d))]
+        vals[b] = [np.average(s[c], weights=s.pop_school_w) for c in ("learn", "quality", "enrol")]
+    diff = vals[:, 1] - vals[:, 2]
+    point = weighted(d)
+    rows = [{"measure": c, "point": point[c], "lo": np.percentile(vals[:, i], 2.5), "hi": np.percentile(vals[:, i], 97.5)}
+            for i, c in enumerate(("learn", "quality", "enrol"))]
+    rows.append({"measure": "quality_minus_enrol", "point": point["quality"] - point["enrol"], "lo": np.percentile(diff, 2.5), "hi": np.percentile(diff, 97.5),
+                 "p_le_0": float((diff <= 0).mean())})
+    return pd.DataFrame(rows)

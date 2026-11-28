@@ -13,6 +13,8 @@ FONT = "Inter, Segoe UI, Helvetica, Arial, sans-serif"
 TEXT, TEXT2, GRID, SURFACE, NEUTRAL = "#191919", "#666666", "#e7e7e7", "#ffffff", "#bdbdbd"
 BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN, VIOLET, RED = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"
 LEAK = {"Access": BLUE, "Retention": ORANGE, "Quality": AQUA}
+# 14-year decomposition: learning (blue), quality leak (aqua), enrolment leak (orange)
+DECOMP = {"learning": BLUE, "quality": AQUA, "enrolment": ORANGE}
 GIRLS, BOYS = VIOLET, AQUA          # never pink/blue stereotypes; violet & aqua validated distinct
 SEQ = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 DIVERGING = [[0, "#ec4647"], [0.5, "#efefef"], [1, "#257de0"]]
@@ -24,14 +26,14 @@ def style(fig: go.Figure, title: str, subtitle: str | None = None, height: int =
     t = f"<b>{title}</b>" + (f"<br><span style='font-size:13px;color:{TEXT2}'>{subtitle}</span>" if subtitle else "")
     foot = FOOTER + (f" {source_note}" if source_note else "")
     fig.update_layout(
-        title=dict(text=t, x=0.01, xanchor="left", y=0.97, yanchor="top", font=dict(size=18, color=TEXT)),
+        title=dict(text=t, x=0.01, xanchor="left", y=1, yanchor="top", yref="container", pad=dict(t=24), font=dict(size=18, color=TEXT)),
         font=dict(family=FONT, size=13, color=TEXT), paper_bgcolor=SURFACE, plot_bgcolor=SURFACE,
-        height=height, margin=dict(l=70, r=40, t=95 if subtitle else 70, b=80), showlegend=legend,
-        legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0.01, xanchor="left", bgcolor="rgba(0,0,0,0)"),
+        height=height, margin=dict(l=70, r=40, t=115 if subtitle else 85, b=105), showlegend=legend,
+        legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0.01, xanchor="left", bgcolor="rgba(0,0,0,0)", traceorder="normal"),
         hoverlabel=dict(bgcolor="white", font=dict(family=FONT, size=12, color=TEXT)),
         bargap=0.25,
     )
-    fig.add_annotation(text=foot, xref="paper", yref="paper", x=0, y=-0.13, xanchor="left", yanchor="top",
+    fig.add_annotation(text=foot, xref="paper", yref="paper", x=0, y=0, yshift=-68, xanchor="left", yanchor="top",
                        showarrow=False, font=dict(size=10.5, color=TEXT2))
     fig.update_xaxes(showgrid=False, linecolor=NEUTRAL, ticks="outside", tickcolor=NEUTRAL, zeroline=False)
     fig.update_yaxes(gridcolor=GRID, gridwidth=1, zeroline=False, linecolor=NEUTRAL)
@@ -100,38 +102,12 @@ def fig_oos_regions(agg: pd.DataFrame) -> go.Figure:
         last = s.iloc[-1]
         if reg in colors or last.oos > 30e6:
             fig.add_annotation(x=last.year, y=last.oos / 1e6, text=f"{reg} {last.oos / 1e6:.1f}m", xanchor="left", showarrow=False, xshift=6, font=dict(size=12))
-    fig.update_yaxes(title="Out-of-school children, adolescents & youth (millions)", rangemode="tozero")
+    fig.update_yaxes(title="Millions", rangemode="tozero")
     fig.update_xaxes(range=[2000, 2025])
     w = agg[(agg.entity == "World")].set_index("year").oos
     return style(fig, f"Sub-Saharan Africa overtook South Asia: it now holds 40% of the world's {w.loc[2019] / 1e6:.0f}m out-of-school children",
-                 f"World Bank regions, primary + secondary school age, 2000–2019 (World: {w.loc[2000] / 1e6:.0f}m in 2000, {w.loc[2019] / 1e6:.0f}m in 2019). UIS regional estimates",
+                 f"Out-of-school children, adolescents and youth of primary + secondary school age, World Bank regions, 2000–2019 (World: {w.loc[2000] / 1e6:.0f}m in 2000, {w.loc[2019] / 1e6:.0f}m in 2019). UIS regional estimates",
                  legend=False)
-
-
-def fig_visibility(v: pd.DataFrame) -> go.Figure:
-    """Signature chart: how much of each headline total is backed by a recent country-level figure."""
-    order = ["South Asia", "Sub-Saharan Africa", "World"]
-    fig = go.Figure()
-    v15 = v[v.cutoff == 2015].set_index("aggregate").loc[order]
-    v10 = v[v.cutoff == 2010].set_index("aggregate").loc[order]
-    fig.add_trace(go.Bar(y=order, x=v15.visible / 1e6, orientation="h", name="Country figure from 2015 or later", marker_color=BLUE,
-                         text=[f"{s:.0%}" for s in v15.visible_share], textposition="inside", insidetextanchor="start", textfont=dict(color="white", size=13),
-                         hovertemplate="%{y}: %{x:.1f}m with a country figure from 2015+<extra></extra>"))
-    fig.add_trace(go.Bar(y=order, x=(v10.visible - v15.visible) / 1e6, orientation="h", name="… only from 2010–2014", marker_color="#9dc8f7",
-                         text=[f"+{a - b:.0%}" for a, b in zip(v10.visible_share, v15.visible_share)], textposition="inside", textfont=dict(color=TEXT, size=12),
-                         hovertemplate="%{y}: +%{x:.1f}m only with a 2010–2014 figure<extra></extra>"))
-    fig.add_trace(go.Bar(y=order, x=(v15.aggregate_2019 - v10.visible) / 1e6, orientation="h", name="No country figure since 2010 (modelled only)", marker_color=GRID,
-                         marker_line=dict(color=TEXT2, width=1), marker_pattern=dict(shape="/", fgcolor=NEUTRAL, size=6),
-                         text=[f"{1 - s:.0%} unseen" for s in v10.visible_share], textposition="inside", textfont=dict(color=TEXT, size=13),
-                         hovertemplate="%{y}: %{x:.1f}m with no country figure since 2010<extra></extra>"))
-    for reg in order:
-        fig.add_annotation(y=reg, x=v15.loc[reg, "aggregate_2019"] / 1e6, text=f"{v15.loc[reg, 'aggregate_2019'] / 1e6:.0f}m", showarrow=False, xanchor="left", xshift=6, font=dict(size=13))
-    fig.update_layout(barmode="stack", bargap=0.35)
-    fig.update_xaxes(title="Out-of-school children in the 2019 total (millions)", showgrid=True, gridcolor=GRID, range=[0, 285])
-    fig.update_yaxes(showgrid=False)
-    return style(fig, "Most of the world's out-of-school children are counted only by models",
-                 "Share of each 2019 UIS total matched by countries' own latest figures. South Asia: 1% with a 2015+ figure (India's latest is 2013; Pakistan none)",
-                 height=430, source_note="Approximate: countries' latest years vary.")
 
 
 def fig_top_oos_rate(t: pd.DataFrame) -> go.Figure:
@@ -144,24 +120,6 @@ def fig_top_oos_rate(t: pd.DataFrame) -> go.Figure:
     return style(fig, "In South Sudan, Niger and Mali, half or more of school-age children are out of school",
                  f"Highest out-of-school rates, latest year from 2010 (n={len(t)} shown). Rate = UIS count ÷ WB school-age population, same year",
                  height=520, legend=False)
-
-
-def fig_gender_count_vs_children(cw: dict) -> go.Figure:
-    fig = go.Figure()
-    cats = ["Count countries", "Count children"]
-    boys = [cw["countries_boys_majority"], cw["children_boys_m"]]
-    girls = [cw["countries_girls_majority"], cw["children_girls_m"]]
-    tot = [b + g for b, g in zip(boys, girls)]
-    fig.add_trace(go.Bar(y=cats, x=[b / t * 100 for b, t in zip(boys, tot)], orientation="h", name="Boys", marker_color=BOYS,
-                         text=[f"Boys the majority in {boys[0]} countries", f"Boys {boys[1]:.1f}m"], textposition="inside", insidetextanchor="start", textfont=dict(color=TEXT)))
-    fig.add_trace(go.Bar(y=cats, x=[g / t * 100 for g, t in zip(girls, tot)], orientation="h", name="Girls", marker_color=GIRLS,
-                         text=[f"Girls in {girls[0]}", f"Girls {girls[1]:.1f}m"], textposition="inside", insidetextanchor="end", textfont=dict(color="white")))
-    fig.add_vline(x=50, line=dict(color=TEXT, width=1, dash="dot"))
-    fig.update_layout(barmode="stack", bargap=0.4)
-    fig.update_xaxes(range=[0, 100], ticksuffix="%", title=None, showgrid=False)
-    return style(fig, "Count countries and boys look left behind. Count children and it's girls",
-                 f"Out-of-school children by sex in {cw['n']} countries with a figure from 2015 or later",
-                 height=320)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -189,23 +147,6 @@ def fig_dropoff_scatter(L: pd.DataFrame, pri_min=90, drop_min=20) -> go.Figure:
 
 # ---------------------------------------------------------------------------------------------
 # D. Learning
-def fig_yield_by_income(g: pd.DataFrame) -> go.Figure:
-    """Signature chart 2: years in school that become learning vs years that don't, by income group."""
-    labels = [i.replace(" income", "") for i in g.index]
-    fig = go.Figure()
-    fig.add_trace(go.Bar(x=labels, y=g.lays_median, name="Years that become learning (LAYS)", marker_color=BLUE,
-                         text=[f"{v:.1f}" for v in g.lays_median], textposition="inside", textfont=dict(color="white", size=13),
-                         hovertemplate="%{x}: %{y:.1f} learning-adjusted years<extra></extra>"))
-    fig.add_trace(go.Bar(x=labels, y=g.eys_median - g.lays_median, name="Years in school that don't (lost learning years)", marker_color=AQUA,
-                         text=[f"<b>{v:.1f} lost</b><br>({s:.0%})" for v, s in zip(g.lost_median, g.waste_share_median)], textposition="inside", textfont=dict(color=TEXT, size=12),
-                         hovertemplate="%{x}: %{y:.1f} years lost<extra></extra>"))
-    fig.update_layout(barmode="stack", bargap=0.35)
-    fig.update_yaxes(title="Years of school a child can expect (median)", range=[0, 14.5])
-    return style(fig, "Middle-income systems waste the most school years. The poorest waste the largest share",
-                 "Median expected years of school split into learning-adjusted and lost years, 2020 HCI wave (n: " + ", ".join(f"{l} {int(n)}" for l, n in zip(labels, g.n)) + "). Medians of components, so segments need not sum exactly",
-                 height=480)
-
-
 def fig_lays_change(ch: pd.DataFrame) -> go.Figure:
     ch = ch.sort_values("change")
     fig = go.Figure(go.Histogram(x=ch.change, xbins=dict(start=-2, end=2, size=0.1), marker_color=BLUE, marker_line=dict(color="white", width=1),
@@ -234,3 +175,72 @@ def fig_parity(p: pd.DataFrame) -> go.Figure:
     return style(fig, "The higher the level, the more often it is boys who fall behind",
                  "Gender parity index (female ÷ male enrolment), latest year from 2010. n: " + ", ".join(f"{l.split()[0]} {n}" for l, n in zip(p.level[::-1], p.n[::-1])),
                  height=380)
+
+
+# ---------------------------------------------------------------------------------------------
+# Flagship: the 14-year yield decomposition
+DECOMP_LABELS = {"learning": "Years that become learning (LAYS)", "quality": "Years in school without learning",
+                 "enrolment": "Years not enrolled (ages 4–17)"}
+
+
+def _decomp_bars(fig, labels, learn, qual, enrol, show_values=True):
+    for key, vals, tcol in (("learning", learn, "white"), ("quality", qual, TEXT), ("enrolment", enrol, TEXT)):
+        fig.add_trace(go.Bar(y=labels, x=vals, orientation="h", name=DECOMP_LABELS[key], marker_color=DECOMP[key],
+                             marker_line=dict(color=SURFACE, width=2),
+                             text=[f"{v:.1f}" if v >= 0.6 else "" for v in vals] if show_values else None, textposition="inside", insidetextanchor="middle", textangle=0,
+                             textfont=dict(color=tcol, size=12), hovertemplate="%{y}: %{x:.1f} years<extra>" + DECOMP_LABELS[key] + "</extra>"))
+    fig.add_vline(x=14, line=dict(color=TEXT2, width=1, dash="dot"))
+    fig.update_layout(barmode="stack", bargap=0.3)
+    fig.update_xaxes(range=[0, 14.2], dtick=2, title="Years out of the 14 a child could spend in school (ages 4–17)", showgrid=False)
+    fig.update_yaxes(showgrid=False, autorange="reversed")
+
+
+def fig_decomp_income(g: pd.DataFrame) -> go.Figure:
+    """g: index = income group; columns learn, quality, enrol (child-weighted means), n."""
+    labels = [f"{i.replace(' income', '')} (n={int(n)})" for i, n in zip(g.index, g.n)]
+    fig = go.Figure()
+    _decomp_bars(fig, labels, g.learn, g.quality, g.enrol)
+    return style(fig, "Poorer countries lose school years to non-enrolment. Richer ones lose them inside the classroom",
+                 "Child-weighted average of the 14 possible school years, split by HCI components, 2020 wave. Weights: WB school-age population",
+                 height=380)
+
+
+def fig_decomp_countries(x: pd.DataFrame, title: str, subtitle: str, height: int = 620) -> go.Figure:
+    """x: rows = countries (entity), columns learn, quality, enrol; plotted in given order."""
+    fig = go.Figure()
+    _decomp_bars(fig, list(x.entity), x.learn, x.quality, x.enrol)
+    return style(fig, title, subtitle, height=height)
+
+
+def fig_leak_map(L: pd.DataFrame) -> go.Figure:
+    """Choropleth of the dominant leak's margin: quality leak minus enrolment leak (years)."""
+    x = L.dropna(subset=["leak_quality", "leak_enrolment"])
+    x = x[~x.index.str.startswith("OWID")]
+    diff = x.leak_quality - x.leak_enrolment
+    lim = 5.0
+    fig = go.Figure(go.Choropleth(locations=x.index, z=diff.clip(-lim, lim), text=x.entity, colorscale=[[0, ORANGE], [0.5, "#efefef"], [1, AQUA]],
+                                  zmin=-lim, zmax=lim, marker_line=dict(color="white", width=0.4),
+                                  customdata=list(zip(x.leak_quality, x.leak_enrolment, x.lays_2020)),
+                                  hovertemplate="<b>%{text}</b><br>Quality leak %{customdata[0]:.1f} y · Enrolment leak %{customdata[1]:.1f} y<br>Learning %{customdata[2]:.1f} y<extra></extra>",
+                                  colorbar=dict(title=dict(text="Years", side="right"), tickvals=[-lim, 0, lim],
+                                                ticktext=["Enrolment leak<br>dominates", "Even", "Quality leak<br>dominates"], len=0.75, thickness=12)))
+    fig.update_geos(showframe=False, showcoastlines=False, projection_type="natural earth", bgcolor=SURFACE, landcolor="#f5f5f5", showland=True,
+                    lataxis_range=[-56, 78], projection_rotation_lon=10, domain=dict(x=[0, 0.92], y=[0, 1]))
+    fig.update_layout(margin=dict(l=10, r=10, b=80))
+    return style(fig, "Two different problems: across the Sahel the leak is children not enrolled; almost everywhere else it is school that doesn't teach",
+                 f"Quality leak (EYS − LAYS) minus enrolment leak (14 − EYS), years, HCI 2020 wave (n={len(x)}). Grey: no HCI data", height=520)
+
+
+def fig_oos_sex(t: pd.DataFrame, n_total: int) -> go.Figure:
+    """t: largest out-of-school populations with girls' share; diverging around parity."""
+    t = t.sort_values("girls_share_oos")
+    dev = (t.girls_share_oos - 0.5) * 100
+    lab = [f"{e} ({int(y)})" for e, y in zip(t.entity, t.oos_year)]
+    fig = go.Figure(go.Bar(y=lab, x=dev, orientation="h", marker_color=[GIRLS if v > 0 else BOYS for v in dev], marker_cornerradius=4,
+                           text=[f"{s:.0%} girls · {fmt_m(n)}" for s, n in zip(t.girls_share_oos, t.oos)], textposition="outside", textfont=dict(size=11),
+                           hovertemplate="%{y}: %{text}<extra></extra>"))
+    fig.add_vline(x=0, line=dict(color=TEXT, width=1))
+    m = float(dev.abs().max()) + 9
+    fig.update_xaxes(range=[-m, m], title="Girls' share of out-of-school children, minus 50 (percentage points)  ← more boys · more girls →", showgrid=True, gridcolor=GRID)
+    return style(fig, "Girls are the majority out of school in Yemen, Cameroon and Chad; boys in the Philippines and Mexico",
+                 f"The {len(t)} largest out-of-school populations with a figure from 2015 or later (of {n_total} countries)", height=560, legend=False)
