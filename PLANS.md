@@ -1,0 +1,30 @@
+# PLANS: LearnYield mission tracker
+
+Deadline (ASSUMED): **2026-11-29 ~23:00 local**. Started 2026-11-28 ~23:00. ★ = brief-mandated deliverable; never cut.
+Status: TODO / IN PROGRESS / DONE / N/A. Evidence lives in `reports/`, `artifacts/` and `review/`.
+
+| # | Mission | Applies | Status | Acceptance criteria |
+|---|---|---|---|---|
+| 0 | Competition intelligence and environment | Yes | DONE | `reports/competition_brief.md` with every item VERIFIED/ASSUMED; raw data read-only and hashed; venv, settings, agents and git in place |
+| 1 | Dataset intelligence and paradigm selection | Yes | TODO | `artifacts/dataset_manifest.json` plus `reports/dataset_intelligence.md`; coverage counts reproduced by code; paradigm chosen with justification |
+| 2 | Data forensics and quality; external data download | Yes | TODO | `reports/data_quality_report.md` (traps verified by code, coverage matrix, leakage/limitations register); external WDI/HCI data downloaded by script with URL and date; indicator codes verified |
+| 3 | Research question discovery (critic review) | Yes | TODO | 10 or more candidate questions scored; flagship plus 2–3 supporting; differentiation matrix; scientific-critic review resolved |
+| 4 | Harmonisation and analytical tables | Yes | TODO | `data/processed/country_panel.parquet` and `country_latest.parquet` built by a tested pipeline; transformation ledger |
+| 5 | Discovery EDA: brief analyses A–E ★ | Yes | TODO | Each of the 10 analyses in brief §5 has a number, a labelled chart and a footer; insight register |
+| 6 | Statistical investigation | Yes | TODO | Bootstrap CIs for headline numbers; associations tested with stated n; null results reported |
+| 7 | Predictive baseline | Light | TODO | Baseline for LAYS from enrolment and spending, with country-level holdout CV |
+| 8 | ML benchmarking | Light | TODO | One regularised linear model and one tree model vs baseline; reported only if it clearly beats the baseline (brief §9.4) |
+| 9 | Feature ablation / information value | Light | TODO | Does adding spending improve LAYS prediction over enrolment alone? |
+| 10 | Uncertainty and decision intelligence ★ | Yes | TODO | Waste estimates (learning, spending, retention, materials) as low/central/high; uncertainty-to-action tiers |
+| 11 | Differentiators: typology, priority index, matcher ★ | Yes | TODO | Clustering with stability (bootstrap ARI); priority index with adjustable weights and rank-sensitivity test; rule-based intervention matcher; Nigeria spotlight ★ |
+| 12 | Robustness and responsible AI (critic review) | Yes | TODO | Fragility of rankings to weights, imputation and coverage; coverage-bias audit (who is missing); critic review resolved |
+| 13 | Visualisation and storytelling | Yes | TODO | Signature chart(s); consistent palette; all charts carry the footer |
+| 14 | Streamlit app ★ | Yes | TODO | Overview, country explorer, priority map, Nigeria spotlight, impact page; a planner gets the answer in under 2 minutes |
+| 15 | Integration, deployment, testing ★ | Yes | TODO | pytest green; app smoke test (AppTest); public GitHub repo; Streamlit Cloud deploy steps |
+| 16 | Adversarial review (critic) | Yes | TODO | Fresh-context critic on the evidence packet; second-model (sonnet) review; resolution ledger |
+| 17 | Presentation and judging simulation ★ | Yes | TODO | PDF of 12 slides or fewer with team/member on the title slide; script for 8–9 minutes; likely-questions sheet; judge simulation |
+| 18 | Final substantive improvements | Yes | TODO | Improvement register; top fixes applied |
+| 19 | Submission verification ★ | Yes | TODO | Clean-clone pipeline run; tests; links public; checklist |
+
+Not applicable (brief §12): causal inference (observational country aggregates; no identification strategy)
+and survival analysis (no time-to-event data). Extended ML benchmarking is reduced to Missions 7–9 "Light".

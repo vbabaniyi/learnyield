@@ -1,0 +1,15 @@
+# DECISIONS: LearnYield decision log
+
+| ID | Date | Decision | Rationale | Type |
+|---|---|---|---|---|
+| D001 | 2026-11-28 | Deadline assumed 2026-11-29 ~23:00 local | The brief has a placeholder; the user said "assume 24h from now" | ASSUMED (user) |
+| D002 | 2026-11-28 | Title slide: Team "Snickers", member Victor Babaniyi | User answer | USER |
+| D003 | 2026-11-28 | Authorised to create a public GitHub repo with `gh` and push | User answer; required by the rules | USER |
+| D004 | 2026-11-28 | Score against the organiser criteria (Day 1 ×6, Day 2 ×5), not the Master Mission's 7 generic ones | The brief is authoritative over the Master Mission | CONFLICT (brief wins) |
+| D005 | 2026-11-28 | No judging weights are published; use provisional equal weights and test sensitivity | Master Mission §22 | ASSUMED |
+| D006 | 2026-11-28 | Python 3.12 venv, not the default 3.15 | Wheel availability; Streamlit Community Cloud supports 3.12 | TECH |
+| D007 | 2026-11-28 | Causal inference and survival analysis are N/A; ML only "light" | brief §12; observational country aggregates | CONFLICT (brief wins) |
+| D008 | 2026-11-28 | Deck built as slides and compiled to one PDF of 12 slides or fewer | Original asks for "PowerPoint slides" and a "single, compiled PDF" | RULE |
+| D009 | 2026-11-28 | Brief profile discrepancy: 2019 out-of-school has 55 rows in total (44 ISO3 countries + World + 10 WB aggregates), not "55 country rows" | Profiling script; the brief's advice ("use each country's latest year") stands | DATA |
+| D010 | 2026-11-28 | The brief's "104 countries in all four files with recent data" doesn't match my counts: 134 ISO3 in all 4 (any year), 122 with any row from 2010 on. The definition will be fixed in Mission 1 and the coverage of every comparison stated | Profiling script | DATA |
+| D011 | 2026-11-28 | data/raw protected by the OS read-only flag (primary) plus `Edit(/data/raw/**)` deny | The docs say deny rules don't cover subprocess writes | TECH |
