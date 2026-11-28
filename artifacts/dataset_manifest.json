@@ -1,0 +1,300 @@
+{
+  "domain": "Global education: access, retention, learning quality, gender parity; SDG 12 resource-waste framing",
+  "competition": "Education-track hackathon; panel-judged; no leaderboard metric (reports/competition_brief.md)",
+  "provenance": "Our World in Data extracts of UNESCO UIS / World Bank (LAYS: World Bank HCI) / Wittgenstein-OECD (basic education share) public statistics; files supplied by organisers",
+  "raw_sha256": {
+    "out_of_school_children.csv": "8a5a65901e9d174c11b834f2cab7dbc02be1d54c67d8f043ab5b579fbab021a3",
+    "learning_adjusted_years.csv": "d2025837479e5d7195f020dc25014810577cee957bee3f97712bdde6007c5e9c",
+    "gender_edu_gap.csv": "494a9610699d7cadd231501ef973f736b08e9c1c0aacc4a6ef541c29ef25b4de",
+    "basic_edu_share.csv": "b8eb2713d53ea41a86d7ec2752e88cdda1cd723ce1a0c307eb68d8d6d5eef8ff"
+  },
+  "files": {
+    "oos": {
+      "file": "out_of_school_children.csv",
+      "rows": 2580,
+      "rows_country": 2030,
+      "n_countries": 181,
+      "aggregates": [
+        "Arab World (WB)",
+        "Central Europe and the Baltics (WB)",
+        "EU (27)",
+        "East Asia and the Pacific (WB)",
+        "Europe and Central Asia (WB)",
+        "Latin America and Caribbean (WB)",
+        "Middle East and North Africa (WB)",
+        "North America (WB)",
+        "South Asia (WB)",
+        "Sub-Saharan Africa (WB)"
+      ],
+      "has_world": true,
+      "year_range": [
+        1970,
+        2019
+      ],
+      "country_year_range": [
+        1970,
+        2019
+      ],
+      "years_present_country": "many",
+      "duplicate_code_year": 0,
+      "measures": {
+        "oos_m": {
+          "non_null": 2027,
+          "min": 14.0,
+          "max": 33764896.0
+        },
+        "oos_f": {
+          "non_null": 2027,
+          "min": 33.0,
+          "max": 27408836.0
+        }
+      }
+    },
+    "lays": {
+      "file": "learning_adjusted_years.csv",
+      "rows": 637,
+      "rows_country": 601,
+      "n_countries": 174,
+      "aggregates": [
+        "Africa",
+        "Asia",
+        "Europe",
+        "European Union (27)",
+        "High-income countries",
+        "Low-income countries",
+        "Lower-middle-income countries",
+        "North America",
+        "Oceania",
+        "South America",
+        "Upper-middle-income countries"
+      ],
+      "has_world": false,
+      "year_range": [
+        2010,
+        2020
+      ],
+      "country_year_range": [
+        2010,
+        2020
+      ],
+      "years_present_country": {
+        "2010": 103,
+        "2017": 157,
+        "2018": 167,
+        "2020": 174
+      },
+      "duplicate_code_year": 0,
+      "measures": {
+        "lays": {
+          "non_null": 601,
+          "min": 2.2065024,
+          "max": 12.937873
+        }
+      }
+    },
+    "enrol": {
+      "file": "gender_edu_gap.csv",
+      "rows": 9228,
+      "rows_country": 8493,
+      "n_countries": 207,
+      "aggregates": [
+        "Africa",
+        "Asia",
+        "East Asia and Pacific (WB)",
+        "Europe",
+        "Europe and Central Asia (WB)",
+        "European Union (27)",
+        "High-income countries",
+        "Latin America and Caribbean (WB)",
+        "Low-income countries",
+        "Lower-middle-income countries",
+        "Middle East and North Africa (WB)",
+        "Middle-income countries",
+        "North America",
+        "North America (WB)",
+        "Oceania",
+        "South America",
+        "South Asia (WB)",
+        "Sub-Saharan Africa (WB)",
+        "Upper-middle-income countries"
+      ],
+      "has_world": true,
+      "year_range": [
+        1820,
+        2021
+      ],
+      "country_year_range": [
+        1820,
+        2021
+      ],
+      "years_present_country": "many",
+      "duplicate_code_year": 0,
+      "measures": {
+        "ter_f": {
+          "non_null": 7516,
+          "min": 0.0,
+          "max": 152.6569
+        },
+        "ter_m": {
+          "non_null": 7516,
+          "min": 0.0,
+          "max": 149.40639
+        },
+        "sec_m": {
+          "non_null": 5957,
+          "min": 0.0,
+          "max": 100.0
+        },
+        "sec_f": {
+          "non_null": 5957,
+          "min": 0.0,
+          "max": 100.0
+        },
+        "pri_f": {
+          "non_null": 6180,
+          "min": 0.0,
+          "max": 100.0
+        },
+        "pri_m": {
+          "non_null": 6180,
+          "min": 0.01,
+          "max": 99.99182
+        }
+      }
+    },
+    "basic": {
+      "file": "basic_edu_share.csv",
+      "rows": 468,
+      "rows_country": 332,
+      "n_countries": 166,
+      "aggregates": [
+        "East Asia (OECD)",
+        "Eastern Europe (OECD)",
+        "Latin America and Caribbean (OECD)",
+        "Middle East and North Africa (OECD)",
+        "South and South-East Asia (OECD)",
+        "Sub-Sahara Africa (OECD)",
+        "Western Europe (OECD)",
+        "Western Offshoots (OECD)"
+      ],
+      "has_world": true,
+      "year_range": [
+        1820,
+        2020
+      ],
+      "country_year_range": [
+        2015,
+        2020
+      ],
+      "years_present_country": {
+        "2015": 166,
+        "2020": 166
+      },
+      "duplicate_code_year": 0,
+      "measures": {
+        "no_edu": {
+          "non_null": 332,
+          "min": 0.0,
+          "max": 73.0
+        },
+        "some_edu": {
+          "non_null": 332,
+          "min": 27.0,
+          "max": 100.0
+        }
+      }
+    }
+  },
+  "observation_unit": "country-year (ISO3). Supplied files are unbalanced panels; LAYS and basic-education are near cross-sections.",
+  "primary_key": [
+    "code",
+    "year"
+  ],
+  "table_relationships": "Four independent tables joined 1:1 on (code) for latest-value cross-sections, or (code, year) for panels. No foreign-key hierarchy; aggregate schemes differ between files (WB, OECD, OWID continents) and must not be cross-compared.",
+  "structure": {
+    "oos": "unbalanced panel 1970-2019, counts by sex (not rates)",
+    "lays": "4 waves (2010, 2017, 2018, 2020); 2020 carried forward from 2018 for 20 countries",
+    "enrol": "long unbalanced panel 1820-2021; net enrolment rates (pri, sec) and gross ratio (tertiary) by sex",
+    "basic": "country cross-section 2015 & 2020; long regional series 1820-2020 with a source break around 2000-2010"
+  },
+  "units": {
+    "oos_m/oos_f": "persons",
+    "lays": "years",
+    "pri/sec": "% net enrolment rate (0-100)",
+    "ter": "% gross enrolment ratio (can exceed 100)",
+    "no_edu/some_edu": "% of population"
+  },
+  "targets": "No competition target. Candidate modelling target for an optional predictive check: LAYS (continuous).",
+  "missingness": {
+    "oos_latest>=2010": 161,
+    "lays_any": 174,
+    "lays_real_2017_or_2018": 167,
+    "lays_2020_carried_forward": 20,
+    "pri_latest>=2010": 153,
+    "sec_latest>=2010": 166,
+    "ter_latest>=2010": 180,
+    "no_edu_2020": 166,
+    "no_edu_2015_and_2020": 166
+  },
+  "coverage_intersections": {
+    "A_any_row_all4": 134,
+    "B_any_row_from_2010_all4": 122,
+    "C_oos>=2010 & lays2020 & sec>=2010 & noedu2020": 122,
+    "D_oos>=2010 & lays2020 & pri+sec>=2010 & noedu2020": 103,
+    "E_oos>=2015 & lays2020 & sec>=2015 & noedu2020": 104,
+    "F_oos>=2010 & lays_real(2017|2018) & noedu2020 (no enrolment)": 119
+  },
+  "sensitive_attributes": "Sex (aggregate, country-level). No personal data; no re-identification risk.",
+  "leakage_sources": [
+    "LAYS 2020 carried-forward values duplicate 2018 (false 'no change')",
+    "Lost learning years = EYS - LAYS: any model predicting LAYS must not use EYS-derived waste measures as features",
+    "Country-level CV must hold out whole countries (repeated years of the same country leak)"
+  ],
+  "validation": "Leave-countries-out (grouped) CV for any predictive check; bootstrap over countries for uncertainty of descriptive statistics.",
+  "feasible_methods": [
+    "descriptive and distributional analysis",
+    "ratio/parity indices",
+    "bootstrap CIs",
+    "robust and quantile regression of associations",
+    "clustering typology with stability",
+    "composite index with weight-sensitivity analysis",
+    "scenario-based impact ranges",
+    "light predictive check of LAYS with grouped CV"
+  ],
+  "infeasible_methods": [
+    "causal effect estimation (no identification; country aggregates)",
+    "survival analysis (no time-to-event)",
+    "measured transition/dropout rates (only enrolment drop-off proxy)",
+    "LAYS trend analysis for carried-forward countries",
+    "sub-national analysis from supplied files"
+  ],
+  "stakeholders": [
+    "education ministry planners",
+    "donors / development banks",
+    "NGOs delivering learning materials",
+    "UNESCO UIS / data producers (measurement gaps)"
+  ],
+  "decision_problems": [
+    "where to allocate limited money and materials first",
+    "which intervention type fits each country's leak",
+    "where better measurement is the first investment (e.g. Nigeria)"
+  ],
+  "constraints": "Public deliverables; 12-slide PDF; <10 MB demo video; external data only from cited public sources (brief.md section 6).",
+  "paradigm": {
+    "selected": [
+      "descriptive analytics",
+      "diagnostic analytics",
+      "clustering (typology)",
+      "ranking (priority index)",
+      "prescriptive scenario analysis (impact ranges)"
+    ],
+    "secondary": [
+      "light predictive regression of LAYS with grouped CV (report only if it beats baseline)"
+    ],
+    "rejected": {
+      "causal inference": "observational country aggregates, no credible identification",
+      "forecasting": "LAYS has 2 real waves; OOS series ragged",
+      "classification": "no labelled outcome"
+    }
+  }
+}

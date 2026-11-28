@@ -6,7 +6,7 @@ Status: TODO / IN PROGRESS / DONE / N/A. Evidence lives in `reports/`, `artifact
 | # | Mission | Applies | Status | Acceptance criteria |
 |---|---|---|---|---|
 | 0 | Competition intelligence and environment | Yes | DONE | `reports/competition_brief.md` with every item VERIFIED/ASSUMED; raw data read-only and hashed; venv, settings, agents and git in place |
-| 1 | Dataset intelligence and paradigm selection | Yes | TODO | `artifacts/dataset_manifest.json` plus `reports/dataset_intelligence.md`; coverage counts reproduced by code; paradigm chosen with justification |
+| 1 | Dataset intelligence and paradigm selection | Yes | DONE | `artifacts/dataset_manifest.json` plus `reports/dataset_intelligence.md`; coverage counts reproduced by code; paradigm chosen with justification |
 | 2 | Data forensics and quality; external data download | Yes | TODO | `reports/data_quality_report.md` (traps verified by code, coverage matrix, leakage/limitations register); external WDI/HCI data downloaded by script with URL and date; indicator codes verified |
 | 3 | Research question discovery (critic review) | Yes | TODO | 10 or more candidate questions scored; flagship plus 2–3 supporting; differentiation matrix; scientific-critic review resolved |
 | 4 | Harmonisation and analytical tables | Yes | TODO | `data/processed/country_panel.parquet` and `country_latest.parquet` built by a tested pipeline; transformation ledger |
