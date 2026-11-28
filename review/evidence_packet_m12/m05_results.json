@@ -1,0 +1,656 @@
+{
+ "A1_world_no_edu": {
+  "1820": 82.8,
+  "1900": 66.8,
+  "1950": 51.0,
+  "2000": 18.5,
+  "2010": 21.5,
+  "2020": 13.0
+ },
+ "A2_no_edu": {
+  "top": {
+   "MLI": 70.0,
+   "NER": 67.0,
+   "LBR": 65.0,
+   "BFA": 64.0,
+   "GIN": 58.0,
+   "TCD": 56.0,
+   "MOZ": 54.0,
+   "SDN": 50.0,
+   "SLE": 49.0,
+   "SEN": 47.0,
+   "PAK": 43.0,
+   "SOM": 43.0,
+   "BEN": 41.0,
+   "GNB": 41.0,
+   "BTN": 39.0
+  },
+  "n": 166,
+  "fell": 113,
+  "unchanged": 53,
+  "rose": 0,
+  "median_change_top15": -5.0
+ },
+ "B3_oos": {
+  "world_2000_m": 375.4,
+  "world_2010_m": 278.5,
+  "world_2019_m": 257.0,
+  "ssa_2019_m": 102.4,
+  "sa_2019_m": 93.5,
+  "ssa_share_2019": 0.398,
+  "regions7_sum_m": 257.0
+ },
+ "B4_top_oos_count": {
+  "IND": {
+   "entity": "India",
+   "oos_year": 2013.0,
+   "oos": 61.17,
+   "oos_rate": 0.203
+  },
+  "BGD": {
+   "entity": "Bangladesh",
+   "oos_year": 2010.0,
+   "oos": 10.68,
+   "oos_rate": 0.281
+  },
+  "ETH": {
+   "entity": "Ethiopia",
+   "oos_year": 2015.0,
+   "oos": 10.3,
+   "oos_rate": 0.338
+  },
+  "IDN": {
+   "entity": "Indonesia",
+   "oos_year": 2018.0,
+   "oos": 6.99,
+   "oos_rate": 0.126
+  },
+  "SDN": {
+   "entity": "Sudan",
+   "oos_year": 2011.0,
+   "oos": 4.66,
+   "oos_rate": 0.475
+  },
+  "NER": {
+   "entity": "Niger",
+   "oos_year": 2017.0,
+   "oos": 3.62,
+   "oos_rate": 0.52
+  },
+  "MLI": {
+   "entity": "Mali",
+   "oos_year": 2018.0,
+   "oos": 2.95,
+   "oos_rate": 0.507
+  },
+  "BRA": {
+   "entity": "Brazil",
+   "oos_year": 2011.0,
+   "oos": 2.55,
+   "oos_rate": 0.069
+  },
+  "TCD": {
+   "entity": "Chad",
+   "oos_year": 2019.0,
+   "oos": 2.51,
+   "oos_rate": 0.467
+  },
+  "BFA": {
+   "entity": "Burkina Faso",
+   "oos_year": 2019.0,
+   "oos": 2.51,
+   "oos_rate": 0.376
+  },
+  "AGO": {
+   "entity": "Angola",
+   "oos_year": 2010.0,
+   "oos": 2.4,
+   "oos_rate": 0.33
+  },
+  "MEX": {
+   "entity": "Mexico",
+   "oos_year": 2018.0,
+   "oos": 2.37,
+   "oos_rate": 0.088
+  },
+  "CIV": {
+   "entity": "Cote d'Ivoire",
+   "oos_year": 2019.0,
+   "oos": 2.24,
+   "oos_rate": 0.278
+  },
+  "SYR": {
+   "entity": "Syria",
+   "oos_year": 2013.0,
+   "oos": 2.23,
+   "oos_rate": 0.411
+  },
+  "YEM": {
+   "entity": "Yemen",
+   "oos_year": 2016.0,
+   "oos": 2.21,
+   "oos_rate": 0.281
+  }
+ },
+ "B4_top_oos_rate": {
+  "SSD": {
+   "entity": "South Sudan",
+   "oos_year": 2015.0,
+   "oos_rate": 0.619
+  },
+  "NER": {
+   "entity": "Niger",
+   "oos_year": 2017.0,
+   "oos_rate": 0.52
+  },
+  "MLI": {
+   "entity": "Mali",
+   "oos_year": 2018.0,
+   "oos_rate": 0.507
+  },
+  "CAF": {
+   "entity": "Central African Republic",
+   "oos_year": 2012.0,
+   "oos_rate": 0.5
+  },
+  "DJI": {
+   "entity": "Djibouti",
+   "oos_year": 2015.0,
+   "oos_rate": 0.488
+  },
+  "SDN": {
+   "entity": "Sudan",
+   "oos_year": 2011.0,
+   "oos_rate": 0.475
+  },
+  "TCD": {
+   "entity": "Chad",
+   "oos_year": 2019.0,
+   "oos_rate": 0.467
+  },
+  "ERI": {
+   "entity": "Eritrea",
+   "oos_year": 2018.0,
+   "oos_rate": 0.449
+  },
+  "SYR": {
+   "entity": "Syria",
+   "oos_year": 2013.0,
+   "oos_rate": 0.411
+  },
+  "GIN": {
+   "entity": "Guinea",
+   "oos_year": 2014.0,
+   "oos_rate": 0.389
+  },
+  "BFA": {
+   "entity": "Burkina Faso",
+   "oos_year": 2019.0,
+   "oos_rate": 0.376
+  },
+  "ETH": {
+   "entity": "Ethiopia",
+   "oos_year": 2015.0,
+   "oos_rate": 0.338
+  },
+  "AGO": {
+   "entity": "Angola",
+   "oos_year": 2010.0,
+   "oos_rate": 0.33
+  },
+  "MRT": {
+   "entity": "Mauritania",
+   "oos_year": 2019.0,
+   "oos_rate": 0.322
+  },
+  "MHL": {
+   "entity": "Marshall Islands",
+   "oos_year": 2019.0,
+   "oos_rate": 0.303
+  }
+ },
+ "B5_sex": {
+  "n": 139,
+  "girls_majority_countries(>55%)": 17,
+  "boys_majority_countries(<45%)": 51,
+  "world_2019_girls_m": 127.7,
+  "world_2019_boys_m": 129.3,
+  "ssa_2019_girls_m": 54.4,
+  "ssa_2019_boys_m": 48.0,
+  "sa_2019_girls_m": 45.1,
+  "sa_2019_boys_m": 48.4,
+  "girls_majority_top": [
+   "Chad",
+   "Cote d'Ivoire",
+   "Yemen",
+   "Mozambique",
+   "Cameroon",
+   "Togo",
+   "Papua New Guinea",
+   "Uzbekistan",
+   "Peru",
+   "Saudi Arabia"
+  ],
+  "countries_2015plus": {
+   "countries_boys_majority": 98,
+   "countries_girls_majority": 41,
+   "children_girls_m": 36.653664,
+   "children_boys_m": 35.24404,
+   "n": 139
+  }
+ },
+ "C6_dropoff": {
+  "n": 125,
+  "median": 14.1,
+  "p75": 30.0,
+  "girls_larger_dropoff": 14,
+  "boys_larger_dropoff": 57
+ },
+ "C7_retention_leaks": {
+  "n": 19,
+  "countries": {
+   "MOZ": {
+    "entity": "Mozambique",
+    "dropoff_year": 2015.0,
+    "pri_pair": 91.5,
+    "sec_pair": 19.3,
+    "dropoff": 72.2
+   },
+   "BDI": {
+    "entity": "Burundi",
+    "dropoff_year": 2018.0,
+    "pri_pair": 92.8,
+    "sec_pair": 27.5,
+    "dropoff": 65.3
+   },
+   "SLE": {
+    "entity": "Sierra Leone",
+    "dropoff_year": 2015.0,
+    "pri_pair": 95.1,
+    "sec_pair": 32.5,
+    "dropoff": 62.6
+   },
+   "RWA": {
+    "entity": "Rwanda",
+    "dropoff_year": 2018.0,
+    "pri_pair": 94.8,
+    "sec_pair": 35.9,
+    "dropoff": 58.9
+   },
+   "CIV": {
+    "entity": "Cote d'Ivoire",
+    "dropoff_year": 2018.0,
+    "pri_pair": 90.3,
+    "sec_pair": 40.2,
+    "dropoff": 50.1
+   },
+   "TGO": {
+    "entity": "Togo",
+    "dropoff_year": 2017.0,
+    "pri_pair": 90.9,
+    "sec_pair": 41.0,
+    "dropoff": 49.9
+   },
+   "LSO": {
+    "entity": "Lesotho",
+    "dropoff_year": 2016.0,
+    "pri_pair": 90.6,
+    "sec_pair": 41.4,
+    "dropoff": 49.2
+   },
+   "CMR": {
+    "entity": "Cameroon",
+    "dropoff_year": 2016.0,
+    "pri_pair": 94.5,
+    "sec_pair": 46.0,
+    "dropoff": 48.5
+   },
+   "NIC": {
+    "entity": "Nicaragua",
+    "dropoff_year": 2010.0,
+    "pri_pair": 94.9,
+    "sec_pair": 48.5,
+    "dropoff": 46.4
+   },
+   "MAR": {
+    "entity": "Morocco",
+    "dropoff_year": 2017.0,
+    "pri_pair": 96.9,
+    "sec_pair": 63.5,
+    "dropoff": 33.4
+   },
+   "LAO": {
+    "entity": "Laos",
+    "dropoff_year": 2018.0,
+    "pri_pair": 91.5,
+    "sec_pair": 60.0,
+    "dropoff": 31.4
+   },
+   "IND": {
+    "entity": "India",
+    "dropoff_year": 2013.0,
+    "pri_pair": 92.3,
+    "sec_pair": 61.7,
+    "dropoff": 30.6
+   },
+   "TLS": {
+    "entity": "East Timor",
+    "dropoff_year": 2018.0,
+    "pri_pair": 92.3,
+    "sec_pair": 62.8,
+    "dropoff": 29.5
+   },
+   "PHL": {
+    "entity": "Philippines",
+    "dropoff_year": 2015.0,
+    "pri_pair": 95.1,
+    "sec_pair": 65.7,
+    "dropoff": 29.3
+   },
+   "BLZ": {
+    "entity": "Belize",
+    "dropoff_year": 2013.0,
+    "pri_pair": 95.7,
+    "sec_pair": 69.1,
+    "dropoff": 26.6
+   },
+   "MYS": {
+    "entity": "Malaysia",
+    "dropoff_year": 2014.0,
+    "pri_pair": 99.9,
+    "sec_pair": 74.7,
+    "dropoff": 25.2
+   },
+   "CPV": {
+    "entity": "Cape Verde",
+    "dropoff_year": 2018.0,
+    "pri_pair": 93.4,
+    "sec_pair": 70.4,
+    "dropoff": 23.0
+   },
+   "DOM": {
+    "entity": "Dominican Republic",
+    "dropoff_year": 2018.0,
+    "pri_pair": 92.7,
+    "sec_pair": 70.7,
+    "dropoff": 22.1
+   },
+   "BMU": {
+    "entity": "Bermuda",
+    "dropoff_year": 2011.0,
+    "pri_pair": 93.5,
+    "sec_pair": 72.8,
+    "dropoff": 20.6
+   }
+  }
+ },
+ "D8_lays_income": {
+  "Low income": {
+   "n": 20,
+   "lays_median": 4.34,
+   "eys_median": 7.34,
+   "lost_median": 2.87,
+   "waste_share_median": 0.44
+  },
+  "Lower middle income": {
+   "n": 43,
+   "lays_median": 6.13,
+   "eys_median": 10.16,
+   "lost_median": 3.83,
+   "waste_share_median": 0.39
+  },
+  "Upper middle income": {
+   "n": 51,
+   "lays_median": 8.01,
+   "eys_median": 12.35,
+   "lost_median": 4.04,
+   "waste_share_median": 0.34
+  },
+  "High income": {
+   "n": 60,
+   "lays_median": 10.65,
+   "eys_median": 13.39,
+   "lost_median": 2.67,
+   "waste_share_median": 0.2
+  }
+ },
+ "D8_lays_change_17_20": {
+  "n": 137,
+  "median": -0.054,
+  "share_improved": 0.474,
+  "by_income_median": {
+   "High income": -0.209,
+   "Low income": 0.1,
+   "Lower middle income": 0.139,
+   "Upper middle income": 0.033
+  }
+ },
+ "D9_lost_years": {
+  "n": 172,
+  "median_quality_leak": 3.57,
+  "median_share": 0.337,
+  "nga": {
+   "learn": 5.04,
+   "quality": 5.15,
+   "enrol": 3.81
+  }
+ },
+ "F_flagship": {
+  "world_weighted": {
+   "learn": 7.346,
+   "quality": 3.804,
+   "enrol": 2.85,
+   "n": 169.0,
+   "children_m": 1486.985
+  },
+  "bootstrap_95ci": [
+   {
+    "measure": "learn",
+    "point": 7.346,
+    "lo": 6.615,
+    "hi": 8.048,
+    "p_le_0": NaN
+   },
+   {
+    "measure": "quality",
+    "point": 3.804,
+    "lo": 3.526,
+    "hi": 4.006,
+    "p_le_0": NaN
+   },
+   {
+    "measure": "enrol",
+    "point": 2.85,
+    "lo": 2.219,
+    "hi": 3.547,
+    "p_le_0": NaN
+   },
+   {
+    "measure": "quality_minus_enrol",
+    "point": 0.954,
+    "lo": 0.182,
+    "hi": 1.6,
+    "p_le_0": 0.008
+   }
+  ],
+  "dominant_counts": {
+   "Quality": 127,
+   "Enrolment": 45
+  },
+  "by_income": {
+   "Low income": {
+    "learn": 4.25,
+    "quality": 3.373,
+    "enrol": 6.377,
+    "n": 20.0,
+    "children_m": 176.788,
+    "share_quality_dominant": 0.05
+   },
+   "Lower middle income": {
+    "learn": 6.382,
+    "quality": 4.099,
+    "enrol": 3.518,
+    "n": 42.0,
+    "children_m": 635.342,
+    "share_quality_dominant": 0.512
+   },
+   "Upper middle income": {
+    "learn": 8.53,
+    "quality": 3.991,
+    "enrol": 1.479,
+    "n": 49.0,
+    "children_m": 505.02,
+    "share_quality_dominant": 0.9
+   },
+   "High income": {
+    "learn": 10.654,
+    "quality": 2.589,
+    "enrol": 0.757,
+    "n": 58.0,
+    "children_m": 169.835,
+    "share_quality_dominant": 1.0
+   }
+  }
+ },
+ "N1_peers": {
+  "GHA": {
+   "learn": 5.96,
+   "quality": 6.16,
+   "enrol": 1.88,
+   "dominant_leak": "Quality"
+  },
+  "PAK": {
+   "learn": 5.08,
+   "quality": 4.29,
+   "enrol": 4.63,
+   "dominant_leak": "Enrolment"
+  },
+  "NGA": {
+   "learn": 5.04,
+   "quality": 5.15,
+   "enrol": 3.81,
+   "dominant_leak": "Quality"
+  },
+  "CIV": {
+   "learn": 4.81,
+   "quality": 3.25,
+   "enrol": 5.94,
+   "dominant_leak": "Enrolment"
+  },
+  "ETH": {
+   "learn": 4.35,
+   "quality": 3.46,
+   "enrol": 6.19,
+   "dominant_leak": "Enrolment"
+  },
+  "TCD": {
+   "learn": 2.83,
+   "quality": 2.48,
+   "enrol": 8.69,
+   "dominant_leak": "Enrolment"
+  },
+  "NER": {
+   "learn": 2.68,
+   "quality": 2.82,
+   "enrol": 8.5,
+   "dominant_leak": "Enrolment"
+  }
+ },
+ "E10_parity": [
+  {
+   "level": "Primary (net)",
+   "n": 153,
+   "girls_lag": 22,
+   "parity": 118,
+   "boys_lag": 13,
+   "median_gpi": 0.999,
+   "n_since_2000": 110,
+   "girls_lag_2000": 34,
+   "girls_lag_now_same_set": 14
+  },
+  {
+   "level": "Secondary (net)",
+   "n": 166,
+   "girls_lag": 32,
+   "parity": 68,
+   "boys_lag": 66,
+   "median_gpi": 1.018,
+   "n_since_2000": 109,
+   "girls_lag_2000": 25,
+   "girls_lag_now_same_set": 16
+  },
+  {
+   "level": "Tertiary (gross)",
+   "n": 180,
+   "girls_lag": 46,
+   "parity": 7,
+   "boys_lag": 127,
+   "median_gpi": 1.226,
+   "n_since_2000": 142,
+   "girls_lag_2000": 59,
+   "girls_lag_now_same_set": 36
+  }
+ ],
+ "E10_girls_lag_primary_worst": {
+  "AGO": {
+   "entity": "Angola",
+   "pri_gpi": 0.757,
+   "pri_year": 2011.0,
+   "region": "Sub-Saharan Africa"
+  },
+  "SSD": {
+   "entity": "South Sudan",
+   "pri_gpi": 0.761,
+   "pri_year": 2015.0,
+   "region": "Sub-Saharan Africa"
+  },
+  "TCD": {
+   "entity": "Chad",
+   "pri_gpi": 0.779,
+   "pri_year": 2016.0,
+   "region": "Sub-Saharan Africa"
+  },
+  "CAF": {
+   "entity": "Central African Republic",
+   "pri_gpi": 0.801,
+   "pri_year": 2012.0,
+   "region": "Sub-Saharan Africa"
+  },
+  "GIN": {
+   "entity": "Guinea",
+   "pri_gpi": 0.827,
+   "pri_year": 2016.0,
+   "region": "Sub-Saharan Africa"
+  },
+  "NGA": {
+   "entity": "Nigeria",
+   "pri_gpi": 0.831,
+   "pri_year": 2010.0,
+   "region": "Sub-Saharan Africa"
+  },
+  "PAK": {
+   "entity": "Pakistan",
+   "pri_gpi": 0.841,
+   "pri_year": 2018.0,
+   "region": "Middle East, North Africa, Afghanistan & Pakistan"
+  },
+  "NER": {
+   "entity": "Niger",
+   "pri_gpi": 0.861,
+   "pri_year": 2017.0,
+   "region": "Sub-Saharan Africa"
+  },
+  "YEM": {
+   "entity": "Yemen",
+   "pri_gpi": 0.88,
+   "pri_year": 2016.0,
+   "region": "Middle East, North Africa, Afghanistan & Pakistan"
+  },
+  "MLI": {
+   "entity": "Mali",
+   "pri_gpi": 0.899,
+   "pri_year": 2018.0,
+   "region": "Sub-Saharan Africa"
+  }
+ }
+}

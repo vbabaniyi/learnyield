@@ -1,0 +1,203 @@
+{
+ "H1_H2_robustness": [
+  {
+   "variant": "Baseline (HCI 2020, child-weighted)",
+   "n": 169,
+   "quality": 3.8,
+   "enrol": 2.85,
+   "diff": 0.95,
+   "ci_lo": 0.13,
+   "ci_hi": 1.51,
+   "H1_holds": true,
+   "low_income_enrol_dominant": 0.95,
+   "lower_mid_enrol_dominant": 0.48,
+   "upper_mid_enrol_dominant": 0.1,
+   "high_enrol_dominant": 0.0
+  },
+  {
+   "variant": "Unweighted (each country counts once)",
+   "n": 172,
+   "quality": 3.47,
+   "enrol": 2.71,
+   "diff": 0.77,
+   "ci_lo": 0.37,
+   "ci_hi": 1.14,
+   "H1_holds": true,
+   "low_income_enrol_dominant": 0.95,
+   "lower_mid_enrol_dominant": 0.49,
+   "upper_mid_enrol_dominant": 0.1,
+   "high_enrol_dominant": 0.0
+  },
+  {
+   "variant": "Excluding India and China",
+   "n": 167,
+   "quality": 3.72,
+   "enrol": 3.25,
+   "diff": 0.47,
+   "ci_lo": -0.16,
+   "ci_hi": 1.11,
+   "H1_holds": false,
+   "low_income_enrol_dominant": 0.95,
+   "lower_mid_enrol_dominant": 0.49,
+   "upper_mid_enrol_dominant": 0.1,
+   "high_enrol_dominant": 0.0
+  },
+  {
+   "variant": "Excluding the 80 countries with EYS 2020 = 2018",
+   "n": 91,
+   "quality": 3.92,
+   "enrol": 2.95,
+   "diff": 0.97,
+   "ci_lo": -0.26,
+   "ci_hi": 1.8,
+   "H1_holds": false,
+   "low_income_enrol_dominant": 0.92,
+   "lower_mid_enrol_dominant": 0.54,
+   "upper_mid_enrol_dominant": 0.11,
+   "high_enrol_dominant": 0.0
+  },
+  {
+   "variant": "Excluding the 20 LAYS carry-forwards",
+   "n": 149,
+   "quality": 3.73,
+   "enrol": 2.68,
+   "diff": 1.05,
+   "ci_lo": 0.17,
+   "ci_hi": 1.71,
+   "H1_holds": true,
+   "low_income_enrol_dominant": 0.93,
+   "lower_mid_enrol_dominant": 0.45,
+   "upper_mid_enrol_dominant": 0.09,
+   "high_enrol_dominant": 0.0
+  },
+  {
+   "variant": "HCI 2018 wave instead of 2020",
+   "n": 163,
+   "quality": 3.71,
+   "enrol": 2.95,
+   "diff": 0.76,
+   "ci_lo": 0.02,
+   "ci_hi": 1.4,
+   "H1_holds": true,
+   "low_income_enrol_dominant": 1.0,
+   "lower_mid_enrol_dominant": 0.53,
+   "upper_mid_enrol_dominant": 0.09,
+   "high_enrol_dominant": 0.0
+  },
+  {
+   "variant": "Ages 6-17 only (pre-primary shortfall removed, SE.PRE.ENRR)",
+   "n": 167,
+   "quality": 3.81,
+   "enrol": 2.06,
+   "diff": 1.74,
+   "ci_lo": 1.05,
+   "ci_hi": 2.27,
+   "H1_holds": true,
+   "low_income_enrol_dominant": 0.74,
+   "lower_mid_enrol_dominant": 0.29,
+   "upper_mid_enrol_dominant": 0.08,
+   "high_enrol_dominant": 0.0
+  },
+  {
+   "variant": "Extreme bound: enrolment leak minus 2 years",
+   "n": 169,
+   "quality": 3.8,
+   "enrol": 1.24,
+   "diff": 2.56,
+   "ci_lo": 1.8,
+   "ci_hi": 3.02,
+   "H1_holds": true,
+   "low_income_enrol_dominant": 0.65,
+   "lower_mid_enrol_dominant": 0.19,
+   "upper_mid_enrol_dominant": 0.06,
+   "high_enrol_dominant": 0.0
+  },
+  {
+   "variant": "Quality leak scaled down 20% (HLO error stress)",
+   "n": 169,
+   "quality": 3.04,
+   "enrol": 2.85,
+   "diff": 0.19,
+   "ci_lo": -0.57,
+   "ci_hi": 0.83,
+   "H1_holds": false,
+   "low_income_enrol_dominant": 1.0,
+   "lower_mid_enrol_dominant": 0.64,
+   "upper_mid_enrol_dominant": 0.18,
+   "high_enrol_dominant": 0.02
+  }
+ ],
+ "H1_breakeven_quality_overstatement": 0.251,
+ "H3_lays_change": {
+  "n": 137,
+  "median": -0.054,
+  "median_ci": [
+   -0.161,
+   0.056
+  ],
+  "share_improved": 0.474,
+  "wilcoxon_p": 0.11258464214315854,
+  "mean": -0.079,
+  "abs_change_gt_0.5": 30
+ },
+ "H3_sensitivity_2017_2018": {
+  "n": 157,
+  "median": 0.041,
+  "wilcoxon_p": 0.07257504178940671
+ },
+ "H4_girls_lag_primary": {
+  "n": 110,
+  "then": 34,
+  "now": 14,
+  "improved": 21,
+  "worsened": 1,
+  "mcnemar_p": 1.0967254638671875e-05,
+  "median_gpi_then": 0.997,
+  "median_gpi_now": 0.999
+ },
+ "H5_dropoff_sex": {
+  "n": 125,
+  "median_boys_minus_girls": 1.3,
+  "wilcoxon_p": 7.975901992938933e-08,
+  "boys_larger": 91,
+  "girls_larger": 34
+ },
+ "H6_spending_information": {
+  "n": 111,
+  "years": "spending and GDP 2014-2018 (same year); LAYS latest real",
+  "cv_mae_mean_only": 2.142,
+  "cv_mae_gdp": 0.919,
+  "cv_mae_gdp_spend": 0.931,
+  "cv_mae_gain_from_spend": -0.012,
+  "share_folds_spend_better": 0.715,
+  "coef_log_spend": 0.321,
+  "coef_ci95": [
+   -0.72,
+   1.363
+  ],
+  "p": 0.5453717290939234,
+  "corr_log_gdp_log_spend": 0.954
+ },
+ "holm": {
+  "H3_wilcoxon": {
+   "p": 0.11258464214315854,
+   "p_holm": 0.22516928428631708,
+   "reject_at_0.05": false
+  },
+  "H4_mcnemar": {
+   "p": 1.0967254638671875e-05,
+   "p_holm": 3.2901763916015625e-05,
+   "reject_at_0.05": true
+  },
+  "H5_wilcoxon": {
+   "p": 7.975901992938933e-08,
+   "p_holm": 3.1903607971755734e-07,
+   "reject_at_0.05": true
+  },
+  "H6_spend_coef": {
+   "p": 0.5453717290939234,
+   "p_holm": 0.5453717290939234,
+   "reject_at_0.05": false
+  }
+ }
+}

@@ -40,3 +40,4 @@
 | D036 | 2026-11-29 | Typology k=4 (most stable of 4–6: ARI p10 0.70); names from explicit ordered rules (an automatic naming bug produced "On track" for a 35%-quality-leak cluster and was fixed) | m10 | METHOD / QA |
 | D037 | 2026-11-29 | Priority index default weights 0.35/0.35/0.15/0.15 are a value judgement; robustness via 2,000 Dirichlet weightings. Action tiers use top-20 survival ≥80% / ≥30% | decision.py | METHOD |
 | D038 | 2026-11-29 | Materials scenario: a 1-year single-use baseline was replaced with an explicit baseline-life assumption (3/2/1 y), because the original overstated savings. Only price and CO2e factor are sourced | Self-review | QA |
+| D039 | 2026-11-29 | 40 countries are unranked (no HCI learning data or weights), incl. Somalia, Eritrea, Djibouti, Guinea-Bissau, Syria. Shown as "Unranked: no learning data", never as tier 5 | m12 | RESPONSIBLE-AI |

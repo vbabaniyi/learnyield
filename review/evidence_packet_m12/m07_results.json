@@ -1,0 +1,340 @@
+{
+ "n": 88,
+ "sample_note": "complete cases on FS4; same sample for all sets",
+ "experiments": [
+  {
+   "feature_set": "FS0 none (mean)",
+   "model": "Mean",
+   "n_features": 0,
+   "mae": 2.2571,
+   "mae_sd": 0.0161,
+   "r2": -0.0232
+  },
+  {
+   "feature_set": "FS1 income",
+   "model": "OLS",
+   "n_features": 1,
+   "mae": 0.9263,
+   "mae_sd": 0.0088,
+   "r2": 0.7863
+  },
+  {
+   "feature_set": "FS1 income",
+   "model": "Ridge",
+   "n_features": 1,
+   "mae": 0.9282,
+   "mae_sd": 0.0089,
+   "r2": 0.7862
+  },
+  {
+   "feature_set": "FS1 income",
+   "model": "RandomForest",
+   "n_features": 1,
+   "mae": 0.9209,
+   "mae_sd": 0.0227,
+   "r2": 0.7739
+  },
+  {
+   "feature_set": "FS1 income",
+   "model": "GradientBoosting",
+   "n_features": 1,
+   "mae": 0.9748,
+   "mae_sd": 0.0318,
+   "r2": 0.7447
+  },
+  {
+   "feature_set": "FS2 + enrolment",
+   "model": "OLS",
+   "n_features": 4,
+   "mae": 0.657,
+   "mae_sd": 0.0087,
+   "r2": 0.8942
+  },
+  {
+   "feature_set": "FS2 + enrolment",
+   "model": "Ridge",
+   "n_features": 4,
+   "mae": 0.6522,
+   "mae_sd": 0.0059,
+   "r2": 0.8957
+  },
+  {
+   "feature_set": "FS2 + enrolment",
+   "model": "RandomForest",
+   "n_features": 4,
+   "mae": 0.7468,
+   "mae_sd": 0.0175,
+   "r2": 0.8744
+  },
+  {
+   "feature_set": "FS2 + enrolment",
+   "model": "GradientBoosting",
+   "n_features": 4,
+   "mae": 0.7486,
+   "mae_sd": 0.0236,
+   "r2": 0.8679
+  },
+  {
+   "feature_set": "FS3 + spending",
+   "model": "OLS",
+   "n_features": 6,
+   "mae": 0.6314,
+   "mae_sd": 0.008,
+   "r2": 0.8976
+  },
+  {
+   "feature_set": "FS3 + spending",
+   "model": "Ridge",
+   "n_features": 6,
+   "mae": 0.6232,
+   "mae_sd": 0.0063,
+   "r2": 0.8996
+  },
+  {
+   "feature_set": "FS3 + spending",
+   "model": "RandomForest",
+   "n_features": 6,
+   "mae": 0.7288,
+   "mae_sd": 0.02,
+   "r2": 0.8753
+  },
+  {
+   "feature_set": "FS3 + spending",
+   "model": "GradientBoosting",
+   "n_features": 6,
+   "mae": 0.7284,
+   "mae_sd": 0.0281,
+   "r2": 0.8748
+  },
+  {
+   "feature_set": "FS4 + adult education & parity",
+   "model": "OLS",
+   "n_features": 9,
+   "mae": 0.6758,
+   "mae_sd": 0.0145,
+   "r2": 0.8861
+  },
+  {
+   "feature_set": "FS4 + adult education & parity",
+   "model": "Ridge",
+   "n_features": 9,
+   "mae": 0.6536,
+   "mae_sd": 0.0082,
+   "r2": 0.8929
+  },
+  {
+   "feature_set": "FS4 + adult education & parity",
+   "model": "RandomForest",
+   "n_features": 9,
+   "mae": 0.7251,
+   "mae_sd": 0.0205,
+   "r2": 0.8785
+  },
+  {
+   "feature_set": "FS4 + adult education & parity",
+   "model": "GradientBoosting",
+   "n_features": 9,
+   "mae": 0.7003,
+   "mae_sd": 0.0163,
+   "r2": 0.885
+  },
+  {
+   "feature_set": "FS-E enrolment only (no income)",
+   "model": "OLS",
+   "n_features": 3,
+   "mae": 0.8223,
+   "mae_sd": 0.009,
+   "r2": 0.8594
+  },
+  {
+   "feature_set": "FS-E enrolment only (no income)",
+   "model": "Ridge",
+   "n_features": 3,
+   "mae": 0.8178,
+   "mae_sd": 0.0098,
+   "r2": 0.8591
+  },
+  {
+   "feature_set": "FS-E enrolment only (no income)",
+   "model": "RandomForest",
+   "n_features": 3,
+   "mae": 0.773,
+   "mae_sd": 0.0185,
+   "r2": 0.8625
+  },
+  {
+   "feature_set": "FS-E enrolment only (no income)",
+   "model": "GradientBoosting",
+   "n_features": 3,
+   "mae": 0.8437,
+   "mae_sd": 0.0297,
+   "r2": 0.8399
+  }
+ ],
+ "comparisons": [
+  {
+   "challenger": "FS1 income | OLS",
+   "reference": "FS0 none (mean) | Mean",
+   "mae_gain_years": 1.331,
+   "win_rate": 1.0,
+   "clearly_better": true
+  },
+  {
+   "challenger": "FS2 + enrolment | OLS",
+   "reference": "FS1 income | OLS",
+   "mae_gain_years": 0.269,
+   "win_rate": 1.0,
+   "clearly_better": true
+  },
+  {
+   "challenger": "FS3 + spending | OLS",
+   "reference": "FS2 + enrolment | OLS",
+   "mae_gain_years": 0.026,
+   "win_rate": 1.0,
+   "clearly_better": false
+  },
+  {
+   "challenger": "FS4 + adult education & parity | OLS",
+   "reference": "FS3 + spending | OLS",
+   "mae_gain_years": -0.044,
+   "win_rate": 0.0,
+   "clearly_better": false
+  },
+  {
+   "challenger": "FS4 + adult education & parity | Ridge",
+   "reference": "FS2 + enrolment | OLS",
+   "mae_gain_years": 0.003,
+   "win_rate": 0.65,
+   "clearly_better": false
+  },
+  {
+   "challenger": "FS2 + enrolment | GradientBoosting",
+   "reference": "FS2 + enrolment | OLS",
+   "mae_gain_years": -0.092,
+   "win_rate": 0.0,
+   "clearly_better": false
+  },
+  {
+   "challenger": "FS2 + enrolment | RandomForest",
+   "reference": "FS2 + enrolment | OLS",
+   "mae_gain_years": -0.09,
+   "win_rate": 0.0,
+   "clearly_better": false
+  },
+  {
+   "challenger": "FS4 + adult education & parity | GradientBoosting",
+   "reference": "FS2 + enrolment | OLS",
+   "mae_gain_years": -0.043,
+   "win_rate": 0.0,
+   "clearly_better": false
+  },
+  {
+   "challenger": "FS4 + adult education & parity | RandomForest",
+   "reference": "FS2 + enrolment | OLS",
+   "mae_gain_years": -0.068,
+   "win_rate": 0.0,
+   "clearly_better": false
+  }
+ ],
+ "best_overall": {
+  "feature_set": "FS3 + spending",
+  "model": "Ridge",
+  "mae": 0.623
+ },
+ "simplest_adequate": "FS2 + enrolment | OLS",
+ "fs2_ols_standardised_coefs": {
+  "log_gdp": 0.972,
+  "pri": 0.393,
+  "sec": 0.816,
+  "ter": 0.544
+ },
+ "pi80_halfwidth_years": 0.943,
+ "hardest_countries": {
+  "KWT": {
+   "entity": "Kuwait",
+   "lays": 7.38,
+   "pred": 9.68,
+   "resid": -2.3,
+   "income": "High income",
+   "model_disagreement": 0.26
+  },
+  "ZAF": {
+   "entity": "South Africa",
+   "lays": 5.6,
+   "pred": 7.75,
+   "resid": -2.15,
+   "income": "Upper middle income",
+   "model_disagreement": 0.21
+  },
+  "DOM": {
+   "entity": "Dominican Republic",
+   "lays": 6.56,
+   "pred": 8.55,
+   "resid": -1.99,
+   "income": "Upper middle income",
+   "model_disagreement": 0.91
+  },
+  "BDI": {
+   "entity": "Burundi",
+   "lays": 5.16,
+   "pred": 3.23,
+   "resid": 1.93,
+   "income": "Low income",
+   "model_disagreement": 0.82
+  },
+  "PAN": {
+   "entity": "Panama",
+   "lays": 6.48,
+   "pred": 8.39,
+   "resid": -1.91,
+   "income": "High income",
+   "model_disagreement": 0.36
+  },
+  "EGY": {
+   "entity": "Egypt",
+   "lays": 6.53,
+   "pred": 8.3,
+   "resid": -1.77,
+   "income": "Lower middle income",
+   "model_disagreement": 0.17
+  },
+  "EST": {
+   "entity": "Estonia",
+   "lays": 11.72,
+   "pred": 10.16,
+   "resid": 1.56,
+   "income": "High income",
+   "model_disagreement": 0.94
+  },
+  "URY": {
+   "entity": "Uruguay",
+   "lays": 8.55,
+   "pred": 10.06,
+   "resid": -1.51,
+   "income": "High income",
+   "model_disagreement": 0.0
+  },
+  "UKR": {
+   "entity": "Ukraine",
+   "lays": 9.87,
+   "pred": 8.38,
+   "resid": 1.49,
+   "income": "Upper middle income",
+   "model_disagreement": 0.05
+  },
+  "MAR": {
+   "entity": "Morocco",
+   "lays": 6.32,
+   "pred": 7.8,
+   "resid": -1.48,
+   "income": "Lower middle income",
+   "model_disagreement": 0.96
+  }
+ },
+ "mean_abs_error_by_income": {
+  "High income": 0.72,
+  "Low income": 0.567,
+  "Lower middle income": 0.616,
+  "Upper middle income": 0.614
+ }
+}
