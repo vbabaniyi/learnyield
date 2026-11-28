@@ -36,3 +36,7 @@
 | D032 | 2026-11-28 | LAYS 2017→2020: reported as a null result (median −0.05, CI −0.16 to +0.06), not "learning fell" | Wilcoxon p=0.11 | FINDING |
 | D033 | 2026-11-28 | Spending vs income: "data cannot separate them" (corr 0.95; no CV gain; wide CI). No claim that spending doesn't matter | H6 | FINDING |
 | D034 | 2026-11-28 | Pre-primary indicator SE.PRE.ENRR added to the external downloads (sensitivity only) | Mission 6 | DATA |
+| D035 | 2026-11-29 | Prediction (light): simplest adequate model = OLS on log GDP + enrolment (CV MAE 0.66, n=88). Trees never beat it; spending adds no clear value. Saved as a benchmark only, not used for allocation | m07 results | METHOD |
+| D036 | 2026-11-29 | Typology k=4 (most stable of 4–6: ARI p10 0.70); names from explicit ordered rules (an automatic naming bug produced "On track" for a 35%-quality-leak cluster and was fixed) | m10 | METHOD / QA |
+| D037 | 2026-11-29 | Priority index default weights 0.35/0.35/0.15/0.15 are a value judgement; robustness via 2,000 Dirichlet weightings. Action tiers use top-20 survival ≥80% / ≥30% | decision.py | METHOD |
+| D038 | 2026-11-29 | Materials scenario: a 1-year single-use baseline was replaced with an explicit baseline-life assumption (3/2/1 y), because the original overstated savings. Only price and CO2e factor are sourced | Self-review | QA |

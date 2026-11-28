@@ -1,0 +1,433 @@
+{
+ "typology": {
+  "k": 4,
+  "n": 109,
+  "diagnostics": [
+   {
+    "k": 3,
+    "silhouette": 0.48,
+    "stability_ari_median": 0.865,
+    "stability_ari_p10": 0.386
+   },
+   {
+    "k": 4,
+    "silhouette": 0.415,
+    "stability_ari_median": 0.81,
+    "stability_ari_p10": 0.691
+   },
+   {
+    "k": 5,
+    "silhouette": 0.405,
+    "stability_ari_median": 0.75,
+    "stability_ari_p10": 0.684
+   },
+   {
+    "k": 6,
+    "silhouette": 0.403,
+    "stability_ari_median": 0.851,
+    "stability_ari_p10": 0.706
+   }
+  ],
+  "centroids": [
+   {
+    "cluster": 0,
+    "access": 14.93,
+    "retention": 47.21,
+    "quality": 40.04,
+    "type": "Retention leak",
+    "n": 27
+   },
+   {
+    "cluster": 1,
+    "access": 4.95,
+    "retention": 3.66,
+    "quality": 19.4,
+    "type": "On track",
+    "n": 38
+   },
+   {
+    "cluster": 2,
+    "access": 9.12,
+    "retention": 14.05,
+    "quality": 35.08,
+    "type": "In school, not learning",
+    "n": 37
+   },
+   {
+    "cluster": 3,
+    "access": 44.31,
+    "retention": 33.59,
+    "quality": 45.91,
+    "type": "Access gap",
+    "n": 7
+   }
+  ],
+  "members": {
+   "Access gap": [
+    "Central African Republic",
+    "Liberia",
+    "Mali",
+    "Niger",
+    "Pakistan",
+    "Sudan",
+    "South Sudan"
+   ],
+   "In school, not learning": [
+    "Albania",
+    "Armenia",
+    "Antigua and Barbuda",
+    "Azerbaijan",
+    "Bulgaria",
+    "Brazil",
+    "Bhutan",
+    "Colombia",
+    "Costa Rica",
+    "Dominican Republic",
+    "Georgia",
+    "Indonesia",
+    "India",
+    "Iran",
+    "Jamaica",
+    "Jordan",
+    "Saint Lucia",
+    "Sri Lanka",
+    "Morocco",
+    "Moldova",
+    "Marshall Islands",
+    "Montenegro",
+    "Malaysia",
+    "Oman",
+    "Panama",
+    "Peru",
+    "Philippines",
+    "Paraguay",
+    "Palestine",
+    "Romania",
+    "Saudi Arabia",
+    "El Salvador",
+    "East Timor",
+    "Tuvalu",
+    "Uruguay",
+    "Saint Vincent and the Grenadines",
+    "South Africa"
+   ],
+   "On track": [
+    "Australia",
+    "Austria",
+    "Belgium",
+    "Bahrain",
+    "Belarus",
+    "Switzerland",
+    "Chile",
+    "Cyprus",
+    "Czechia",
+    "Germany",
+    "Denmark",
+    "Spain",
+    "Estonia",
+    "Finland",
+    "France",
+    "United Kingdom",
+    "Greece",
+    "Croatia",
+    "Hungary",
+    "Iceland",
+    "Italy",
+    "South Korea",
+    "Luxembourg",
+    "Latvia",
+    "Macao",
+    "Netherlands",
+    "Norway",
+    "New Zealand",
+    "Poland",
+    "Portugal",
+    "Russia",
+    "Serbia",
+    "Slovakia",
+    "Slovenia",
+    "Turkey",
+    "Ukraine",
+    "United States",
+    "Uzbekistan"
+   ],
+   "Retention leak": [
+    "Angola",
+    "Burundi",
+    "Burkina Faso",
+    "Cote d'Ivoire",
+    "Cameroon",
+    "Comoros",
+    "Ethiopia",
+    "Ghana",
+    "Guinea",
+    "Guatemala",
+    "Honduras",
+    "Laos",
+    "Lesotho",
+    "Myanmar",
+    "Mozambique",
+    "Mauritania",
+    "Nicaragua",
+    "Papua New Guinea",
+    "Rwanda",
+    "Senegal",
+    "Sierra Leone",
+    "Eswatini",
+    "Chad",
+    "Togo",
+    "Tanzania",
+    "Vanuatu",
+    "Yemen"
+   ]
+  }
+ },
+ "typology_vs_dominant_leak": {
+  "Enrolment": {
+   "Access gap": 7,
+   "In school, not learning": 1,
+   "On track": 0,
+   "Retention leak": 21
+  },
+  "Quality": {
+   "Access gap": 0,
+   "In school, not learning": 36,
+   "On track": 38,
+   "Retention leak": 6
+  }
+ },
+ "priority": {
+  "n": 169,
+  "weights": {
+   "lost_learning_years_total": 0.35,
+   "yield_gap": 0.35,
+   "gender_gap": 0.15,
+   "stagnation": 0.15
+  },
+  "top20": [
+   {
+    "entity": "Tanzania",
+    "score": 87.1,
+    "rank": 1
+   },
+   {
+    "entity": "Bangladesh",
+    "score": 86.4,
+    "rank": 2
+   },
+   {
+    "entity": "Ethiopia",
+    "score": 85.9,
+    "rank": 3
+   },
+   {
+    "entity": "Mali",
+    "score": 85.7,
+    "rank": 4
+   },
+   {
+    "entity": "Angola",
+    "score": 85.4,
+    "rank": 5
+   },
+   {
+    "entity": "Niger",
+    "score": 85.1,
+    "rank": 6
+   },
+   {
+    "entity": "Yemen",
+    "score": 85.0,
+    "rank": 7
+   },
+   {
+    "entity": "Nigeria",
+    "score": 84.6,
+    "rank": 8
+   },
+   {
+    "entity": "Sudan",
+    "score": 82.3,
+    "rank": 9
+   },
+   {
+    "entity": "South Sudan",
+    "score": 82.2,
+    "rank": 10
+   },
+   {
+    "entity": "Chad",
+    "score": 81.0,
+    "rank": 11
+   },
+   {
+    "entity": "Democratic Republic of Congo",
+    "score": 80.0,
+    "rank": 12
+   },
+   {
+    "entity": "Afghanistan",
+    "score": 80.0,
+    "rank": 13
+   },
+   {
+    "entity": "Cameroon",
+    "score": 79.9,
+    "rank": 14
+   },
+   {
+    "entity": "Uganda",
+    "score": 79.8,
+    "rank": 15
+   },
+   {
+    "entity": "Iraq",
+    "score": 79.7,
+    "rank": 16
+   },
+   {
+    "entity": "Philippines",
+    "score": 79.3,
+    "rank": 17
+   },
+   {
+    "entity": "Pakistan",
+    "score": 79.1,
+    "rank": 18
+   },
+   {
+    "entity": "Guinea",
+    "score": 78.5,
+    "rank": 19
+   },
+   {
+    "entity": "Madagascar",
+    "score": 78.4,
+    "rank": 20
+   }
+  ],
+  "spearman_vs_random_weights": {
+   "median": 0.8592536422853165,
+   "p05": 0.4057928496842525
+  },
+  "top20_stable_share>=0.8": 8
+ },
+ "tiers": {
+  "1 Act now": 4,
+  "2 Act, and fill data gaps": 4,
+  "3 Prepare reversible action": 17,
+  "4 Monitor": 47,
+  "5 Not a priority on current evidence": 97
+ },
+ "tier_members": {
+  "1 Act now": [
+   "Tanzania",
+   "Ethiopia",
+   "Mali",
+   "Niger"
+  ],
+  "2 Act, and fill data gaps": [
+   "Bangladesh",
+   "Angola",
+   "Yemen",
+   "Nigeria"
+  ],
+  "3 Prepare reversible action": [
+   "Sudan",
+   "South Sudan",
+   "Chad",
+   "Democratic Republic of Congo",
+   "Afghanistan",
+   "Cameroon",
+   "Uganda",
+   "Iraq",
+   "Philippines",
+   "Pakistan",
+   "Guinea",
+   "Madagascar",
+   "Central African Republic",
+   "Rwanda",
+   "Liberia",
+   "Benin",
+   "Tajikistan"
+  ]
+ },
+ "matcher_counts": {
+  "primary": {
+   "Foundational learning": 127,
+   "Access": 38,
+   "Retention": 7
+  },
+  "access": 56,
+  "retention": 42,
+  "foundational": 150,
+  "materials": 164,
+  "sustainability": 38,
+  "girls_focus": 32,
+  "boys_focus": 28
+ },
+ "impact_nigeria": {
+  "code": "NGA",
+  "entity": "Nigeria",
+  "notes": [
+   "No government spending-per-student data in WDI: spending waste not estimated",
+   "Retention waste not estimated (needs same-year primary/secondary enrolment and spending)"
+  ],
+  "learning": {
+   "lost_years_per_child": 5.151657080383301,
+   "share_of_schooling_not_learning": 0.505560087588298,
+   "learning_years_recovered_per_cohort": [
+    1317818.244206991,
+    2635636.488413982,
+    5271272.976827964
+   ],
+   "assumption": "Scenario: 5%, 10%, 20% of the quality leak closed for one cohort; hypothetical, not an intervention effect"
+  },
+  "spending": null,
+  "retention": null,
+  "materials": {
+   "students": 21511454.1552428,
+   "books_saved_per_year": [
+    5736387.7747314125,
+    25813744.98629136,
+    107557270.776214
+   ],
+   "usd_saved_per_year": [
+    22945551.09892565,
+    129068724.9314568,
+    645343624.657284
+   ],
+   "tco2e_saved_per_year": [
+    15545.610869522128,
+    69955.2489128496,
+    291480.2038035399
+   ],
+   "assumption": "Low/central/high: books per student (2, 4, 6), book life without reuse (3, 2, 1) y vs with reuse (5, 5, 6) y (all ASSUMPTIONS); price US$4-6 (World Bank 2008, sourced); 2.71 kg CO2e/book (Wells et al. 2012, sourced). Potential savings, not measured outcomes"
+  }
+ },
+ "impact_priority_countries": {
+  "learning_years_recovered_per_cohort": [
+   6422546.5170207545,
+   12845093.034041509,
+   25690186.068083018
+  ],
+  "books_saved_per_year": [
+   45348448.83775733,
+   204068019.76990804,
+   850283415.70795
+  ],
+  "usd_saved_per_year": [
+   181393795.3510293,
+   1020340098.8495399,
+   5101700494.247701
+  ],
+  "tco2e_saved_per_year": [
+   122894.29635032233,
+   553024.3335764507,
+   2304268.056568544
+  ],
+  "spend_on_schooling_not_learning_usd": 5790020708.34827,
+  "countries": 25,
+  "countries_with_spending": 18
+ }
+}
