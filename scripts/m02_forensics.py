@@ -130,7 +130,7 @@ x["oos_stale"] = x.oos_latest < 2015
 show("oos_recency_vs_lays", x.dropna(subset=["oos_latest"]).groupby("oos_stale").lays_real.agg(["size", "mean"]).round(2).reset_index().to_dict("records"))
 
 ARTIFACTS.mkdir(exist_ok=True)
-(ARTIFACTS / "forensics.json").write_text(json.dumps(F, indent=1, default=str))
+(ARTIFACTS / "forensics.json").write_text(json.dumps(F, indent=1, default=str), encoding="utf-8")
 
 # 7. Visibility: how much of the aggregate is backed by recent country-level figures? ----------
 meta = pd.read_csv(ARTIFACTS.parent / "data" / "external" / "wb_countries.csv")
@@ -152,4 +152,4 @@ for cutoff in (2015, 2010):
                     "visible_share": round(sub.oos.sum() / agg_v, 3), "missing": sorted(members - set(sub.code))}
     vis[f"latest_from_{cutoff}"] = row
 show("oos_visibility", vis)
-(ARTIFACTS / "forensics.json").write_text(json.dumps(F, indent=1, default=str))
+(ARTIFACTS / "forensics.json").write_text(json.dumps(F, indent=1, default=str), encoding="utf-8")

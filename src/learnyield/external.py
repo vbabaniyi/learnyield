@@ -65,7 +65,7 @@ def fetch(code: str, force: bool = False, date: str = "1990:2024") -> pd.DataFra
         "url": r.url, "downloaded_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "rows": len(df), "non_null": int(df.value.notna().sum()),
     }
-    (EXTERNAL / f"wb_{code}.json").write_text(json.dumps(sidecar, indent=2))
+    (EXTERNAL / f"wb_{code}.json").write_text(json.dumps(sidecar, indent=2), encoding="utf-8")
     return df
 
 
@@ -73,7 +73,7 @@ def load(code: str) -> pd.DataFrame:
     """Country rows only (ISO3 present; WB aggregates have ISO3-like codes but are filtered via region metadata)."""
     df = pd.read_csv(EXTERNAL / f"wb_{code}.csv")
     df["code"] = df["code"].replace(WB_TO_OWID)
-    agg = set(json.loads((EXTERNAL / "wb_aggregates.json").read_text()))
+    agg = set(json.loads((EXTERNAL / "wb_aggregates.json").read_text(encoding="utf-8")))
     return df[df.code.notna() & ~df.code.isin(agg)].dropna(subset=["value"])
 
 
@@ -81,11 +81,11 @@ def fetch_aggregate_codes(force: bool = False) -> list[str]:
     """World Bank region/income aggregates carry 3-letter codes too; list them so they can be excluded."""
     out = EXTERNAL / "wb_aggregates.json"
     if out.exists() and not force:
-        return json.loads(out.read_text())
+        return json.loads(out.read_text(encoding="utf-8"))
     r = requests.get(f"{API}/country", params={"format": "json", "per_page": 400}, headers=HEADERS, timeout=60)
     r.raise_for_status()
     agg = sorted(c["id"] for c in r.json()[1] if c["region"]["value"] == "Aggregates")
-    out.write_text(json.dumps(agg))
+    out.write_text(json.dumps(agg), encoding="utf-8")
     return agg
 
 
@@ -100,5 +100,5 @@ def fetch_country_meta(force: bool = False) -> pd.DataFrame:
             for c in r.json()[1] if c["region"]["value"] != "Aggregates"]
     df = pd.DataFrame(rows)
     df.to_csv(out, index=False)
-    (EXTERNAL / "wb_countries.json").write_text(json.dumps({"url": r.url, "downloaded_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "rows": len(df)}, indent=2))
+    (EXTERNAL / "wb_countries.json").write_text(json.dumps({"url": r.url, "downloaded_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "rows": len(df)}, indent=2), encoding="utf-8")
     return df

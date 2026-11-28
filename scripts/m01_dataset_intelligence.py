@@ -22,7 +22,7 @@ d = load_all()
 # --- hashes ----------------------------------------------------------------
 hashes = {f: hashlib.sha256((RAW / f).read_bytes()).hexdigest() for f in FILES.values()}
 METADATA.mkdir(parents=True, exist_ok=True)
-(METADATA / "raw_hashes.json").write_text(json.dumps(hashes, indent=2))
+(METADATA / "raw_hashes.json").write_text(json.dumps(hashes, indent=2), encoding="utf-8")
 
 # --- per-file profile --------------------------------------------------------
 measures = {k: [c for c in v.columns if c not in ("entity", "code", "year", "unit")] for k, v in d.items()}
@@ -132,5 +132,5 @@ manifest = {
     },
 }
 ARTIFACTS.mkdir(exist_ok=True)
-(ARTIFACTS / "dataset_manifest.json").write_text(json.dumps(manifest, indent=2))
+(ARTIFACTS / "dataset_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 print("wrote manifest")

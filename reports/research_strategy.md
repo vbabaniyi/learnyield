@@ -1,4 +1,66 @@
-# Research strategy (Mission 3)
+# Research strategy (Mission 3), v2 after independent critique
+
+> **v2 (2026-11-28):** the v1 flagship ("the data goes dark where the children are") was rejected by the
+> independent critic (`review/critic_m3.md`). Its central claim, that these children are invisible to
+> country-level data, is contradicted by WDI/UIS primary-age data for 51 of the 70 "invisible" countries, and
+> the "access–quality trap" is an algebraic consequence of HCI construction. The resolution is in
+> `review/review_resolution.md`. Section 0 supersedes the v1 record below it.
+
+## 0. v2 selection (authoritative)
+
+**Flagship question:**
+> *Of the 14 years of school a child could get, how many become learning, and is the leak mainly children
+> not enrolled or children enrolled but not learning?*
+
+**Method:** the 14-year yield decomposition, an accounting identity on World Bank HCI components
+(172 countries):
+`14 = LAYS (learning) + (EYS − LAYS) (quality leak) + (14 − EYS) (enrolment leak: access + retention)`.
+
+The **LearnYield** score is `LAYS / 14`, the share of possible school years that become learning.
+
+**Thesis:**
+> The headline problem ("257m out of school") is the smaller leak. Child-weighted, a school-age child loses
+> about 3.9 years to schooling that doesn't produce learning and about 3.0 years to not being enrolled. Which
+> leak dominates shifts with development:
+> - Enrolment dominates in 95% of low-income countries.
+> - Quality dominates in 89% of upper-middle-income countries and in all high-income ones.
+> - Lower-middle-income countries are split (51% quality-dominant), so a single global prescription
+>   misallocates.
+>
+> LearnYield diagnoses each country's leak and matches it to an intervention type.
+> (Exploratory figures; confirmed with uncertainty in Mission 6.)
+
+**Supporting investigations:**
+
+1. **S1. Within the enrolment leak: access or retention?**
+   - Source: the supplied OOS rates and same-year primary→secondary drop-off.
+   - Gives: the "retention-leak" list (19 countries with primary ≥90% and drop-off ≥20 points), and an access
+     list (high OOS rate, low primary NER).
+   - Coverage is stated for every country.
+2. **S2. Who is left behind (brief Q2), reported straight.**
+   - Parity by level: World near parity; girls the majority of out-of-school children in SSA and the Sahel;
+     boys lag more often at secondary and tertiary.
+   - Gender gaps feed the priority index. No novelty claim.
+3. **S3. Fragility of the priority ranking.**
+   - Rank stability under random weights.
+   - Inclusion or exclusion of countries lacking OOS data.
+   - Pre-primary years in or out of the enrolment leak.
+   - The spending-vs-income check is reported as inconclusive (CV, CI).
+
+**Caveats stated up front:**
+- The decomposition is an identity: it attributes, it does not explain causes.
+- Ages 4–5 count toward the enrolment leak (pre-primary is often optional).
+- HLO test vintages differ by country.
+- EYS 2020 is carried forward from 2018 for 80 countries.
+- Child weights use WB school-age population, with the latest available year where 2020 is missing.
+
+**Rescored after critique** (same 10 criteria, max 50):
+- v2 flagship: 41. Originality 3: the decomposition is simple, but framing it as a yield ledger is new for this
+  brief. Statistical defensibility 5: an identity, uncertainty only from inputs. Data 5: 172 countries.
+- v1 C1 (visibility): falls to 29, because originality, defensibility and data scores were cut after C1–C4.
+- C2: withdrawn as a "discovery". C4 (gender reversal): withdrawn (fails at World level).
+
+# v1 record (superseded)
 
 Evidence used to score candidates: `artifacts/forensics.json` (Mission 2) and `artifacts/m03_sweep.txt`
 (`scripts/m03_feasibility_sweep.py`). All Mission 3 numbers are **exploratory**. Mission 6 confirms them with

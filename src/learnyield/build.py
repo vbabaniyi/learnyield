@@ -125,6 +125,10 @@ def build_latest(d=None) -> pd.DataFrame:
     # --- school-age population and growth ----------------------------------------------------
     pop = school_age_pop().pivot_table(index="code", columns="year", values="pop_school")
     out["pop_school_2020"] = pop.get(2020)
+    # Fallback for weights only: latest available school-age population (USA, BRA, JPN, FRA... lack 2020)
+    lp = school_age_pop().dropna(subset=["pop_school"]).query("year >= 2010").sort_values("year").groupby("code").tail(1).set_index("code")
+    out["pop_school_w"] = out["pop_school_2020"].combine_first(lp.pop_school)
+    out["pop_school_w_year"] = np.where(out["pop_school_2020"].notna(), 2020, lp.year.reindex(out.index))
     out["pop_school_growth_10_20"] = pop.get(2020) / pop.get(2010) - 1
     prm = wb_wide("SP.PRM.TOTL.IN"); sec = wb_wide("SP.SEC.TOTL.IN")
     out["pop_pri_2020"] = prm.get(2020)
@@ -132,6 +136,12 @@ def build_latest(d=None) -> pd.DataFrame:
 
     # --- derived ---------------------------------------------------------------------------
     out["oos_rate_basis_pop"] = out.oos_rate.notna()
+    # 14-year yield decomposition (HCI 2020 wave): 14 = LAYS + quality leak + enrolment leak
+    out["yield_learning"] = out.lays_2020
+    out["leak_quality"] = out.eys - out.lays_2020
+    out["leak_enrolment"] = 14 - out.eys
+    out["learnyield"] = out.lays_2020 / 14
+    out["dominant_leak"] = np.where(out.leak_quality.isna(), None, np.where(out.leak_quality > out.leak_enrolment, "Quality", "Enrolment"))
     out["full_profile"] = out.oos_recent & out.lays.notna() & out.dropoff.notna() & out.no_edu_2020.notna()
     return out
 

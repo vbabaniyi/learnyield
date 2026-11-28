@@ -9,7 +9,7 @@ from learnyield.paths import METADATA, RAW
 
 
 def test_raw_files_unchanged():
-    expected = json.loads((METADATA / "raw_hashes.json").read_text())
+    expected = json.loads((METADATA / "raw_hashes.json").read_text(encoding="utf-8"))
     for f, h in expected.items():
         assert hashlib.sha256((RAW / f).read_bytes()).hexdigest() == h, f"{f} was modified"
 

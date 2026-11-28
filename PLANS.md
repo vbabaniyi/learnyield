@@ -8,7 +8,7 @@ Status: TODO / IN PROGRESS / DONE / N/A. Evidence lives in `reports/`, `artifact
 | 0 | Competition intelligence and environment | Yes | DONE | `reports/competition_brief.md` with every item VERIFIED/ASSUMED; raw data read-only and hashed; venv, settings, agents and git in place |
 | 1 | Dataset intelligence and paradigm selection | Yes | DONE | `artifacts/dataset_manifest.json` plus `reports/dataset_intelligence.md`; coverage counts reproduced by code; paradigm chosen with justification |
 | 2 | Data forensics and quality; external data download | Yes | DONE | `reports/data_quality_report.md` (traps verified by code, coverage matrix, leakage/limitations register); external WDI/HCI data downloaded by script with URL and date; indicator codes verified |
-| 3 | Research question discovery (critic review) | Yes | IN PROGRESS (awaiting critic) | 10 or more candidate questions scored; flagship plus 2–3 supporting; differentiation matrix; scientific-critic review resolved |
+| 3 | Research question discovery (critic review) | Yes | DONE (v1 flagship rejected by critic, v2 adopted) | 10 or more candidate questions scored; flagship plus 2–3 supporting; differentiation matrix; scientific-critic review resolved |
 | 4 | Harmonisation and analytical tables | Yes | DONE | `data/processed/country_panel.parquet` and `country_latest.parquet` built by a tested pipeline; transformation ledger |
 | 5 | Discovery EDA: brief analyses A–E ★ | Yes | TODO | Each of the 10 analyses in brief §5 has a number, a labelled chart and a footer; insight register |
 | 6 | Statistical investigation | Yes | TODO | Bootstrap CIs for headline numbers; associations tested with stated n; null results reported |
