@@ -1,4 +1,22 @@
-# Research strategy (Mission 3), v2 after independent critique
+# Research strategy (Mission 3), v3 after the second independent critique
+
+> **v3 (2026-11-29). This box is authoritative and supersedes the v2 thesis below.** The Mission 12 critic showed
+> that the "quality leak" is relative to the HCI's 625 benchmark (TIMSS advanced). At a 550 standard the World
+> comparison reverses. Which leak dominates by income is close to a restatement of the HCI construction (one
+> expected-years cut-off near 10 reproduces 98.8% of classifications).
+>
+> **Current thesis.** "The 257 million out of school are half the story."
+> - Worldwide, years lost to low learning are **0.7–1.3× the years lost to non-enrolment** under every learning
+>   standard tested (500–625). An out-of-school-only strategy addresses about half the loss.
+> - In **low-income countries, non-enrolment is the larger leak under every standard** (95–100%).
+> - Elsewhere, which leak is larger depends on the learning standard, so LearnYield shows both leaks, lets the planner
+>   pick the standard, and matches interventions using a leak typology.
+> - The income pattern is offered as a transparent triage rule (expected years ≳10 means low learning is the larger
+>   leak at 625), not as a discovery.
+>
+> Resolution: `review/review_resolution.md`.
+
+## v2 record (superseded)
 
 > **v2 (2026-11-28):** the v1 flagship ("the data goes dark where the children are") was rejected by the
 > independent critic (`review/critic_m3.md`). Its central claim, that these children are invisible to

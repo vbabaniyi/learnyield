@@ -199,169 +199,243 @@
  "priority": {
   "n": 169,
   "weights": {
-   "lost_learning_years_total": 0.35,
-   "yield_gap": 0.35,
-   "gender_gap": 0.15,
-   "stagnation": 0.15
+   "lost_learning_years_total": 0.4,
+   "yield_gap": 0.4,
+   "gender_gap": 0.2,
+   "stagnation": 0.0
   },
   "top20": [
    {
-    "entity": "Tanzania",
-    "score": 87.1,
+    "entity": "Niger",
+    "score": 93.1,
     "rank": 1
    },
    {
-    "entity": "Bangladesh",
-    "score": 86.4,
+    "entity": "Angola",
+    "score": 91.6,
     "rank": 2
    },
    {
-    "entity": "Ethiopia",
-    "score": 85.9,
+    "entity": "Yemen",
+    "score": 91.3,
     "rank": 3
    },
    {
-    "entity": "Mali",
-    "score": 85.7,
+    "entity": "Chad",
+    "score": 90.9,
     "rank": 4
    },
    {
-    "entity": "Angola",
-    "score": 85.4,
+    "entity": "Nigeria",
+    "score": 90.6,
     "rank": 5
    },
    {
-    "entity": "Niger",
-    "score": 85.1,
+    "entity": "Mali",
+    "score": 90.2,
     "rank": 6
    },
    {
-    "entity": "Yemen",
-    "score": 85.0,
+    "entity": "Ethiopia",
+    "score": 90.1,
     "rank": 7
    },
    {
-    "entity": "Nigeria",
-    "score": 84.6,
+    "entity": "Pakistan",
+    "score": 89.8,
     "rank": 8
    },
    {
-    "entity": "Sudan",
-    "score": 82.3,
+    "entity": "Afghanistan",
+    "score": 89.3,
     "rank": 9
    },
    {
     "entity": "South Sudan",
-    "score": 82.2,
+    "score": 88.1,
     "rank": 10
    },
    {
-    "entity": "Chad",
-    "score": 81.0,
+    "entity": "Tanzania",
+    "score": 87.7,
     "rank": 11
    },
    {
-    "entity": "Democratic Republic of Congo",
-    "score": 80.0,
+    "entity": "Cote d'Ivoire",
+    "score": 86.8,
     "rank": 12
    },
    {
-    "entity": "Afghanistan",
-    "score": 80.0,
+    "entity": "Bangladesh",
+    "score": 86.4,
     "rank": 13
    },
    {
-    "entity": "Cameroon",
-    "score": 79.9,
+    "entity": "Sudan",
+    "score": 86.0,
     "rank": 14
    },
    {
-    "entity": "Uganda",
-    "score": 79.8,
+    "entity": "South Africa",
+    "score": 85.5,
     "rank": 15
    },
    {
-    "entity": "Iraq",
-    "score": 79.7,
+    "entity": "Rwanda",
+    "score": 84.8,
     "rank": 16
    },
    {
-    "entity": "Philippines",
-    "score": 79.3,
+    "entity": "Iraq",
+    "score": 84.6,
     "rank": 17
    },
    {
-    "entity": "Pakistan",
-    "score": 79.1,
+    "entity": "Guinea",
+    "score": 84.3,
     "rank": 18
    },
    {
-    "entity": "Guinea",
-    "score": 78.5,
+    "entity": "Democratic Republic of Congo",
+    "score": 84.3,
     "rank": 19
    },
    {
     "entity": "Madagascar",
-    "score": 78.4,
+    "score": 83.1,
     "rank": 20
    }
   ],
   "spearman_vs_random_weights": {
-   "median": 0.8592536422853165,
-   "p05": 0.4057928496842525
+   "median": 0.9274986325891303,
+   "p05": 0.7882417582417582
   },
-  "top20_stable_share>=0.8": 8
+  "top20_stable_share>=0.8": 11,
+  "prior_sensitivity": {
+   "uniform Dirichlet(1), 3 components": {
+    "n": 11,
+    "countries": [
+     "Afghanistan",
+     "Angola",
+     "Cote d'Ivoire",
+     "Mali",
+     "Niger",
+     "Nigeria",
+     "Pakistan",
+     "South Sudan",
+     "Chad",
+     "Yemen",
+     "South Africa"
+    ]
+   },
+   "dispersed Dirichlet(0.5), 3 components": {
+    "n": 9,
+    "countries": [
+     "Afghanistan",
+     "Angola",
+     "Cote d'Ivoire",
+     "Mali",
+     "Niger",
+     "Nigeria",
+     "South Sudan",
+     "Chad",
+     "Yemen"
+    ]
+   },
+   "concentrated near defaults Dirichlet(8,8,4)": {
+    "n": 15,
+    "countries": [
+     "Afghanistan",
+     "Angola",
+     "Bangladesh",
+     "Cote d'Ivoire",
+     "Ethiopia",
+     "Mali",
+     "Niger",
+     "Nigeria",
+     "Pakistan",
+     "Sudan",
+     "South Sudan",
+     "Chad",
+     "Tanzania",
+     "Yemen",
+     "South Africa"
+    ]
+   },
+   "uniform incl. stagnation, 4 components": {
+    "n": 8,
+    "countries": [
+     "Angola",
+     "Bangladesh",
+     "Cameroon",
+     "Mali",
+     "Niger",
+     "Nigeria",
+     "Tanzania",
+     "Yemen"
+    ]
+   }
+  },
+  "robust_under_all_priors": [
+   "Angola",
+   "Mali",
+   "Niger",
+   "Nigeria",
+   "Yemen"
+  ]
  },
  "tiers": {
-  "1 Act now": 4,
-  "2 Act, and fill data gaps": 4,
-  "3 Prepare reversible action": 17,
-  "4 Monitor": 47,
-  "5 Not a priority on current evidence": 97
+  "1 Act now": 6,
+  "2 Act, and fill data gaps": 5,
+  "3 Prepare reversible action": 15,
+  "4 Monitor": 18,
+  "5 Not a priority on current evidence": 125
  },
  "tier_members": {
   "1 Act now": [
-   "Tanzania",
-   "Ethiopia",
+   "Niger",
+   "Chad",
    "Mali",
-   "Niger"
+   "Pakistan",
+   "Cote d'Ivoire",
+   "South Africa"
   ],
   "2 Act, and fill data gaps": [
-   "Bangladesh",
    "Angola",
    "Yemen",
-   "Nigeria"
+   "Nigeria",
+   "Afghanistan",
+   "South Sudan"
   ],
   "3 Prepare reversible action": [
+   "Ethiopia",
+   "Tanzania",
+   "Bangladesh",
    "Sudan",
-   "South Sudan",
-   "Chad",
-   "Democratic Republic of Congo",
-   "Afghanistan",
-   "Cameroon",
-   "Uganda",
-   "Iraq",
-   "Philippines",
-   "Pakistan",
-   "Guinea",
-   "Madagascar",
-   "Central African Republic",
    "Rwanda",
+   "Iraq",
+   "Guinea",
+   "Democratic Republic of Congo",
+   "Uganda",
+   "Central African Republic",
    "Liberia",
+   "Burundi",
    "Benin",
-   "Tajikistan"
+   "Philippines",
+   "Togo"
   ]
  },
  "matcher_counts": {
   "primary": {
-   "Foundational learning": 127,
-   "Access": 38,
-   "Retention": 7
+   "Foundational learning": 84,
+   "Maintain and monitor": 38,
+   "Retention": 27,
+   "Access": 23
   },
   "access": 56,
   "retention": 42,
-  "foundational": 150,
-  "materials": 164,
+  "foundational": 107,
+  "materials": 100,
   "sustainability": 38,
   "girls_focus": 32,
   "boys_focus": 28
@@ -381,7 +455,7 @@
     2635636.488413982,
     5271272.976827964
    ],
-   "assumption": "Scenario: 5%, 10%, 20% of the quality leak closed for one cohort; hypothetical, not an intervention effect"
+   "assumption": "Learning-years at stake per cohort IF 5%, 10%, 20% of the learning shortfall (vs the HCI benchmark) were closed. The shares are assumptions with no evidence anchor, not effects of any programme"
   },
   "spending": null,
   "retention": null,
@@ -389,45 +463,45 @@
    "students": 21511454.1552428,
    "books_saved_per_year": [
     5736387.7747314125,
-    25813744.98629136,
-    107557270.776214
+    19360308.73971852,
+    28681938.87365707
    ],
    "usd_saved_per_year": [
     22945551.09892565,
-    129068724.9314568,
-    645343624.657284
+    96801543.6985926,
+    172091633.2419424
    ],
    "tco2e_saved_per_year": [
     15545.610869522128,
-    69955.2489128496,
-    291480.2038035399
+    52466.43668463719,
+    77728.05434761065
    ],
-   "assumption": "Low/central/high: books per student (2, 4, 6), book life without reuse (3, 2, 1) y vs with reuse (5, 5, 6) y (all ASSUMPTIONS); price US$4-6 (World Bank 2008, sourced); 2.71 kg CO2e/book (Wells et al. 2012, sourced). Potential savings, not measured outcomes"
+   "assumption": "GROSS potential savings before reuse-programme running costs (not costed). Low/central/high: books per student (2, 3, 4), book life without reuse (3, 2, 2) y vs with reuse (5, 5, 6) y (all assumptions); price US$4-6 (World Bank 2008 benchmark for SSA secondary textbooks, a proxy elsewhere); 2.71 kg CO2e per printed paperback (Wells et al. 2012, proxy for a textbook)"
   }
  },
  "impact_priority_countries": {
   "learning_years_recovered_per_cohort": [
-   6422546.5170207545,
-   12845093.034041509,
-   25690186.068083018
+   6583003.311603576,
+   13166006.623207152,
+   26332013.246414304
   ],
   "books_saved_per_year": [
-   45348448.83775733,
-   204068019.76990804,
-   850283415.70795
+   48226465.94027498,
+   162764322.5484281,
+   241132329.70137498
   ],
   "usd_saved_per_year": [
-   181393795.3510293,
-   1020340098.8495399,
-   5101700494.247701
+   192905863.76109993,
+   813821612.7421403,
+   1446793978.2082498
   ],
   "tco2e_saved_per_year": [
-   122894.29635032233,
-   553024.3335764507,
-   2304268.056568544
+   130693.7226981452,
+   441091.31410623994,
+   653468.6134907261
   ],
-  "spend_on_schooling_not_learning_usd": 5790020708.34827,
-  "countries": 25,
-  "countries_with_spending": 18
+  "spend_on_schooling_not_learning_usd": 12517963472.615938,
+  "countries": 26,
+  "countries_with_spending": 20
  }
 }

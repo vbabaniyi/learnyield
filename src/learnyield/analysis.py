@@ -154,3 +154,26 @@ def bootstrap_weighted(D: pd.DataFrame, n_boot: int = 2000, seed: int = 0) -> pd
     rows.append({"measure": "quality_minus_enrol", "point": point["quality"] - point["enrol"], "lo": np.percentile(diff, 2.5), "hi": np.percentile(diff, 97.5),
                  "p_le_0": float((diff <= 0).mean())})
     return pd.DataFrame(rows)
+
+
+def decomposition_at_benchmark(D: pd.DataFrame, benchmark: float = 625.0) -> pd.DataFrame:
+    """Re-express the learning leak against a different 'full learning' test score.
+    HCI: LAYS = EYS x HLO/625, where 625 = TIMSS advanced benchmark. Implied HLO = 625 x LAYS / EYS.
+    At benchmark b: learning = EYS x min(HLO/b, 1); low-learning leak = EYS - learning. Enrolment leak unchanged."""
+    x = D.copy()
+    eys = x.learn + x.quality
+    hlo = 625 * x.learn / eys
+    x["learn"] = eys * np.minimum(hlo / benchmark, 1)
+    x["quality"] = eys - x.learn
+    x["dominant_leak"] = np.where(x.quality > x.enrol, "Quality", "Enrolment")
+    return x
+
+
+def eys_threshold(D: pd.DataFrame) -> tuple[float, float]:
+    """Single expected-years cut-off that best reproduces the dominant-leak classification (and its accuracy)."""
+    eys = 14 - D.enrol
+    qd = D.dominant_leak == "Quality"
+    grid = np.arange(6, 14, 0.01)
+    acc = [((eys > t) == qd).mean() for t in grid]
+    i = int(np.argmax(acc))
+    return float(grid[i]), float(acc[i])

@@ -23,20 +23,28 @@ data for 172 countries, LearnYield splits those years exactly:
 
 ![Decomposition by income group](reports/figures/F1_decomp_income.png)
 
-- Child-weighted across 169 countries (1.49bn school-age children), the average is **7.3 years of learning**,
-  **3.8 years in school without learning** and **2.9 years not enrolled**.
-- **Which leak dominates depends on development, and this held in all 9 robustness variants.**
-  - Low-income countries lose most years to non-enrolment.
-  - Upper-middle and high-income countries lose them inside the classroom.
-  - Lower-middle-income countries (Nigeria, Pakistan, India, Bangladesh) are split, so they need country-level
-    diagnosis.
+- **The 257 million out of school are half the story.**
+  - Child-weighted across 169 countries (1.49bn school-age children), years lost to low learning are
+    **0.7–1.3×** the years lost to non-enrolment.
+  - Low learning is measured against a test benchmark, so the ratio depends on the standard. It ranges from 2.0
+    to 3.8 years against 2.9 years not enrolled across standards of 500–625.
+- **In low-income countries, non-enrolment is the larger leak under every standard tested** (95–100% of them).
+  Getting children into school comes first there.
+- **Elsewhere, which leak is larger depends on the learning standard.** So the app shows both leaks, lets the
+  planner choose the standard, and matches interventions using a stable four-type leak typology.
 - **Nigeria** has no rows in the standard global out-of-school dataset. Published estimates range from about 7m
-  to 20m depending on age range and method. Its largest *measured* leak is inside school: **5.2 years** in
-  school without learning, against 3.8 years not enrolled.
+  to 20m, depending on age range and method.
+  - It loses **5.2 years to low learning and 3.8 to non-enrolment** (2018 data). The split flips with its 2017
+    HCI enrolment estimate.
+  - So both leaks need action: foundational learning **and** access.
+- **The five most robust priority countries** (top 20 under every weighting scheme tested): Angola, Mali, Niger,
+  Nigeria, Yemen.
 
-The split is an accounting identity on HCI components: it shows where years are lost, not why. No causal
-claims are made. See [`reports/statistical_findings.md`](reports/statistical_findings.md) for what is robust
-and what is fragile.
+The split is an accounting identity on HCI components: it shows where years are lost, not why. No causal claims
+are made. The income pattern largely follows from how the HCI is built, so it is offered as a transparent triage
+rule. Two independent critic reviews shaped these claims. See
+[`reports/statistical_findings.md`](reports/statistical_findings.md) and
+[`review/review_resolution.md`](review/review_resolution.md).
 
 ## Repository map
 
@@ -118,10 +126,10 @@ chart carries the footer *"Source: Our World in Data / World Bank (see README). 
   - enrolment drop-off taken only from same-year primary and secondary pairs.
 
   See `reports/data_quality_report.md`.
-- **Flagship:** the 14-year decomposition. Robustness grid with 9 variants (weighting, India/China, carry-forwards,
+- **Flagship:** the 14-year decomposition, with a learning-standard sensitivity (625/575/550/500) and a robustness grid of 9 variants (weighting, India/China, carry-forwards,
   HCI wave, pre-primary adjustment, measurement-error stress), bootstrap CIs and Holm-corrected tests.
 - **Typology:** k-means on access, retention and quality leaks; k = 4 chosen by bootstrap stability.
-- **Priority index:** four percentile-ranked components with adjustable weights. Action tiers come from rank
+- **Priority index:** scale, severity and gender gap (stagnation optional, off by default), percentile-ranked, with adjustable weights. Action tiers come from rank
   survival across 2,000 random weightings, not from one set of weights.
 - **Prediction check:** linear regression beats random forests and gradient boosting (cross-validated). Spending
   adds no information beyond income. The model is used only as a benchmark.

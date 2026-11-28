@@ -89,6 +89,22 @@ rob.to_csv(ARTIFACTS / "m06_robustness.csv", index=False)
 R["H1_H2_robustness"] = rob.to_dict("records")
 print(rob.to_string())
 
+# Benchmark sensitivity (critic m12 C1): 625 = TIMSS advanced benchmark used by HCI
+bench = []
+for b in (625, 575, 550, 500):
+    Db_ = A.decomposition_at_benchmark(D, b)
+    d_ = Db_.dropna(subset=["pop_school_w"])
+    q_, e_ = np.average(d_.quality, weights=d_.pop_school_w), np.average(d_.enrol, weights=d_.pop_school_w)
+    thr, acc = A.eys_threshold(Db_)
+    inc = Db_.groupby("income").dominant_leak.apply(lambda s: (s == "Enrolment").mean())
+    bench.append({"benchmark": b, "low_learning_years": round(q_, 2), "not_enrolled_years": round(e_, 2), "ratio": round(q_ / e_, 2),
+                  "quality_dominant": int((Db_.dominant_leak == "Quality").sum()), "n": int(len(Db_)),
+                  "eys_threshold": round(thr, 2), "threshold_accuracy": round(acc, 3),
+                  "low_income_enrol_dominant": round(float(inc.get("Low income")), 2), "lower_mid_enrol_dominant": round(float(inc.get("Lower middle income")), 2),
+                  "upper_mid_enrol_dominant": round(float(inc.get("Upper middle income")), 2), "high_enrol_dominant": round(float(inc.get("High income")), 2)})
+R["benchmark_sensitivity"] = bench
+print(pd.DataFrame(bench).to_string())
+
 # break-even: how much would the quality leak have to be overstated for H1 to fail?
 w = D.dropna(subset=["pop_school_w"])
 q = np.average(w.quality, weights=w.pop_school_w)

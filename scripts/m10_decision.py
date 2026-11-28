@@ -41,17 +41,32 @@ R["typology_vs_dominant_leak"] = pd.crosstab(S.type, dom).to_dict()
 C = Dc.index_components(L)
 P = Dc.priority_index(C)
 SENS = Dc.weight_sensitivity(C, n=2000, top=20)
-rk = np.array([Dc.priority_index(C, dict(zip(Dc.COMPONENTS, w))).reindex(C.index)["rank"].values
-               for w in np.random.default_rng(1).dirichlet(np.ones(4), 300)])
+comps3 = ("lost_learning_years_total", "yield_gap", "gender_gap")
+rk = np.array([Dc.priority_index(C, {**dict(zip(comps3, w)), "stagnation": 0.0}).reindex(C.index)["rank"].values
+               for w in np.random.default_rng(1).dirichlet(np.ones(3), 300)])
+# prior sensitivity (critic m12 M6): which countries are robust top-20 under every reasonable weight prior?
+priors = {
+    "uniform Dirichlet(1), 3 components": dict(alpha=1.0),
+    "dispersed Dirichlet(0.5), 3 components": dict(alpha=0.5),
+    "concentrated near defaults Dirichlet(8,8,4)": dict(alpha=[8, 8, 4]),
+    "uniform incl. stagnation, 4 components": dict(alpha=1.0, components=tuple(Dc.COMPONENTS)),
+}
+prior_sets = {}
+for name, kw in priors.items():
+    sp = Dc.weight_sensitivity(C, n=1000, top=20, seed=3, **kw)
+    prior_sets[name] = sorted(sp.index[sp.share_top20 >= 0.8])
+robust_all = sorted(set.intersection(*[set(v) for v in prior_sets.values()]))
 from scipy.stats import spearmanr
 base = P.reindex(C.index)["rank"].values
 rhos = [spearmanr(base, r).statistic for r in rk]
 R["priority"] = {"n": int(len(P)), "weights": Dc.DEFAULT_WEIGHTS, "top20": P.head(20)[["entity", "score", "rank"]].round(1).to_dict("records"),
                  "spearman_vs_random_weights": {"median": float(np.median(rhos)), "p05": float(np.percentile(rhos, 5))},
-                 "top20_stable_share>=0.8": int((SENS.share_top20 >= 0.8).sum())}
+                 "top20_stable_share>=0.8": int((SENS.share_top20 >= 0.8).sum()),
+                 "prior_sensitivity": {k: {"n": len(v), "countries": [C.entity[c] for c in v]} for k, v in prior_sets.items()},
+                 "robust_under_all_priors": [C.entity[c] for c in robust_all]}
 
 # --- uncertainty-to-action tiers -------------------------------------------------------------
-M = Dc.match_interventions(L)
+M = Dc.match_interventions(L, types=S["type"])
 tbl = P.join(SENS[["median_rank", "p05", "p95", "share_top20"]]).join(M.drop(columns="entity"))
 tbl = tbl.join(S[["access", "retention", "quality", "type"]].add_prefix("leak_").rename(columns={"leak_type": "type"}), how="left")
 tbl["oos_visible"] = L.oos_visible.reindex(tbl.index)
@@ -102,8 +117,8 @@ fig.add_trace(go.Scatter(x=top.p95 + 1.5, y=top.entity, mode="text", text=[f"{s:
 fig.add_vline(x=20.5, line=dict(color=V.TEXT2, dash="dot", width=1))
 fig.update_xaxes(title="Priority rank (1 = highest). Grey bar: 5th–95th percentile across 2,000 random weightings · % = share of weightings in the top 20", range=[0, max(60, top.p95.max() + 10)])
 fig.update_layout(legend=dict(y=1.02))
-V.style(fig, f"{int((SENS.share_top20 >= 0.8).sum())} countries stay in the top 20 under at least 80% of possible weightings",
-        f"Top 25 by the default LearnYield index (n={len(P)} countries). Weights drawn uniformly from all possible combinations of the 4 components", height=680)
+V.style(fig, f"{int((SENS.share_top20 >= 0.8).sum())} countries stay top-20 in 80%+ of weightings; {len(robust_all)} under every weight prior tested",
+        f"Top 25 by the default LearnYield index (n={len(P)} countries). Weights drawn uniformly over scale, severity and gender gap (stagnation off)", height=680)
 fig.write_image(FIGURES / "P1_priority_sensitivity.png", width=1100, height=680, scale=2)
 
 ORDER = ["Access gap", "Retention leak", "In school, not learning", "On track"]
@@ -115,7 +130,7 @@ for lc, col in zip(Dc.LEAK_COLS, [V.BLUE, V.ORANGE, V.AQUA]):
                           marker_color=col, text=[f"{v:.0f}" for v in cent[lc]], textposition="outside", marker_cornerradius=4))
 fig2.update_layout(barmode="group", bargap=0.25, bargroupgap=0.08)
 fig2.update_yaxes(title="Cluster average")
-V.style(fig2, "Four leak types, four different fixes",
+V.style(fig2, "Four leak profiles: each sets the primary intervention for the countries in it",
         f"k-means on standardised access, retention and quality leaks (k={T['k']}; bootstrap stability ARI median {T['diagnostics'].set_index('k').loc[T['k'], 'stability_ari_median']:.2f}); n={len(S)} countries with all three measures",
         height=460)
 fig2.write_image(FIGURES / "T1_typology.png", width=1100, height=460, scale=2)

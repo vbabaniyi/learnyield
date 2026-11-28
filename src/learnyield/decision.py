@@ -27,10 +27,10 @@ VERIFIED = {
 @dataclass
 class Scenario:
     """Low / central / high SCENARIO parameters. These are assumptions, not estimates; all are shown in the app."""
-    quality_leak_reduction: tuple = (0.05, 0.10, 0.20)      # share of the quality leak closed (hypothetical)
+    quality_leak_reduction: tuple = (0.05, 0.10, 0.20)      # share of the learning shortfall closed (pure assumption, no evidence anchor)
     retention_gap_closed: tuple = (0.10, 0.25, 0.50)        # share of the primary->secondary enrolment gap closed
-    books_per_student: tuple = (2, 4, 6)                     # core textbooks per student per year (assumption)
-    life_baseline: tuple = (3, 2, 1)                          # years a book lasts WITHOUT a reuse programme (assumption; low scenario = 3)
+    books_per_student: tuple = (2, 3, 4)                     # core textbooks per student (assumption)
+    life_baseline: tuple = (3, 2, 2)                          # years a book lasts WITHOUT a reuse programme (assumption)
     life_reuse: tuple = (5, 5, 6)                             # years under reuse; 6 = WB secondary target (verified ref 6-8)
     price_usd: tuple = (4.0, 5.0, 6.0)                        # verified benchmark range US$4-6
     kg_co2e_per_book: float = 2.71                            # verified (single study; paperback proxy)
@@ -104,9 +104,9 @@ COMPONENTS = {
     "lost_learning_years_total": "Total learning-years lost per cohort (both leaks × school-age cohort): scale of the problem",
     "yield_gap": "1 − LearnYield (share of the 14 possible years that do not become learning): severity per child",
     "gender_gap": "Largest gap from parity (|1 − GPI|) at primary or secondary",
-    "stagnation": "LAYS change 2017→2020 (lower = worse; missing = neutral)",
+    "stagnation": "LAYS change 2017→2020 (lower = worse; missing = neutral). OFF by default: no detectable change overall, and changes mostly reflect HCI revisions",
 }
-DEFAULT_WEIGHTS = {"lost_learning_years_total": 0.35, "yield_gap": 0.35, "gender_gap": 0.15, "stagnation": 0.15}
+DEFAULT_WEIGHTS = {"lost_learning_years_total": 0.40, "yield_gap": 0.40, "gender_gap": 0.20, "stagnation": 0.0}
 
 
 def index_components(L: pd.DataFrame) -> pd.DataFrame:
@@ -136,14 +136,17 @@ def priority_index(C: pd.DataFrame, weights: dict | None = None) -> pd.DataFrame
     return P.sort_values("rank")
 
 
-def weight_sensitivity(C: pd.DataFrame, n: int = 2000, seed: int = 0, top: int = 20) -> pd.DataFrame:
-    """Rank distribution under random weights (Dirichlet(1,1,1,1) = uniform over the weight simplex)."""
+def weight_sensitivity(C: pd.DataFrame, n: int = 2000, seed: int = 0, top: int = 20, alpha=1.0,
+                       components: tuple = ("lost_learning_years_total", "yield_gap", "gender_gap")) -> pd.DataFrame:
+    """Rank distribution under random weights over `components` (Dirichlet(alpha); alpha=1 is uniform over the simplex).
+    alpha may be a vector (e.g. concentrated around the default weights)."""
     rng = np.random.default_rng(seed)
     base = priority_index(C)
     ranks = np.empty((n, len(C)))
+    a = np.full(len(components), alpha) if np.isscalar(alpha) else np.asarray(alpha)
     for i in range(n):
-        wv = rng.dirichlet(np.ones(len(COMPONENTS)))
-        ranks[i] = priority_index(C, dict(zip(COMPONENTS, wv))).reindex(C.index)["rank"].values
+        wv = dict(zip(components, rng.dirichlet(a)))
+        ranks[i] = priority_index(C, {k: wv.get(k, 0.0) for k in COMPONENTS}).reindex(C.index)["rank"].values
     R = pd.DataFrame({"entity": C.entity, "base_rank": base.reindex(C.index)["rank"], "median_rank": np.median(ranks, 0),
                       "p05": np.percentile(ranks, 5, 0), "p95": np.percentile(ranks, 95, 0),
                       f"share_top{top}": (ranks <= top).mean(0)}, index=C.index)
@@ -161,14 +164,21 @@ INTERVENTIONS = {
 }
 
 
-def match_interventions(L: pd.DataFrame, pri_access_max: float = 85.0, dropoff_min: float = 20.0, growth_min: float = 0.20) -> pd.DataFrame:
+TYPE_TO_PRIMARY = {"Access gap": "Access", "Retention leak": "Retention", "In school, not learning": "Foundational learning",
+                   "On track": "Maintain and monitor"}
+
+
+def match_interventions(L: pd.DataFrame, types: pd.Series | None = None, pri_access_max: float = 85.0, dropoff_min: float = 20.0,
+                        shortfall_min: float = 0.30, growth_min: float = 0.20) -> pd.DataFrame:
     """Rules (all thresholds shown in the app):
-    - Access          if primary net enrolment < 85% OR enrolment leak > quality leak
+    - Access          if primary net enrolment < 85% OR years not enrolled > years lost to low learning
     - Retention       if same-year drop-off >= 20 points
-    - Foundational    if quality leak > enrolment leak OR quality share >= 40% of expected schooling
-    - Reusable materials accompanies Foundational learning and Retention (materials serve the students kept / taught)
+    - Foundational    if >= 30% of expected schooling falls below the HCI learning benchmark
+    - Reusable materials accompanies Foundational learning or Retention, outside high-income countries
     - Sustainability curricula if school-age population grew >= 20% in 2010-2020 AND LAYS below the median
-    Primary intervention = the one addressing the largest leak in years.
+    Primary intervention: from the leak typology where the country is typed (Access gap -> Access, Retention leak ->
+    Retention, In school not learning -> Foundational learning, On track -> Maintain and monitor); otherwise from the
+    larger leak in years (not enrolled -> Access, low learning -> Foundational learning).
     """
     x = L.dropna(subset=["eys", "lays_2020"]).copy()
     q, e = x.eys - x.lays_2020, 14 - x.eys
@@ -177,10 +187,13 @@ def match_interventions(L: pd.DataFrame, pri_access_max: float = 85.0, dropoff_m
     out["entity"] = x.entity
     out["access"] = (x.pri < pri_access_max) | (e > q)
     out["retention"] = x.dropoff >= dropoff_min
-    out["foundational"] = (q > e) | (x.waste_share >= 0.40)
-    out["materials"] = out.foundational | out.retention
+    out["foundational"] = x.waste_share >= shortfall_min
+    out["materials"] = (out.foundational | out.retention) & (x.income != "High income")
     out["sustainability"] = (x.pop_school_growth_10_20 >= growth_min) & (x.lays_2020 < med_lays)
-    out["primary"] = np.where(e > q, np.where(out.retention & (x.pri >= 90), "Retention", "Access"), "Foundational learning")
+    fallback = pd.Series(np.where(e > q, "Access", "Foundational learning"), index=x.index)
+    typed = types.reindex(x.index).map(TYPE_TO_PRIMARY) if types is not None else pd.Series(np.nan, index=x.index, dtype=object)
+    out["primary"] = typed.fillna(fallback)
+    out["primary_source"] = np.where(typed.notna(), "typology", "larger leak")
     out["girls_focus"] = (x.pri_gpi < 0.97) | (x.sec_gpi < 0.97)
     out["boys_focus"] = (x.sec_gpi > 1.03) & (x.dropoff_m > x.dropoff_f + 2)
     return out
@@ -197,7 +210,7 @@ def impact(L: pd.DataFrame, code: str, sc: Scenario = Scenario()) -> dict:
     out["learning"] = {
         "lost_years_per_child": q_leak, "share_of_schooling_not_learning": r.waste_share,
         "learning_years_recovered_per_cohort": [q_leak * f * cohort for f in sc.quality_leak_reduction],
-        "assumption": f"Scenario: {', '.join(f'{f:.0%}' for f in sc.quality_leak_reduction)} of the quality leak closed for one cohort; hypothetical, not an intervention effect",
+        "assumption": f"Learning-years at stake per cohort IF {', '.join(f'{f:.0%}' for f in sc.quality_leak_reduction)} of the learning shortfall (vs the HCI benchmark) were closed. The shares are assumptions with no evidence anchor, not effects of any programme",
     }
     # 2. spending waste (annual): spend per student x share not producing learning x enrolled students
     enrolled_pri = r.pop_pri_2020 * r.pri / 100 if pd.notna(r.pop_pri_2020) and pd.notna(r.pri) else np.nan
@@ -210,7 +223,7 @@ def impact(L: pd.DataFrame, code: str, sc: Scenario = Scenario()) -> dict:
     else:
         out["spending"] = {"public_spend_usd_per_year": sp, "spent_on_schooling_not_learning_usd": sp * r.waste_share,
                            "year": int(np.nanmax([r.spend_pri_year, r.spend_sec_year])),
-                           "assumption": "Government spending per student (WDI, latest ≥2010, current US$) × enrolled students (school-age pop × net enrolment) × share of schooling not producing learning. Proportional allocation is an assumption"}
+                           "assumption": "Indicative only: government spending per student (WDI, latest year ≥2010, current US$) × enrolled students × share of expected schooling below the HCI learning benchmark (TIMSS advanced, 625). Proportional allocation assumed; not a saving"}
     # 3. retention waste: students lost primary->secondary x primary investment already made
     if pd.notna(r.dropoff) and pd.notna(r.spend_pri_usd) and pd.notna(r.pop_sec_2020):
         lost_students = r.pop_sec_2020 / 6 * max(r.dropoff, 0) / 100     # one secondary-entry cohort (6-year secondary approx.)
@@ -230,7 +243,7 @@ def impact(L: pd.DataFrame, code: str, sc: Scenario = Scenario()) -> dict:
         out["materials"] = {"students": students, "books_saved_per_year": saved,
                             "usd_saved_per_year": [s * p for s, p in zip(saved, sc.price_usd)],
                             "tco2e_saved_per_year": [s * sc.kg_co2e_per_book / 1000 for s in saved],
-                            "assumption": f"Low/central/high: books per student {sc.books_per_student}, book life without reuse {sc.life_baseline} y vs with reuse {sc.life_reuse} y (all ASSUMPTIONS); price US${sc.price_usd[0]:.0f}-{sc.price_usd[-1]:.0f} (World Bank 2008, sourced); {sc.kg_co2e_per_book} kg CO2e/book (Wells et al. 2012, sourced). Potential savings, not measured outcomes"}
+                            "assumption": f"GROSS potential savings before reuse-programme running costs (not costed). Low/central/high: books per student {sc.books_per_student}, book life without reuse {sc.life_baseline} y vs with reuse {sc.life_reuse} y (all assumptions); price US${sc.price_usd[0]:.0f}-{sc.price_usd[-1]:.0f} (World Bank 2008 benchmark for SSA secondary textbooks, a proxy elsewhere); {sc.kg_co2e_per_book} kg CO2e per printed paperback (Wells et al. 2012, proxy for a textbook)"}
     else:
         out["materials"] = None
     return out

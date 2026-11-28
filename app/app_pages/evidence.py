@@ -39,8 +39,10 @@ if section == "Required analyses":
                     f"{m6['H5_dropoff_sex']['boys_larger']} of {m6['H5_dropoff_sex']['n']} countries (median +{m6['H5_dropoff_sex']['median_boys_minus_girls']} pts).")
 
 elif section == "Robustness":
-    st.markdown("Each row changes one analytical choice. **H1** = worldwide, years in school without learning exceed years not enrolled. "
-                "**H2** = which leak dominates depends on income group.")
+    st.markdown("**Learning standard.** This matters most. H1 (worldwide, years lost to low learning exceed years not enrolled) "
+                "flips at a 550 standard. Low-income countries stay enrolment-dominant under every standard.")
+    st.dataframe(pd.DataFrame(m6["benchmark_sensitivity"]), hide_index=True, alt="Learning-standard sensitivity")
+    st.markdown("**Other analytical choices** (HCI default standard 625). **H2** = which leak is larger depends on income group.")
     rob = pd.DataFrame(m6["H1_H2_robustness"])
     st.dataframe(rob, hide_index=True, alt="Robustness grid",
                  column_config={"variant": "Variant", "diff": "Quality − enrolment (years)", "ci_lo": "95% CI low", "ci_hi": "95% CI high",
@@ -59,10 +61,13 @@ elif section == "Typology and index":
     st.image(str(data.ROOT / "reports/figures/T1_typology.png"), alt="Typology cluster profiles")
     diag = pd.DataFrame(m10["typology"]["diagnostics"])
     st.dataframe(diag, hide_index=True, alt="Cluster diagnostics")
-    st.markdown("**Intervention rules:** Access if primary net enrolment < 85% or years not enrolled > years in school without learning · "
-                "Retention if drop-off ≥ 20 points · Foundational learning if in-school loss > not-enrolled loss or ≥ 40% of expected schooling · "
-                "Reusable materials with foundational learning or retention · Sustainability curricula if school-age population grew ≥ 20% (2010–20) "
-                "and learning is below the median.")
+    st.markdown("**Intervention rules:** Access if primary net enrolment < 85% or years not enrolled > years lost to low learning · "
+                "Retention if drop-off ≥ 20 points · Foundational learning if ≥ 30% of expected schooling falls below the HCI benchmark · "
+                "Reusable materials with foundational learning or retention, outside high-income countries · Sustainability curricula if "
+                "school-age population grew ≥ 20% (2010–20) and learning is below the median.\n\n"
+                "**Primary intervention** comes from the leak type: Access gap → Access · Retention leak → Retention · In school, not learning → "
+                "Foundational learning · On track → Maintain and monitor. Untyped countries (no same-year primary/secondary enrolment) get it "
+                "from the larger leak in years.")
 
 elif section == "Prediction check":
     ex = pd.DataFrame(m7["experiments"]).pivot(index="feature_set", columns="model", values="mae")

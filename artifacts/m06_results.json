@@ -127,6 +127,64 @@
    "high_enrol_dominant": 0.02
   }
  ],
+ "benchmark_sensitivity": [
+  {
+   "benchmark": 625,
+   "low_learning_years": 3.8,
+   "not_enrolled_years": 2.85,
+   "ratio": 1.33,
+   "quality_dominant": 127,
+   "n": 172,
+   "eys_threshold": 10.05,
+   "threshold_accuracy": 0.988,
+   "low_income_enrol_dominant": 0.95,
+   "lower_mid_enrol_dominant": 0.49,
+   "upper_mid_enrol_dominant": 0.1,
+   "high_enrol_dominant": 0.0
+  },
+  {
+   "benchmark": 575,
+   "low_learning_years": 3.16,
+   "not_enrolled_years": 2.85,
+   "ratio": 1.11,
+   "quality_dominant": 118,
+   "n": 172,
+   "eys_threshold": 10.17,
+   "threshold_accuracy": 0.953,
+   "low_income_enrol_dominant": 1.0,
+   "lower_mid_enrol_dominant": 0.56,
+   "upper_mid_enrol_dominant": 0.16,
+   "high_enrol_dominant": 0.03
+  },
+  {
+   "benchmark": 550,
+   "low_learning_years": 2.8,
+   "not_enrolled_years": 2.85,
+   "ratio": 0.98,
+   "quality_dominant": 100,
+   "n": 172,
+   "eys_threshold": 10.57,
+   "threshold_accuracy": 0.872,
+   "low_income_enrol_dominant": 1.0,
+   "lower_mid_enrol_dominant": 0.7,
+   "upper_mid_enrol_dominant": 0.22,
+   "high_enrol_dominant": 0.19
+  },
+  {
+   "benchmark": 500,
+   "low_learning_years": 2.01,
+   "not_enrolled_years": 2.85,
+   "ratio": 0.7,
+   "quality_dominant": 51,
+   "n": 172,
+   "eys_threshold": 13.94,
+   "threshold_accuracy": 0.703,
+   "low_income_enrol_dominant": 1.0,
+   "lower_mid_enrol_dominant": 0.84,
+   "upper_mid_enrol_dominant": 0.44,
+   "high_enrol_dominant": 0.73
+  }
+ ],
  "H1_breakeven_quality_overstatement": 0.251,
  "H3_lays_change": {
   "n": 137,

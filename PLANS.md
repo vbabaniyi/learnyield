@@ -17,10 +17,10 @@ Status: TODO / IN PROGRESS / DONE / N/A. Evidence lives in `reports/`, `artifact
 | 9 | Feature ablation / information value | Light | DONE | Does adding spending improve LAYS prediction over enrolment alone? |
 | 10 | Uncertainty and decision intelligence ★ | Yes | DONE | Waste estimates (learning, spending, retention, materials) as low/central/high; uncertainty-to-action tiers |
 | 11 | Differentiators: typology, priority index, matcher ★ | Yes | DONE | Clustering with stability (bootstrap ARI); priority index with adjustable weights and rank-sensitivity test; rule-based intervention matcher; Nigeria spotlight ★ |
-| 12 | Robustness and responsible AI (critic review) | Yes | IN PROGRESS (awaiting critic) | Fragility of rankings to weights, imputation and coverage; coverage-bias audit (who is missing); critic review resolved |
+| 12 | Robustness and responsible AI (critic review) | Yes | DONE (critic: 2 critical, 11 major resolved) | Fragility of rankings to weights, imputation and coverage; coverage-bias audit (who is missing); critic review resolved |
 | 13 | Visualisation and storytelling | Yes | TODO | Signature chart(s); consistent palette; all charts carry the footer |
 | 14 | Streamlit app ★ | Yes | DONE | Overview, country explorer, priority map, Nigeria spotlight, impact page; a planner gets the answer in under 2 minutes |
-| 15 | Integration, deployment, testing ★ | Yes | TODO | pytest green; app smoke test (AppTest); public GitHub repo; Streamlit Cloud deploy steps |
+| 15 | Integration, deployment, testing ★ | Yes | IN PROGRESS (repo public, CI green; Streamlit Cloud deploy needs user login) | pytest green; app smoke test (AppTest); public GitHub repo; Streamlit Cloud deploy steps |
 | 16 | Adversarial review (critic) | Yes | TODO | Fresh-context critic on the evidence packet; second-model (sonnet) review; resolution ledger |
 | 17 | Presentation and judging simulation ★ | Yes | TODO | PDF of 12 slides or fewer with team/member on the title slide; script for 8–9 minutes; likely-questions sheet; judge simulation |
 | 18 | Final substantive improvements | Yes | TODO | Improvement register; top fixes applied |

@@ -34,10 +34,11 @@ t = T.loc[code] if code in T.index else None
 
 # --- 1. The leak --------------------------------------------------------------------------------
 with st.container(horizontal=True):
-    st.metric("Years that become learning", f"{d.learn:.1f} of 14", border=True)
-    st.metric("Years in school without learning", f"{d.quality:.1f}", border=True)
+    st.metric("Learning-adjusted years", f"{d.learn:.1f} of 14", border=True)
+    st.metric("Years lost to low learning", f"{d.quality:.1f}", border=True, help="Shortfall from the HCI benchmark (test score 625, TIMSS advanced)")
     st.metric("Years not enrolled", f"{d.enrol:.1f}", border=True)
-    st.metric("Biggest leak", "Inside school" if d.dominant_leak == "Quality" else "Not enrolled", border=True)
+    st.metric("Larger leak", "Low learning" if d.dominant_leak == "Quality" else "Not enrolled", border=True,
+              help="Within 1 year of each other counts as close: treat both as priorities")
 row = pd.DataFrame([{"entity": r.entity, "learn": d.learn, "quality": d.quality, "enrol": d.enrol}])
 chart(V.fig_decomp_countries(row, f"{r.entity}: where the 14 possible school years go",
                              "HCI 2020 wave" + (" (values carried forward from 2018)" if r.lays_carried_forward else ""), height=260),
@@ -67,7 +68,8 @@ for key, name in (("access", "Access"), ("retention", "Retention"), ("foundation
         rows.append({"Intervention": ("★ " if name == prim else "") + name, "Why it fits": Dc.INTERVENTIONS[name]})
 if rows:
     st.dataframe(pd.DataFrame(rows), hide_index=True, alt="Recommended interventions and their rationale")
-st.caption("★ = primary: addresses the largest leak in years. Rules are listed on the 'Evidence and methods' page.")
+st.caption(f"★ = primary intervention, from the {'leak typology' if t is not None and t.primary_source == 'typology' else 'larger leak in years'}. "
+           "Rules are listed on the 'Evidence and methods' page.")
 if t is not None and t.girls_focus:
     st.markdown(":material/female: **Girls' focus:** girls' enrolment is below parity (GPI < 0.97) at primary or secondary.")
 if t is not None and t.boys_focus:
@@ -78,18 +80,18 @@ else:
     st.caption("Leak type (clustering) not available: needs same-year primary and secondary enrolment.")
 
 # --- 4. Payoff scenarios -----------------------------------------------------------------------------
-st.markdown("#### What closing the leak could recover (scenarios)")
+st.markdown("#### What is at stake (scenarios, not forecasts)")
 imp = Dc.impact(L, code)
 c = st.columns(3)
 with c[0].container(border=True, height="stretch"):
     st.markdown("**Learning**")
-    st.markdown(f"{imp['learning']['share_of_schooling_not_learning']:.0%} of expected schooling does not become learning.")
-    st.markdown("Learning-years recovered per cohort: " + fmt_range(imp["learning"]["learning_years_recovered_per_cohort"]))
+    st.markdown(f"{imp['learning']['share_of_schooling_not_learning']:.0%} of expected schooling falls below the HCI learning benchmark.")
+    st.markdown("Learning-years at stake per cohort if 5–20% of the shortfall were closed: " + fmt_range(imp["learning"]["learning_years_recovered_per_cohort"]))
     st.caption(imp["learning"]["assumption"])
 with c[1].container(border=True, height="stretch"):
     st.markdown("**Money**")
     if imp["spending"]:
-        st.markdown(f"Public spending on schooling that does not become learning: **US${fmt_m(imp['spending']['spent_on_schooling_not_learning_usd'])} a year** "
+        st.markdown(f"Indicative public spending associated with the learning shortfall: **US${fmt_m(imp['spending']['spent_on_schooling_not_learning_usd'])} a year** "
                     f"(of US${fmt_m(imp['spending']['public_spend_usd_per_year'])}, {imp['spending']['year']}).")
         st.caption(imp["spending"]["assumption"])
     else:
@@ -97,7 +99,7 @@ with c[1].container(border=True, height="stretch"):
     if imp["retention"]:
         st.markdown(f"Primary investment in students who don't continue: **US${fmt_m(imp['retention']['primary_investment_without_continuation_usd'])}** per cohort.")
 with c[2].container(border=True, height="stretch"):
-    st.markdown("**Materials (reuse)**")
+    st.markdown("**Materials (reuse, gross)**")
     if imp["materials"]:
         st.markdown("Books saved per year: " + fmt_range(imp["materials"]["books_saved_per_year"]))
         st.markdown("US$ saved per year: " + fmt_range(imp["materials"]["usd_saved_per_year"], "$"))

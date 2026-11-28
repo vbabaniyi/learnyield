@@ -1,3 +1,5 @@
+import numpy as np
+import pandas as pd
 import streamlit as st
 
 from learnyield import analysis as A
@@ -6,57 +8,65 @@ from services import data
 from services.ui import chart
 
 L = data.latest()
-D = data.decomposition()
+D0 = data.decomposition()
 m6 = data.results("m06_results")
-m10 = data.results("m10_results")
-w = A.weighted(D)
-base = next(r for r in m6["H1_H2_robustness"] if r["variant"].startswith("Baseline"))
-age617 = next(r for r in m6["H1_H2_robustness"] if r["variant"].startswith("Ages 6-17"))
+bench = pd.DataFrame(m6["benchmark_sensitivity"]).set_index("benchmark")
 
-st.subheader("Of 14 possible school years, the average child gets about 7 years of real learning", anchor=False)
+st.subheader("The 257 million children out of school are half the story", anchor=False)
 st.markdown(
-    "Every child could spend up to **14 years** in school between ages 4 and 17. LearnYield splits those years three ways, "
-    "using World Bank Human Capital Index data for 172 countries: years that become **learning**, years **in school without learning**, "
-    "and years **not enrolled**. The split tells a ministry or donor *which leak to fix first*, and that answer changes from country to country."
+    "Every child could spend up to **14 years** in school between ages 4 and 17. Using World Bank Human Capital Index data for "
+    "172 countries, LearnYield splits those years into **learning-adjusted years**, years **lost to low learning** (learning below a test "
+    "benchmark), and years **not enrolled**. Worldwide, the learning loss is about as large as the enrolment loss. The out-of-school headline "
+    "misses the other half. Which leak is bigger in a given country decides what to fund first."
 )
 
+b = st.segmented_control(
+    "Learning standard", [625, 575, 550, 500], default=625, key="benchmark",
+    format_func=lambda v: {625: "625 · HCI default (TIMSS advanced)", 575: "575", 550: "550 · TIMSS high", 500: "500 · TIMSS intermediate"}[v],
+    help="The HCI counts a school year as fully productive only if students reach 625 on its harmonised test scale (the TIMSS 'advanced' "
+         "benchmark). A lower standard shrinks the learning loss. LearnYield shows how conclusions change with this choice.") or 625
+D = A.decomposition_at_benchmark(D0, b)
+w = A.weighted(D)
+bs = bench.loc[b]
+
 with st.container(horizontal=True):
-    st.metric("Years that become learning", f"{w['learn']:.1f} of 14", border=True,
-              help="Child-weighted average across 169 countries (1.49bn school-age children). Learning-Adjusted Years of School, HCI 2020.")
-    st.metric("Years in school without learning", f"{w['quality']:.1f}", border=True,
-              help="Expected years of school minus learning-adjusted years: schooling that does not turn into learning.")
-    st.metric("Years not enrolled", f"{w['enrol']:.1f}", border=True,
-              help="14 minus expected years of school (ages 4-17). Includes pre-primary ages 4-5.")
-    st.metric("Countries where enrolment is the bigger leak", f"{(D.dominant_leak == 'Enrolment').sum()} of {len(D)}", border=True,
-              help="All other countries lose more years inside school than outside it.")
+    st.metric("Learning-adjusted years", f"{w['learn']:.1f} of 14", border=True,
+              help="Child-weighted average across 169 countries (1.49bn school-age children), HCI 2020 wave")
+    st.metric("Years lost to low learning", f"{w['quality']:.1f}", border=True, help=f"Shortfall from a test score of {b}")
+    st.metric("Years not enrolled", f"{w['enrol']:.1f}", border=True, help="14 minus expected years of school (ages 4–17, incl. pre-primary ages 4–5)")
+    st.metric("Low learning ÷ not enrolled", f"{bs.ratio:.2f}×", border=True,
+              help="Across the four standards this ratio is 0.70–1.33×: comparable magnitudes under every standard tested")
 
-chart(V.fig_decomp_income(A.decomposition_by_income(D)), alt="Stacked bars by income group splitting 14 school years into learning, years in school without learning, and years not enrolled")
+g = D.dropna(subset=["income"]).groupby("income").apply(A.weighted, include_groups=False).reindex(A.INCOME_ORDER)
+chart(V.fig_decomp_income(g), alt="Stacked bars by income group: learning-adjusted years, years lost to low learning, years not enrolled")
 
-st.markdown("#### Three findings that change what a planner should do")
+st.markdown("#### What holds, and what depends on the standard")
 c1, c2, c3 = st.columns(3)
 with c1.container(border=True, height="stretch"):
-    st.markdown("**1. The leak depends on development.**")
-    st.markdown("In low-income countries most lost years are children **not enrolled** (6.4 of 14). In upper-middle and high-income "
-                "countries, the loss is **inside the classroom**. This holds in all 9 robustness variants.")
+    st.markdown("**Holds under every standard**")
+    st.markdown(f"In **low-income countries, non-enrolment is the larger leak** ({bench.low_income_enrol_dominant.min():.0%}–"
+                f"{bench.low_income_enrol_dominant.max():.0%} of them). Getting children into school comes first there.")
 with c2.container(border=True, height="stretch"):
-    st.markdown("**2. Lower-middle-income countries are split.**")
-    st.markdown("About half lose more to quality, half to enrolment: Nigeria, Pakistan, India, Bangladesh. "
-                "This is where a one-size prescription misallocates most, so each country needs its own diagnosis.")
+    st.markdown("**Holds as a magnitude**")
+    st.markdown(f"Worldwide, years lost to low learning are **{bench.ratio.min():.1f}–{bench.ratio.max():.1f}×** the years lost to non-enrolment. "
+                "An out-of-school-only strategy addresses about half the loss.")
 with c3.container(border=True, height="stretch"):
-    st.markdown("**3. More money alone isn't the signal.**")
-    st.markdown("Spending per student adds no measurable predictive information about learning beyond national income "
-                "(cross-validated). The data can't separate the two, so LearnYield targets the *type* of leak, not the budget line.")
+    st.markdown("**Depends on the standard**")
+    st.markdown(f"In middle- and high-income countries, which leak is larger depends on the learning standard. At this standard, "
+                f"countries with more than about **{bs.eys_threshold:.0f} expected years of school** lose more to low learning "
+                f"(this one rule classifies {bs.threshold_accuracy:.0%} of countries). Pick the standard above to see the shift.")
 
-chart(V.fig_leak_map(L), alt="World map: orange where years not enrolled exceed years in school without learning, teal where the reverse")
+chart(V.fig_leak_map(L.assign(eys=L.eys, lays_2020=(14 - D.enrol.reindex(L.index)) - D.quality.reindex(L.index))),
+      alt="World map: orange where years not enrolled exceed years lost to low learning, teal where the reverse")
 
-with st.expander("How sure are we?", icon=":material/verified:"):
+with st.expander("What this measure is, and isn't", icon=":material/info:"):
     st.markdown(
-        f"- **Robust:** which leak dominates by income group (9 of 9 analysis variants).\n"
-        f"- **Robust for school ages 6–17:** worldwide, years in school without learning ({age617['quality']:.1f}) exceed years not enrolled "
-        f"({age617['enrol']:.1f}); 95% interval of the difference {age617['ci_lo']:.2f} to {age617['ci_hi']:.2f}.\n"
-        f"- **Fragile for ages 4–17:** the margin ({base['diff']:.2f} years) disappears without India and China, "
-        f"or if test-based learning is overstated by more than {m6['H1_breakeven_quality_overstatement']:.0%}.\n"
-        "- The split is an **accounting identity** on HCI components (LAYS = expected years × test score ÷ 625). "
-        "It shows where years are lost, not why. No causal claims are made anywhere in LearnYield."
+        "- The split is an **accounting identity** on HCI components (learning-adjusted years = expected years × test score ÷ 625). "
+        "It shows where years are lost, not why, and makes no causal claim.\n"
+        "- 'Years not enrolled' is a synthetic-cohort measure built from enrolment rates, including optional pre-primary at ages 4–5. "
+        "For 80 countries the 2020 expected years repeat 2018.\n"
+        "- 'Low learning' is relative to a benchmark: even Singapore shows a small shortfall at 625.\n"
+        "- Mechanically, the rule 'more than about 10 expected years ⇒ low learning is the larger leak' follows from how the HCI is built. "
+        "It is offered as a transparent triage rule, not a discovery."
     )
 st.page_link("app_pages/country.py", label="Explore a country", icon=":material/arrow_forward:")

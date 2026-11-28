@@ -1,5 +1,12 @@
 # Exploratory findings: required analyses A–E and flagship (Mission 5)
 
+> **Update after the Mission 12 critique (2026-11-29).**
+> - "Quality leak" / "years in school without learning" now reads **"years lost to low learning (below the HCI
+>   benchmark, 625)"**. The flagship claims are revised as in `reports/statistical_findings.md` (update box).
+> - The chart headlines F1, F2, N1, C6, A2 and B4 were rewritten to match the evidence (see `review/review_resolution.md`).
+> - Nigeria is now "both leaks large and close". Its split flips with the 2017 HCI enrolment estimate.
+
+
 Reproduce: `scripts/m05_eda.py`, which writes `artifacts/m05_results.json` and `reports/figures/*.png`.
 Every chart carries the footer *"Source: Our World in Data / World Bank (see README). LearnYield analysis."*
 These findings are **exploratory**. Mission 6 adds uncertainty and robustness tests. Every n is the number of

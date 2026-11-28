@@ -13,9 +13,13 @@ T = data.decision_table()
 D = data.decomposition()
 
 st.subheader("Where would targeted action yield the most?", anchor=False)
-st.markdown("The LearnYield index ranks countries on four components. **The weights are a value judgement**: change them "
-            "and the ranking updates. The action tier comes from how often a country stays in the top 20 across 2,000 random weightings, "
-            "so it doesn't depend on any single choice of weights.")
+m10 = data.results("m10_results")
+st.markdown("The LearnYield index ranks countries on scale, severity and gender gap. A fourth component, stagnation, is off by default: "
+            "learning shows no detectable change overall, and country changes mostly reflect HCI revisions. **The weights are a value judgement**: "
+            "change them and the ranking updates. The action tier comes from how often a country stays in the top 20 across 2,000 random "
+            "weightings, so it doesn't depend on any one set of weights.")
+st.success("Top 20 in at least 80% of weightings under **every** weight prior tested: " + ", ".join(m10["priority"]["robust_under_all_priors"]) +
+           ". This is the most defensible place to start.", icon=":material/verified:")
 
 LABELS = {"lost_learning_years_total": "Scale: learning-years lost per cohort", "yield_gap": "Severity: share of 14 years not becoming learning",
           "gender_gap": "Gender gap (either sex)", "stagnation": "Stagnation: no learning gain 2017–2020"}

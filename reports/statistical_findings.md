@@ -1,5 +1,25 @@
 # Statistical confirmation and robustness (Mission 6)
 
+> **Update after the Mission 12 critique (2026-11-29).** A learning-standard sensitivity is now part of
+> `m06_statistics.py` (`benchmark_sensitivity`):
+>
+> | Standard | Low learning (y) | Not enrolled (y) | Ratio | Quality-dominant countries | EYS cut-off (accuracy) | Low-income enrolment-dominant |
+> |---|---|---|---|---|---|---|
+> | 625 (HCI default) | 3.80 | 2.85 | 1.33 | 127/172 | 10.05 (0.99) | 0.95 |
+> | 575 | 3.16 | 2.85 | 1.11 | 118 | 10.17 (0.95) | 1.00 |
+> | 550 | 2.80 | 2.85 | 0.98 | 100 | 10.57 (0.87) | 1.00 |
+> | 500 | 2.01 | 2.85 | 0.70 | 51 | 13.94 (0.70) | 1.00 |
+>
+> **Revised verdicts:**
+> - **H1** (World: low learning > non-enrolment) is **not robust**: it holds at 625 and 575 and flips at 550. It is
+>   replaced by the magnitude claim (ratio 0.7–1.3).
+> - **H2** is **robust only for low-income countries** (enrolment-dominant under every standard). For middle and high
+>   income it depends on the standard, and the income pattern largely follows from the HCI construction, so it is
+>   presented as a triage rule.
+> - The ages 6–17 variant is withdrawn: the adjustment was asymmetric (critic M2).
+> - H3–H6 are unchanged.
+
+
 Reproduce: `scripts/m06_statistics.py`, which writes `artifacts/m06_results.json` and
 `artifacts/m06_robustness.csv`. Bootstrap = 1,000 country resamples (5,000 for medians). Confirmatory p-values
 are Holm-adjusted together. Everything here is **association and accounting, not causation**.

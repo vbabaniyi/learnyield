@@ -78,7 +78,7 @@ def fig_top_no_edu(t: pd.DataFrame) -> go.Figure:
                              text=[f"{v:.0f}%" for v in t.no_edu_2020], textposition="middle left", textfont=dict(size=11, color=TEXT),
                              hovertemplate="%{y}, 2020: %{x:.0f}%<extra></extra>"))
     fig.update_xaxes(title="% of population with no formal education", ticksuffix="%", range=[0, 80], showgrid=True, gridcolor=GRID)
-    return style(fig, "In the Sahel, two in three people still have no formal education",
+    return style(fig, "In Mali, Niger and Burkina Faso, about two in three people have no formal education",
                  f"Highest shares in 2020, with 2015 for comparison (n={len(t)} shown of 166 countries). Values are integer-rounded",
                  height=520)
 
@@ -117,7 +117,7 @@ def fig_top_oos_rate(t: pd.DataFrame) -> go.Figure:
                            text=[f"{r:.0%} · {fmt_m(n)}" for r, n in zip(t.oos_rate, t.oos)], textposition="outside", textfont=dict(size=11),
                            hovertemplate="%{y}: %{x:.0f}% of school-age children out of school<extra></extra>", marker_cornerradius=4))
     fig.update_xaxes(title="% of primary + secondary school-age population out of school", ticksuffix="%", range=[0, 80], showgrid=True, gridcolor=GRID)
-    return style(fig, "In South Sudan, Niger and Mali, half or more of school-age children are out of school",
+    return style(fig, "At their latest count, half or more of school-age children were out of school in South Sudan, Niger and Mali",
                  f"Highest out-of-school rates, latest year from 2010 (n={len(t)} shown). Rate = UIS count ÷ WB school-age population, same year",
                  height=520, legend=False)
 
@@ -140,7 +140,7 @@ def fig_dropoff_scatter(L: pd.DataFrame, pri_min=90, drop_min=20) -> go.Figure:
         fig.add_annotation(x=r.pri_pair, y=r.sec_pair, text=r.entity, showarrow=False, xanchor="right", xshift=-8, font=dict(size=11))
     fig.update_xaxes(title="Primary net enrolment rate (%)", range=[40, 101])
     fig.update_yaxes(title="Secondary net enrolment rate (%)", range=[0, 101])
-    return style(fig, f"{int(leak.sum())} countries get almost every child into primary, then lose a fifth or more before secondary",
+    return style(fig, f"In {int(leak.sum())} countries, primary enrolment is 90% or more but secondary enrolment is 20+ points lower",
                  f"Same-year primary vs secondary net enrolment, latest pair from 2010 (n={len(x)}). Dotted line = no drop-off. Drop-off is an enrolment gap, not a measured dropout rate",
                  height=520)
 
@@ -179,7 +179,7 @@ def fig_parity(p: pd.DataFrame) -> go.Figure:
 
 # ---------------------------------------------------------------------------------------------
 # Flagship: the 14-year yield decomposition
-DECOMP_LABELS = {"learning": "Years that become learning (LAYS)", "quality": "Years in school without learning",
+DECOMP_LABELS = {"learning": "Learning-adjusted years (LAYS)", "quality": "Years lost to low learning (below HCI benchmark)",
                  "enrolment": "Years not enrolled (ages 4–17)"}
 
 
@@ -200,8 +200,8 @@ def fig_decomp_income(g: pd.DataFrame) -> go.Figure:
     labels = [f"{i.replace(' income', '')} (n={int(n)})" for i, n in zip(g.index, g.n)]
     fig = go.Figure()
     _decomp_bars(fig, labels, g.learn, g.quality, g.enrol)
-    return style(fig, "Poorer countries lose school years to non-enrolment. Richer ones lose them inside the classroom",
-                 "Child-weighted average of the 14 possible school years, split by HCI components, 2020 wave. Weights: WB school-age population",
+    return style(fig, "In low-income countries the biggest loss is children not enrolled; in middle-income countries, low learning",
+                 "Child-weighted average of the 14 possible school years (ages 4–17), HCI 2020 wave. Low learning = shortfall from the HCI benchmark (TIMSS advanced, 625)",
                  height=380)
 
 
@@ -221,14 +221,14 @@ def fig_leak_map(L: pd.DataFrame) -> go.Figure:
     fig = go.Figure(go.Choropleth(locations=x.index, z=diff.clip(-lim, lim), text=x.entity, colorscale=[[0, ORANGE], [0.5, "#efefef"], [1, AQUA]],
                                   zmin=-lim, zmax=lim, marker_line=dict(color="white", width=0.4),
                                   customdata=list(zip(x.leak_quality, x.leak_enrolment, x.lays_2020)),
-                                  hovertemplate="<b>%{text}</b><br>Quality leak %{customdata[0]:.1f} y · Enrolment leak %{customdata[1]:.1f} y<br>Learning %{customdata[2]:.1f} y<extra></extra>",
+                                  hovertemplate="<b>%{text}</b><br>Low learning %{customdata[0]:.1f} y · Not enrolled %{customdata[1]:.1f} y<br>Learning-adjusted %{customdata[2]:.1f} y<extra></extra>",
                                   colorbar=dict(title=dict(text="Years", side="right"), tickvals=[-lim, 0, lim],
-                                                ticktext=["Enrolment leak<br>dominates", "Even", "Quality leak<br>dominates"], len=0.75, thickness=12)))
+                                                ticktext=["Not enrolled<br>larger", "Even", "Low learning<br>larger"], len=0.75, thickness=12)))
     fig.update_geos(showframe=False, showcoastlines=False, projection_type="natural earth", bgcolor=SURFACE, landcolor="#f5f5f5", showland=True,
                     lataxis_range=[-56, 78], projection_rotation_lon=10, domain=dict(x=[0, 0.92], y=[0, 1]))
     fig.update_layout(margin=dict(l=10, r=10, b=80))
-    return style(fig, "Two different problems: across the Sahel the leak is children not enrolled; almost everywhere else it is school that doesn't teach",
-                 f"Quality leak (EYS − LAYS) minus enrolment leak (14 − EYS), years, HCI 2020 wave (n={len(x)}). Grey: no HCI data", height=520)
+    return style(fig, "Where non-enrolment is the larger leak (orange) and where low learning is (teal)",
+                 f"Years lost to low learning (EYS − LAYS, vs HCI benchmark) minus years not enrolled (14 − EYS), HCI 2020 wave (n={len(x)}). Grey: no HCI data. The balance shifts toward enrolment at lower learning benchmarks", height=520)
 
 
 def fig_oos_sex(t: pd.DataFrame, n_total: int) -> go.Figure:

@@ -45,11 +45,19 @@ def test_typology_names_unique_and_stable(L):
 
 
 def test_matcher_rules(L):
-    M = Dc.match_interventions(L)
+    T = Dc.typology(L, n_boot=10)
+    M = Dc.match_interventions(L, types=T["scores"]["type"])
     x = L.loc[M.index]
     q, e = x.eys - x.lays_2020, 14 - x.eys
-    assert ((M.primary == "Foundational learning") == (q > e)).all()
-    assert (M.materials == (M.foundational | M.retention)).all()
+    typed = M.primary_source == "typology"
+    # typed countries: primary follows the type
+    tmap = T["scores"]["type"].reindex(M.index[typed]).map(Dc.TYPE_TO_PRIMARY)
+    assert (M.primary[typed] == tmap).all()
+    # untyped: larger leak in years
+    assert ((M.primary[~typed] == "Access") == (e[~typed] > q[~typed])).all()
+    # foundational learning is not prescribed to every high-income system any more
+    assert M.foundational[x.income == "High income"].mean() < 0.5
+    assert not (M.materials & (x.income == "High income")).any()
 
 
 def test_impact_ranges_ordered_and_flags_missing(L):

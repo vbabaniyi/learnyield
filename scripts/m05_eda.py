@@ -95,8 +95,8 @@ save("F3_decomp_largest", V.fig_decomp_countries(pop20, "Among the 20 largest sc
                                                   f"{pop20.pop_school_w.sum() / D.pop_school_w.sum():.0%} of school-age children in the 169 weighted countries"))
 peers = ["NGA", "ETH", "NER", "TCD", "CIV", "GHA", "PAK"]
 pe = D.loc[peers].sort_values("learn", ascending=False)
-save("N1_nigeria_peers", V.fig_decomp_countries(pe, "Nigeria's biggest leak is inside the classroom: 5.2 years in school without learning, against 3.8 years not enrolled",
-                                                 "The 14 possible school years, HCI 2020 wave. Nigeria's values are 2018 (carried forward in 2020)", height=420))
+save("N1_nigeria_peers", V.fig_decomp_countries(pe, "Nigeria loses years to both leaks: 5.2 to low learning and 3.8 to non-enrolment (2018 data; the split is sensitive to HCI vintage)",
+                                                 "The 14 possible school years, HCI 2020 wave. Nigeria: 2018 values carried forward; with its 2017 HCI enrolment estimate, non-enrolment would be the larger leak", height=420))
 rec("N1_peers", pe[["learn", "quality", "enrol", "dominant_leak"]].round(2).to_dict("index"))
 
 # E. Gender parity -------------------------------------------------------------------------------
