@@ -37,8 +37,8 @@ data for 172 countries, LearnYield splits those years exactly:
   - It loses **5.2 years to low learning and 3.8 to non-enrolment** (2018 data). The split flips with its 2017
     HCI enrolment estimate.
   - So both leaks need action: foundational learning **and** access.
-- **The five most robust priority countries** (top 20 under every weighting scheme tested): Angola, Mali, Niger,
-  Nigeria, Yemen.
+- **The five most robust priority countries** (in the top 20 in ≥80% of weightings under each of four weighting
+  schemes): Angola, Mali, Niger, Nigeria, Yemen.
 
 The split is an accounting identity on HCI components: it shows where years are lost, not why. No causal claims
 are made. The income pattern largely follows from how the HCI is built, so it is offered as a transparent triage
@@ -111,7 +111,7 @@ Continuous integration (`.github/workflows/ci.yml`) runs the test suite on every
 | World Bank API: `SE.XPD.PRIM.PC.ZS`, `SE.XPD.SECO.PC.ZS`, `NY.GDP.PCAP.CD` | Spending per student in US$ |
 | World Bank API: `SE.PRM.UNER`, `SE.PRE.ENRR`; country metadata | Nigeria primary-age estimate; pre-primary sensitivity; region and income group |
 | UNESCO UIS / GEM Report (World Education Blog, 1–2 Sept 2022) | Nigeria 20m (ages 6–18) and 9.6m (primary age) estimates |
-| World Bank Working Paper 126 (2008) | Textbook price (US$4–6) and book life (6–8 years at secondary) |
+| World Bank Working Paper 126 (2008) | Textbook price (US$4–6) and achievable book life with reuse (6–8 years, secondary). Book life without reuse is an assumption |
 | Wells et al. (2012), *Journal of Industrial Ecology* 16(2) | 2.71 kg CO₂e per printed book |
 
 The download script records every URL and access date. Two indicator codes in the original brief

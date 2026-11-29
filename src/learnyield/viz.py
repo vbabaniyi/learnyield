@@ -200,7 +200,7 @@ def fig_decomp_income(g: pd.DataFrame) -> go.Figure:
     labels = [f"{i.replace(' income', '')} (n={int(n)})" for i, n in zip(g.index, g.n)]
     fig = go.Figure()
     _decomp_bars(fig, labels, g.learn, g.quality, g.enrol)
-    return style(fig, "In low-income countries the biggest loss is children not enrolled; in middle-income countries, low learning",
+    return style(fig, "Low-income countries lose most years to non-enrolment; richer countries lose more to low learning",
                  "Child-weighted average of the 14 possible school years (ages 4–17), HCI 2020 wave. Low learning = shortfall from the HCI benchmark (TIMSS advanced, 625)",
                  height=380)
 

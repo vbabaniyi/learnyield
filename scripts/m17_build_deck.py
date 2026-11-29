@@ -39,6 +39,7 @@ tiers = r10["tier_members"]
 h4, h5 = r6["H4_girls_lag_primary"], r6["H5_dropoff_sex"]
 b5 = r5["B5_sex"]
 n_ret = r5["C7_retention_leaks"]["n"]
+n_girls_lag = int((L.pri_gpi < 0.97).sum())
 
 
 from learnyield import viz as V
@@ -81,12 +82,12 @@ slide(f"""
   <div class="stat"><span class="num">{w['enrol']:.1f} y</span><span class="lbl">are lost to <b>not being enrolled</b></span></div>
  </div>
  <div class="col">
-  <p class="lead">School years, teachers' time, books and budgets are resources. When schooling doesn't become learning, or a child never enrols, those resources are wasted. That is SDG 12's problem inside education.</p>
+  <p class="lead">School years, teachers' time, books and budgets are resources. When schooling doesn't become learning, those resources are consumed without their yield. That is SDG 12's problem inside education. When a child never enrols, the loss is the human potential schooling should build.</p>
   <p>Planners see the 257m headline. They rarely see the other leak, or which of the two to fix first in a given country.</p>
   <p class="q">LearnYield asks: <b>where are school years leaking, who is left behind, and where would targeted action recover the most?</b></p>
  </div>
 </div>
-<div class="note">Child-weighted averages across 169 countries (1.49bn school-age children), World Bank Human Capital Index 2020. Learning benchmark: test score 625 (HCI default).</div>
+<div class="note">Child-weighted averages, 169 countries (1.49bn school-age children), HCI 2020 wave (2018 values carried forward for 80 countries). Low learning at the HCI standard (625); 2.0–3.8 y across standards 500–625. Years not enrolled include pre-primary ages 4–5.</div>
 """)
 
 # 3 Nigeria ----------------------------------------------------------------------------------
@@ -106,7 +107,7 @@ slide(f"""
    <tr><td class="n">20.0m</td><td>Ages 6–18</td><td>Survey + admin model · UIS/GEM VIEW, 2022</td></tr>
    <tr><td class="n">9.6m</td><td>Primary age (2020)</td><td>Same model · UIS/GEM</td></tr>
    <tr><td class="n">9.07m</td><td>Primary age (2023)</td><td>Enrolment-based · UIS via World Bank</td></tr>
-   <tr><td class="n">&lt;7m</td><td>Not stated (2020)</td><td>Births minus school census · ministry, as reported by the press</td></tr>
+   <tr><td class="n">&lt;7m</td><td>Not stated (2020)</td><td>Method not stated · Minister of Education, as reported by the press</td></tr>
   </table>
   <p class="small">LearnYield shows the range, never one number. It diagnoses Nigeria from what <i>is</i> measured: learning, enrolment by sex, education levels.</p>
  </div>
@@ -130,10 +131,10 @@ slide(f"""
 
 # 5 Finding 1 ------------------------------------------------------------------------------------
 slide(f"""
-<h2>Finding 1: poorer countries lose children before school; others lose learning inside it</h2>
+<h2>Finding 1: low-income countries lose children before school; richer ones lose learning inside it</h2>
 <img class="fig" src="{FIG}/F1_decomp_income.png">
 <div class="callouts">
- <div><b>Holds under every standard:</b> in low-income countries, non-enrolment is the larger leak ({bench.low_income_enrol_dominant.min():.0%}–{bench.low_income_enrol_dominant.max():.0%} of them).</div>
+ <div><b>Holds under every standard:</b> in low-income countries, non-enrolment is the larger leak ({bench.low_income_enrol_dominant.min():.0%}–{bench.low_income_enrol_dominant.max():.0%} of them; 74% if pre-primary ages 4–5 are excluded). Lower-middle-income countries are split.</div>
  <div><b>Holds as a magnitude:</b> worldwide, low-learning years are {bench.ratio.min():.1f}–{bench.ratio.max():.1f}× non-enrolment years. An out-of-school-only strategy tackles about half the loss.</div>
 </div>""")
 
@@ -148,11 +149,11 @@ slide(f"""
 
 # 7 Finding 3 typology ---------------------------------------------------------------------------------
 slide(f"""
-<h2>Finding 3: four leak types, each with a different first move</h2>
+<h2>Finding 3: four leak types (moderately stable clusters), each with a different first move</h2>
 <img class="fig short" src="{FIG}/T1_typology.png">
 <div class="callouts four">
- <div><b>Access gap (7)</b><br>Niger, Mali, Pakistan, South Sudan<br>→ places, fees, transfers</div>
- <div><b>Retention leak (27)</b><br>Mozambique, Burundi, Ethiopia, Ghana<br>→ the primary→secondary transition. {n_ret} countries enrol 90%+ in primary but 20+ points fewer in secondary</div>
+ <div><b>Access gap (7)</b><br>Niger, Mali, Pakistan, South Sudan<br>→ places, fees, transfers, with learning support (their learning leak is large too)</div>
+ <div><b>Retention leak (27)</b><br>Mozambique, Burundi, Ethiopia, Ghana<br>→ the primary→secondary transition</div>
  <div><b>In school, not learning (37)</b><br>India, Indonesia, Brazil<br>→ structured pedagogy, teaching at the right level</div>
  <div><b>On track (38)</b><br>→ maintain and monitor</div>
 </div>""")
@@ -177,7 +178,7 @@ slide(f"""
  <div class="col wide"><img class="fig tall" src="{FIG}/P1_priority_sensitivity.png"></div>
  <div class="col">
   <p class="lead">The index weights scale, severity and gender gap. Weights are a value judgement, so we tested <b>2,000 random weightings under four weighting schemes</b>.</p>
-  <div class="stat"><span class="num sm">{', '.join(robust)}</span><span class="lbl">top 20 under <b>every</b> weighting scheme: the safest place to start</span></div>
+  <div class="stat"><span class="num sm">{', '.join(robust)}</span><span class="lbl">in the top 20 in ≥80% of weightings under <b>each</b> of four weighting schemes: the safest place to start</span></div>
   <p><b>Act now:</b> {', '.join(tiers['1 Act now'])}<br><b>Act and fill data gaps:</b> {', '.join(tiers['2 Act, and fill data gaps'])}</p>
   <p class="small">40 countries can't be ranked for lack of learning data (e.g. Somalia, Eritrea, Syria). They are flagged as a <b>measurement gap</b>, never as "not a priority".</p>
  </div>
@@ -188,7 +189,7 @@ slide(f"""
 <h2>Nigeria: both leaks are large, so fix learning and access together</h2>
 <img class="fig short" src="{FIG}/N1_nigeria_peers.png">
 <div class="callouts">
- <div><b>Diagnosis:</b> {nga.quality:.1f} years lost to low learning and {nga.enrol:.1f} not enrolled (2018). The split flips with the 2017 HCI enrolment estimate, so treat both as priorities. Priority rank: top 20 under every weighting scheme.</div>
+ <div><b>Diagnosis:</b> {nga.quality:.1f} years lost to low learning and {nga.enrol:.1f} not enrolled (2018). The split flips with the 2017 HCI enrolment estimate, so treat both as priorities. Priority: top 20 in ≥80% of weightings under each of four weighting schemes.</div>
  <div><b>Mix:</b> foundational learning + access, with a <b>girls' focus</b> (primary parity 0.83) and sustainability curricula (school-age population +34% in 2010–20). <b>First data to collect:</b> secondary enrolment, spending per student, book life.</div>
 </div>""")
 
@@ -205,7 +206,7 @@ slide(f"""
  <div><b>Value of knowing:</b> the range is wide mainly because current book life is unmeasured. Measuring it is the cheapest first step before buying books.</div>
  <div><b>Scalable:</b> one public pipeline any ministry can rerun on its own data (open code, scripted World Bank downloads, 31 automated tests).</div>
 </div>
-<div class="note">All assumptions are adjustable in the app. Sourced factors: textbook price US$4–6 (World Bank 2008), CO₂e per book (Wells et al. 2012). Everything else is labelled as an assumption.</div>
+<div class="note">Adjustable in the app. Sourced: textbook price US$4–6 (World Bank 2008, SSA secondary), 2.71 kg CO₂e per printed paperback (Wells et al. 2012, proxy). Assumed: 2–4 books per pupil, book life 2–3 y without reuse vs 5–6 y with it, 5–20% of the shortfall closed.</div>
 """)
 
 # 12 Close ---------------------------------------------------------------------------------------------------
@@ -214,12 +215,12 @@ slide(f"""
 <table class="t actions">
  <tr><th>Finding</th><th>Action</th><th>For</th></tr>
  <tr><td>Low-learning years ≈ non-enrolment years worldwide (0.7–1.3×)</td><td>Fund learning, not only enrolment; track learning-adjusted years</td><td>Donors, global partners</td></tr>
- <tr><td>Low-income countries: non-enrolment is the larger leak under every standard</td><td>Access first: places, fees, transfers</td><td>Access-gap countries: Niger, Mali, Chad</td></tr>
- <tr><td>{n_ret} countries lose 20+ enrolment points from primary to secondary</td><td>Transition support and secondary places</td><td>Mozambique, Burundi, Ethiopia, Ghana</td></tr>
- <tr><td>Girls still lag at primary in {h4['now']} countries; boys drop off more higher up</td><td>Sex-specific targeting per country, not one global rule</td><td>Chad, Nigeria, Pakistan (girls)</td></tr>
+ <tr><td>Low-income countries: non-enrolment is the larger leak under every standard</td><td>Access first: places, fees, transfers</td><td>Access-gap countries: Niger, Mali, South Sudan</td></tr>
+ <tr><td>{n_ret} countries enrol 90%+ in primary but are 20+ points lower in secondary</td><td>Transition support and secondary places</td><td>Mozambique, Burundi, Sierra Leone, Rwanda</td></tr>
+ <tr><td>Girls still lag at primary in {n_girls_lag} countries (latest data); boys drop off more higher up</td><td>Sex-specific targeting per country, not one global rule</td><td>Chad, Nigeria, Pakistan (girls)</td></tr>
  <tr><td>Nigeria: both leaks large; key data missing</td><td>Learning + access together; measure secondary enrolment and book life</td><td>Federal Ministry of Education, donors</td></tr>
 </table>
-<div class="trust"><b>Why trust it:</b> two independent reviews changed our own thesis (logged openly), every claim tested under four learning standards and 2,000 weightings, all limitations on screen. <b>LearnYield supports decisions; it doesn't make them.</b></div>
+<div class="trust"><b>Why trust it:</b> independent fresh-context AI reviewers challenged our thesis twice and we changed it (logged openly), every claim tested under four learning standards and 2,000 weightings, all limitations on screen. <b>LearnYield supports decisions; it doesn't make them.</b></div>
 <div class="links small">App: {APP_URL} · Code, data and reports: {REPO}</div>
 """)
 
@@ -243,9 +244,9 @@ p { font-size: 21px; line-height: 1.42; margin: 0 0 10px; }
 .stat .lbl { font-size: 19px; color: #333; }
 .card { background: #f5f7fa; border-radius: 10px; padding: 18px 20px; margin-bottom: 22px; }
 .card .num { font-size: 40px; font-weight: 700; color: #1b64be; margin: 4px 0 6px; }
-.fig { display: block; max-width: 100%; max-height: 4.75in; margin: 0 auto 10px; } .fig.short { max-height: 4.2in; } .fig.half { width: 100%; max-height: 4.6in; } .fig.tall { width: 100%; max-height: 6.1in; } .fig.map { max-height: 3.85in; } .fig.mini { width: 100%; margin-top: 10px; } .fig.ex { max-height: 2.25in; margin: -6px 0 18px; }
+.fig { display: block; max-width: 100%; max-height: 4.75in; margin: 0 auto 10px; } .fig.short { max-height: 3.9in; } .fig.half { width: 100%; max-height: 4.6in; } .fig.tall { width: 100%; max-height: 6.1in; } .fig.map { max-height: 3.85in; } .fig.mini { width: 100%; margin-top: 10px; } .fig.ex { max-height: 2.25in; margin: -6px 0 18px; }
 .callouts { display: flex; gap: 18px; } .callouts > div { flex: 1; background: #f5f7fa; border-radius: 8px; padding: 12px 16px; font-size: 19px; line-height: 1.38; }
-.callouts.four > div { font-size: 16.5px; }
+.callouts.four > div { font-size: 15.5px; padding: 10px 12px; }
 .note { position: absolute; bottom: 0.5in; left: 0.6in; right: 0.6in; font-size: 14px; color: #666; }
 .foot { position: absolute; bottom: 0.2in; left: 0.6in; font-size: 11px; color: #777; }
 .pno { position: absolute; bottom: 0.2in; right: 0.6in; font-size: 11px; color: #777; }

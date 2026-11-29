@@ -15,11 +15,16 @@ robustness grid in Mission 6 (`reports/statistical_findings.md`) and the weight 
 
 | Test | Result |
 |---|---|
-| 2,000 random weightings | Full-ranking Spearman: median 0.86, p5 0.41. **8 countries in the top 20 under ≥80% of weightings** |
-| Drop one component | Top-20 overlap with the default: scale 14/20, severity 16/20, gender 18/20, stagnation 17/20 |
-| Missing components set to worst / best instead of neutral | Top-20 overlap 18/20 and 16/20 |
-| Most data-sensitive ranks | DR Congo 1–35, Angola 2–14, **Nigeria 4–16**, Iraq 6–26, South Sudan 5–21 |
-| Does size dominate? | corr(log scale, score) = 0.74. A severity-only index keeps 13/20 and brings in smaller states (Liberia, CAR, Chad, Rwanda, Mauritania, Eswatini) |
+| 2,000 random weightings (uniform over scale, severity, gender gap) | Full-ranking Spearman: median 0.93, p5 0.79. **11 countries in the top 20 under ≥80% of weightings** |
+| Four weighting schemes (uniform, dispersed, concentrated near defaults, incl. stagnation) | 9–15 countries stable per scheme; **Angola, Mali, Niger, Nigeria, Yemen** stable under all four |
+| Drop one component | Top-20 overlap with the default: scale 14/20, severity 14/20, gender 17/20 (stagnation already off: 20/20) |
+| Missing components set to worst / best instead of neutral | Top-20 overlap 20/20 and 18/20 |
+| Most data-sensitive ranks | Iraq 1–30, DR Congo 2–32, Angola 2–4, Nigeria 5–7, Yemen 3–5 |
+| Does size dominate? | corr(log scale, score) = 0.73. A severity-only index keeps 13/20 and brings in smaller states (Liberia, CAR, Chad, Rwanda, Mauritania, Eswatini). Large systems with big absolute losses (India 37th, Indonesia 34th, Brazil 41st) sit in tier 4 (Monitor) because severity per child is moderate |
+
+> Updated 2026-11-29 after the final reviews: stagnation is off by default, so these replace the earlier figures.
+> Tier 5 is labelled "Lower priority on current evidence", not "Not a priority", because rank ranges outside the top tiers can be wide
+> (e.g. Mexico, ranked 60, has a range of 27–100).
 
 The app exposes all of this. The weights slider updates live, each country page shows its rank range, and
 the action tiers use rank survival, not the point rank.
@@ -49,7 +54,7 @@ Also not fully covered:
 ## Fairness and framing
 
 - **Gender:** the gender component uses |1 − GPI|, so gaps against boys count equally to gaps against girls.
-  In the top 20, 13 countries have a gap against girls and 4 against boys. Recommendations attach girls'
+  In the top 20, 13 countries have a gap against girls and 5 against boys. Recommendations attach girls'
   focus or boys' focus explicitly (Mission 11: 32 and 28 countries).
 - **Labels:** typology names describe **systems**, not people ("In school, not learning" describes a schooling
   system's output, not children's ability). The app explains that LAYS adjusts for test performance of the

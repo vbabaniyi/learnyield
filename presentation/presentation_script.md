@@ -21,8 +21,9 @@ Here's what that headline hides. Take the 14 years a child could spend in school
 three of them are lost because the child isn't enrolled. Roughly as many again are lost *inside* school, to learning
 that doesn't happen.
 
-Teachers' time, textbooks and budgets go into those years. That's SDG 12's problem inside education: resources
-consumed without the yield. So we asked three questions. Where are school years leaking? Who is left behind? And
+Teachers' time, textbooks and budgets go into the years spent in school without learning. That's SDG 12's problem
+inside education: resources consumed without their yield. And the years a child never enrols are human potential
+that schooling never builds. So we asked three questions. Where are school years leaking? Who is left behind? And
 where would targeted action recover the most?"
 
 *Notes: "roughly as many again" is deliberately careful. Under different learning standards it's 0.7 to 1.3 times.*
@@ -51,8 +52,8 @@ test every result under four different standards."
 ## Slide 5, Finding 1 (2:50–3:35)
 
 "First finding. In low-income countries, the biggest loss is children not enrolled, six of the fourteen years. That
-holds under every learning standard we tried. In middle-income countries, the larger loss shifts to learning inside
-school. Worldwide, the learning loss is 0.7 to 1.3 times the enrolment loss, depending on the standard. So a strategy
+holds under every learning standard we tried. In upper-middle and high-income countries, the larger loss is learning
+inside school. Lower-middle-income countries are split, and that's where a country-by-country diagnosis matters most. Worldwide, the learning loss is 0.7 to 1.3 times the enrolment loss, depending on the standard. So a strategy
 that only chases enrolment addresses about half the problem."
 
 ## Slide 6, Finding 2: the map (3:35–4:05)
@@ -64,9 +65,8 @@ leak."
 
 ## Slide 7, Finding 3: four leak types (4:05–4:35)
 
-"Clustering access, retention and quality gives four stable types. An *access gap*, like Niger and Mali. A *retention
-leak*: 19 countries enrol over 90% in primary but are 20 points or more lower in secondary, like Mozambique and
-Ethiopia. *In school, not learning*, like India and Indonesia. And *on track*. Each type sets the first intervention."
+"Clustering access, retention and quality gives four moderately stable types. An *access gap*, like Niger and Mali.
+A *retention leak*, like Mozambique and Ethiopia, where secondary enrolment falls far below primary. *In school, not learning*, like India and Indonesia. And *on track*. Each type sets the first intervention."
 
 ## Live demo (4:35–6:05) **[switch to the app]**
 
@@ -89,7 +89,8 @@ see exactly which conclusions change. That's the honesty we wanted built in."
 
 ## Slide 8, Who is left behind (6:05–6:40) **[back to slides]**
 
-"Who is left behind? Real progress first. In 2000, girls lagged in primary enrolment in 34 countries. Today it's 14.
+"Who is left behind? Real progress first. Of 110 countries we can compare over time, girls lagged in primary
+enrolment in 34 around 2000. In their latest data it's 14, though 22 countries still lag overall.
 But in Sub-Saharan Africa girls are still the majority of out-of-school children, 54 million against 48. And higher
 up, it flips. Boys drop off more between primary and secondary in 91 of 125 countries. So LearnYield flags a girls' or
 a boys' focus country by country, not one global rule."
@@ -97,8 +98,8 @@ a boys' focus country by country, not one global rule."
 ## Slide 9, Where to act first (6:40–7:20)
 
 "Where to act first? Any index weight is a value judgement, so we didn't trust one set. We ran 2,000 random weightings
-under four different weighting schemes. Five countries stay in the top 20 every time: Angola, Mali, Niger, Nigeria and
-Yemen. That's the most defensible place to start.
+under four different weighting schemes. Five countries are in the top 20 in at least 80% of the draws under every
+scheme: Angola, Mali, Niger, Nigeria and Yemen. That's the most defensible place to start.
 
 And forty countries, including Somalia and Eritrea, have no learning data. We list them as a measurement gap, never as
 'not a priority'."
@@ -112,14 +113,14 @@ focus. And the first investment is data: secondary enrolment, spending per stude
 ## Slide 11, Impact (7:50–8:20)
 
 "What's within reach? In the 26 priority countries, closing just 5 to 20% of the learning shortfall puts 6.6 to 26
-million learning-years in play for every cohort. Textbook reuse could avoid 0.2 to 1.4 billion dollars of purchases a
+million learning-years in play for every cohort. Textbook reuse could avoid 0.2 to 1.45 billion dollars of purchases a
 year, and up to 650,000 tonnes of CO₂. These are scenarios, not forecasts. The range is wide mainly because nobody
 measures how long a textbook lasts, and measuring that is the cheapest first step."
 
 ## Slide 12, Close (8:20–8:50)
 
-"Five findings, five actions, each for a named group of countries. One last thing. Two independent reviews challenged
-our own thesis during this project, and we changed it when they were right. That's logged openly. LearnYield doesn't
+"Five findings, five actions, each for a named group of countries. One last thing. Independent, fresh-context AI
+reviewers challenged our own thesis twice during this project, and we changed it when they were right. That's logged openly. LearnYield doesn't
 make decisions. It shows planners where school years are leaking, so they can turn them into learning, not waste.
 Thank you."
 

@@ -59,8 +59,8 @@ ministries, donors and NGOs.
 
 ## Expected outcomes
 
-- A ranked, uncertainty-aware shortlist of where to act first. Robust under every weighting scheme tested: Angola,
-  Mali, Niger, Nigeria, Yemen.
+- A ranked, uncertainty-aware shortlist of where to act first. Angola, Mali, Niger, Nigeria and Yemen are in the
+  top 20 in ≥80% of weightings under each of four weighting schemes.
 - A matched intervention type for each country's leak, so access money goes where children aren't enrolled and
   learning money goes where they are enrolled but not learning.
 - Quantified, assumption-transparent stakes: learning-years per cohort, plus textbooks, US$ and tCO₂e saved by reuse.

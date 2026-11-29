@@ -37,8 +37,9 @@ with st.container(horizontal=True):
     st.metric("Learning-adjusted years", f"{d.learn:.1f} of 14", border=True)
     st.metric("Years lost to low learning", f"{d.quality:.1f}", border=True, help="Shortfall from the HCI benchmark (test score 625, TIMSS advanced)")
     st.metric("Years not enrolled", f"{d.enrol:.1f}", border=True)
-    st.metric("Larger leak", "Low learning" if d.dominant_leak == "Quality" else "Not enrolled", border=True,
-              help="Within 1 year of each other counts as close: treat both as priorities")
+    close = abs(d.quality - d.enrol) < 1.5
+    st.metric("Larger leak", "Both (close)" if close else ("Low learning" if d.dominant_leak == "Quality" else "Not enrolled"), border=True,
+              help="Leaks within 1.5 years of each other count as close: the order can flip with the HCI vintage or learning standard, so treat both as priorities")
 row = pd.DataFrame([{"entity": r.entity, "learn": d.learn, "quality": d.quality, "enrol": d.enrol}])
 chart(V.fig_decomp_countries(row, f"{r.entity}: where the 14 possible school years go",
                              "HCI 2020 wave" + (" (values carried forward from 2018)" if r.lays_carried_forward else ""), height=260),

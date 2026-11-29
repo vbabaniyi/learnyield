@@ -389,7 +389,7 @@
   "2 Act, and fill data gaps": 5,
   "3 Prepare reversible action": 15,
   "4 Monitor": 18,
-  "5 Not a priority on current evidence": 125
+  "5 Lower priority on current evidence": 125
  },
  "tier_members": {
   "1 Act now": [

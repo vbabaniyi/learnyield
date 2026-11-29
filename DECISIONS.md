@@ -50,3 +50,4 @@
 | D046 | 2026-11-29 | Nigeria diagnosis = both leaks large and close (vintage-sensitive): learning + access together | critic M4 | FINDING |
 | D047 | 2026-11-29 | Organiser's Education.docx removed from git history before the first public push (user decision); kept locally and gitignored | User answer | USER |
 | D048 | 2026-11-29 | Public repo https://github.com/vbabaniyi/learnyield created; CI green on ubuntu / Python 3.12 (31 tests) | gh run | TECH |
+| D049 | 2026-11-29 | Final reviews (primary, Sonnet, judge) resolved: impact defaults locked by test, wording fixes across deck/script/Q&A/app, tier 5 renamed, close-call flag, responsible_ai refreshed. The fresh-clone reproducibility run was stopped by Claude Code for low system memory and has not been rerun | review/review_resolution.md | QA |

@@ -72,7 +72,7 @@ primary intervention comes from the larger leak in years.
 | 2 Act, and fill data gaps | Top 20 in ≥80%; missing trend, parity or drop-off | Angola, Yemen, **Nigeria**, Afghanistan, South Sudan |
 | 3 Prepare reversible action | Top 20 in 30–80% | Ethiopia, Tanzania, Bangladesh, Sudan, Rwanda, Iraq, Guinea, DR Congo, Uganda, CAR, Liberia, Burundi, Benin, Philippines, Togo |
 | 4 Monitor | Top 20 in under 30% | 18 |
-| 5 Not a priority on current evidence | Never in the top 20 | 125 |
+| 5 Lower priority on current evidence | Never in the top 20 (rank ranges can still be wide) | 125 |
 | *Unranked* | No HCI learning data | 40 countries, listed separately (e.g. Somalia, Eritrea, Syria) |
 
 The 80% and 30% cut-offs are decision rules, not confidence levels.

@@ -8,8 +8,9 @@ Keep each answer under 30 seconds: answer, number, where it's shown.
 None of them is "the" number; they count different things.
 - **20m** covers ages 6–18, from the UIS/GEM model combining surveys with administrative data.
 - **9.07m to 9.6m** cover primary age only.
-- **Under 7m** is a 2020 government figure, which a ministry spokesman described as births minus school-census
-  enrolment. That attribution comes from a newspaper, not an official release.
+- **Under 7m** is the Minister's January 2020 figure, method not stated. In 2022 a ministry spokesman described the
+  government's general approach as births minus school-census enrolment. Both come via a newspaper, not an official
+  release.
 
 Only the 20m matches the supplied file's scope (primary and secondary). LearnYield shows all four and diagnoses Nigeria
 from learning and enrolment data instead. *(App: Nigeria spotlight; sources in `data/external/SOURCES.md`.)*
@@ -55,7 +56,8 @@ country changes mostly reflect HCI data revisions. Weighting that would rank noi
 
 **9. "Did you use machine learning?"**
 Yes, as a test. Random forests and gradient boosting never beat a linear model on held-out countries (error 0.66 years).
-Spending per student added no predictive information beyond income. So we kept the simplest model, as a benchmark
+Adding spending per student gave no measurable gain beyond income. That's inconclusive, not a null: the two
+correlate at 0.95, so this data can't separate them. So we kept the simplest model, as a benchmark
 only. It's never used to rank countries.
 
 **10. "Is any of this causal?"**
@@ -71,7 +73,8 @@ mainly because book life isn't measured. Measuring it is our first recommendatio
 
 **12. "How does this scale?"**
 - It's open code with one command to regenerate everything from public data, and 31 automated tests.
-- A ministry can swap in its own sub-national enrolment and learning data with the same pipeline.
+- The method is generic: any table of expected years and learning-adjusted years by unit, plus enrolment, works. A
+  sub-national version would need state-level learning data. It isn't built yet, and we say so.
 
 **13. "What can't the data tell you?"**
 - Anything below national level.
@@ -87,6 +90,7 @@ mainly because book life isn't measured. Measuring it is our first recommendatio
 - We changed the headline both times. It's logged in `review/review_resolution.md`.
 
 **15. "How is this SDG 12?"**
-School years, teachers' time, textbooks and budgets are resources. Learning is the yield. Years lost to non-enrolment
-and low learning are resources consumed without that yield. Textbook reuse is the direct materials lever: fewer books
+School years, teachers' time, textbooks and budgets are resources, and learning is their yield. Years in school
+without learning consume those resources without the yield. Non-enrolment is a different loss: human potential never
+developed. Textbook reuse is the direct materials lever: fewer books
 printed, less paper and CO₂.

@@ -12,12 +12,12 @@ ESTIMATES = [
      "method": "UIS enrolment-based indicator (SE.PRM.UNER) via World Bank WDI; not the VIEW model",
      "source": "World Bank WDI", "url": "https://data.worldbank.org/indicator/SE.PRM.UNER?locations=NG", "primary": True},
     {"estimate": "\"just under seven million\"", "value_m": 7.0, "covers": "Not stated", "year": "Stated January 2020",
-     "method": "Government: population-commission birth data minus school-census enrolment (as described by the ministry spokesman)",
+     "method": "Not stated for this figure. In 2022 a ministry spokesman described the government's general method as population-commission births minus school-census enrolment",
      "source": "New Telegraph, 15 Sept 2022, quoting the Minister of Education (secondary source)",
      "url": "https://newtelegraphng.com/nigerias-20m-out-of-school-children-and-transforming-education-summit-way-forward/", "primary": False},
 ]
 WHY_THEY_DIFFER = [
     "Age range: 20m covers ages 6-18 (primary and secondary); 9.1-9.6m covers primary age only.",
     "Method: the VIEW model blends household surveys and censuses with administrative data; the WDI figure is enrolment-based; "
-    "the government figure subtracts school-census enrolment from population-commission birth data.",
+    "the method behind the government's 2020 figure was not stated (a ministry spokesman later described the government approach as births minus school-census enrolment).",
 ]

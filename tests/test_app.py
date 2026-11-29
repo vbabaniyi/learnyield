@@ -45,3 +45,18 @@ def test_nigeria_shows_estimate_range():
     at = run_page("app_pages/nigeria.py")
     assert not at.exception
     assert any("20" in str(m.value) or "Nigeria" in m.value for m in at.markdown)
+
+
+def test_impact_page_defaults_match_report_figures():
+    """The Impact page at default sliders must reproduce the analysis scenario (slide 11 / decision_framework.md)."""
+    import json
+    from learnyield.paths import ARTIFACTS
+    at = run_page("app_pages/impact.py")
+    assert not at.exception
+    m10 = json.loads((ARTIFACTS / "m10_results.json").read_text(encoding="utf-8"))
+    central_usd = m10["impact_priority_countries"]["usd_saved_per_year"][1]
+    shown = [m for m in at.metric if m.label.startswith("Textbook spending avoided")][0].value
+    import sys
+    sys.path.insert(0, str(Path(APP).parent))
+    from services.ui import fmt_m
+    assert shown == f"US${fmt_m(central_usd)}/yr", (shown, central_usd)

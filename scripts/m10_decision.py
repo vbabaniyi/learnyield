@@ -82,7 +82,7 @@ def tier(r):
         return "3 Prepare reversible action"
     if r.share_top20 > 0:
         return "4 Monitor"
-    return "5 Not a priority on current evidence"
+    return "5 Lower priority on current evidence"
 
 
 tbl["action_tier"] = tbl.apply(tier, axis=1)

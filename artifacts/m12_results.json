@@ -58,78 +58,71 @@
    {
     "code": "AGO",
     "entity": "Angola",
-    "neutral": 5,
-    "worst": 2.0,
-    "best": 14.0
+    "neutral": 2,
+    "worst": 4.0,
+    "best": 2.0
    },
    {
     "code": "CAF",
     "entity": "Central African Republic",
-    "neutral": 21,
-    "worst": 13.0,
-    "best": 30.0
+    "neutral": 22,
+    "worst": 22.0,
+    "best": 20.0
    },
    {
     "code": "COD",
     "entity": "Democratic Republic of Congo",
-    "neutral": 12,
-    "worst": 1.0,
-    "best": 35.0
+    "neutral": 19,
+    "worst": 2.0,
+    "best": 32.0
    },
    {
     "code": "IRQ",
     "entity": "Iraq",
-    "neutral": 16,
-    "worst": 6.0,
-    "best": 26.0
-   },
-   {
-    "code": "LBR",
-    "entity": "Liberia",
-    "neutral": 25,
-    "worst": 14.0,
-    "best": 32.0
+    "neutral": 17,
+    "worst": 1.0,
+    "best": 30.0
    },
    {
     "code": "MDG",
     "entity": "Madagascar",
     "neutral": 20,
-    "worst": 10.0,
-    "best": 28.0
+    "worst": 20.0,
+    "best": 18.0
    },
    {
     "code": "NGA",
     "entity": "Nigeria",
-    "neutral": 8,
-    "worst": 4.0,
-    "best": 16.0
+    "neutral": 5,
+    "worst": 7.0,
+    "best": 5.0
    },
    {
     "code": "SSD",
     "entity": "South Sudan",
     "neutral": 10,
-    "worst": 5.0,
-    "best": 21.0
+    "worst": 12.0,
+    "best": 10.0
    },
    {
     "code": "YEM",
     "entity": "Yemen",
-    "neutral": 7,
-    "worst": 3.0,
-    "best": 15.0
+    "neutral": 3,
+    "worst": 5.0,
+    "best": 3.0
    }
   ],
-  "top20_set_neutral_vs_worst_overlap": 18,
-  "top20_set_neutral_vs_best_overlap": 16
+  "top20_set_neutral_vs_worst_overlap": 20,
+  "top20_set_neutral_vs_best_overlap": 18
  },
  "drop_one_component_top20_overlap": {
   "lost_learning_years_total": 14,
-  "yield_gap": 16,
-  "gender_gap": 18,
-  "stagnation": 17
+  "yield_gap": 14,
+  "gender_gap": 17,
+  "stagnation": 20
  },
  "scale_vs_severity": {
-  "corr_log_scale_score": 0.742,
+  "corr_log_scale_score": 0.73,
   "top20_overlap_severity_only": 13,
   "small_countries_in_top20_severity_only": [
    "Liberia",
@@ -146,6 +139,6 @@
  },
  "gender_symmetry": {
   "top20_with_girls_gap": 13,
-  "top20_with_boys_gap": 4
+  "top20_with_boys_gap": 5
  }
 }

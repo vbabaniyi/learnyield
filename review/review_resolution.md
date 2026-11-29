@@ -57,3 +57,40 @@ not arithmetic. The two critical issues were checked independently before acting
 | M10 | Major | "Learning-years recovered" are pure assumptions | Accepted | Reworded "learning-years **at stake** if X% of the shortfall were closed (assumption, no evidence anchor)" |
 | M11 | Major | Chart headlines overstated (F1, F2, N1, T1, P1, C6, A2, B4) | Accepted | All eight rewritten to match the evidence |
 | minor | Minor | Two CIs for one quantity, break-even at the point estimate, k-selection wording, old GPI years, knife-edge 30% tier, two LAYS-based components | Accepted | k-selection and tier thresholds are documented as decision rules. The duplicated CI is removed with H1. The rest are listed in limitations |
+
+## Mission 16: final review of the full submission
+
+Three reviewers read the same packet (`review/evidence_packet_final/`) independently, without seeing each other's output:
+
+- **primary critic** (fresh context, same model): `review/final_primary_review.md`, 1 critical, 11 major
+- **second-model critic** (Sonnet): `review/final_second_model_review.md`, 0 critical, 7 major
+- **judging-panel simulation**: `review/judge_simulation.md`
+
+Numbers re-derived: primary 31 (27 matched), Sonnet 15 (all matched); the judge confirmed slides 2, 9 and 11 against the artifacts.
+**Reviewer agreement:** all three flagged the missing app URL and demo video; two flagged the Impact-page vs slide-11 mismatch;
+two flagged "top 20 every time" wording.
+
+| Issue | Raised by | Checked | Resolution |
+|---|---|---|---|
+| No live app URL / demo video | All three | Yes | **Open: participant action** (Streamlit Cloud deploy needs the participant's login; the participant records the video). README and demo guide give exact steps |
+| Impact page defaults ≠ slide 11 (US$1.09bn central, 5.4bn high) | Judge, primary | Yes | Slider→scenario mapping now reproduces `decision.Scenario()` exactly; a **regression test** locks the default totals to `m10` |
+| Impact page led with the US$12.5bn spending figure | Primary | Yes | Removed from headline metrics; relabelled "indicative spending linked to the learning shortfall (not a saving)" |
+| "Top 20 every time / under every scheme" overstates | Primary, Sonnet | Yes | Reworded everywhere: "top 20 in ≥80% of weightings under each of four weighting schemes" |
+| "19 countries" retention claim with wrong examples (Ethiopia, Ghana not in the 19) | Primary | Yes | The 19 are defined explicitly (primary ≥90% and drop-off ≥20); examples changed to Mozambique, Burundi, Sierra Leone, Rwanda; the 19-figure is no longer attached to the retention cluster |
+| "Girls lag in 14 countries" conflates the matched panel with current status | Primary | Yes | Slide 12: 22 countries (latest data); script: "of 110 comparable countries, 34 → 14" |
+| Chad named as access-gap | Primary | Yes | Replaced by South Sudan (typology member) |
+| SDG 12 framing counted non-enrolled years as resources consumed | Primary | Yes | Script, deck and Q&A: only years in school without learning consume resources; non-enrolment is lost human potential |
+| "Middle-income countries lose learning" overstates (lower-middle are split) | Primary | Yes | F1 and slide 5 titles say "richer countries"; slide 5 states the lower-middle split |
+| Pre-primary ages inside "years not enrolled" not disclosed on slides | Primary, Sonnet | Yes | Slide 2 note; slide 5 adds "74% if pre-primary excluded" |
+| Slide 2 3.8/2.9 shown without the standard caveat | Sonnet | Yes | Slide 2 note: "2.0–3.8 y across standards 500–625; 2018 values carried forward for 80 countries" |
+| <7m Nigeria figure given a method the source doesn't state | Primary | Yes | Deck, app and Q&A: "method not stated"; the 2022 spokesman description is attributed separately |
+| Q&A overclaims (spending "no information", sub-national "swap in") | Primary | Yes | Reworded: inconclusive (corr 0.95); sub-national "not built yet" |
+| responsible_ai.md numbers stale | Sonnet | Yes | Regenerated (`m12`) and updated: Spearman 0.93/0.79, 11 stable, robust set of 5 |
+| Tier 5 "Not a priority" too strong for wide rank ranges | Sonnet | Yes | Renamed "Lower priority on current evidence" |
+| Nigeria app "Low learning" vs deck "both" | Judge | Yes | Country page shows **"Both (close)"** when the leaks are within 1.5 years |
+| Typology called "stable"; access-gap cluster has a large learning leak | Sonnet | Yes | "Moderately stable" (ARI median 0.81); the access-gap card says "with learning support" |
+| "Independent reviews" are AI agents in the same workflow | Sonnet | Yes | Slide 12 and script say "independent fresh-context AI reviewers" |
+| Slide 7 overflow; small chart text on slides 8–9 | Judge | Yes | Slide 7 fixed; the 8–9 charts were enlarged (further gains need re-rendered charts: minor, accepted) |
+| South Africa "Act now" at 80.6% vs an 80% cut-off | Judge | Yes | Accepted as a knife-edge; disclosed here. The cut-off is a decision rule |
+| Sustainability-curricula flag is thin | Judge | Yes | Accepted limitation: the flag is a simple reach heuristic, documented as such |
+| Impact shares (5–20%) have no evidence anchor; no programme costs | Judge, Sonnet | Yes | Already labelled assumptions and gross; kept |

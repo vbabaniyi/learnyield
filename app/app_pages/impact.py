@@ -27,9 +27,9 @@ else:
 with st.form("assumptions", border=True):
     st.markdown("**Scenario assumptions** (central case; low and high scale proportionally)")
     c = st.columns(3)
-    q = c[0].slider("Share of the in-school learning leak closed", 1, 50, 10, format="%d%%", key="a_q",
+    q = c[0].slider("Share of the learning shortfall closed (assumption)", 2, 50, 10, format="%d%%", key="a_q",
                     help="Hypothetical. Not an estimate of what any programme achieves.")
-    books = c[1].slider("Core textbooks per student", 1, 8, 4, key="a_books", help="Assumption")
+    books = c[1].slider("Core textbooks per student", 2, 8, 3, key="a_books", help="Assumption. Low and high cases use one book fewer and one more")
     life0 = c[2].slider("Book life without reuse (years)", 1, 4, 2, key="a_life0", help="Assumption. Unmeasured in most countries: the biggest driver of the range")
     c = st.columns(3)
     life1 = c[0].slider("Book life with a reuse programme (years)", 2, 8, 5, key="a_life1", help="World Bank (2008) reports 6–8 years achievable at secondary with good book care")
@@ -39,8 +39,10 @@ with st.form("assumptions", border=True):
 
 if life1 <= life0:
     st.warning("Book life with reuse must exceed life without reuse; no materials savings under these settings.")
-sc = Dc.Scenario(quality_leak_reduction=(q / 200, q / 100, q / 50), books_per_student=(books / 2, books, books * 1.5),
-                 life_baseline=(min(life0 + 1, life1), life0, max(life0 - 1, 1)), life_reuse=(life1, life1, life1 + 1),
+# Same low/central/high construction as the analysis (decision.Scenario): at the default sliders this reproduces
+# the report and slide figures exactly (tested in tests/test_app.py).
+sc = Dc.Scenario(quality_leak_reduction=(q / 200, q / 100, q / 50), books_per_student=(books - 1, books, books + 1),
+                 life_baseline=(min(life0 + 1, life1), life0, life0), life_reuse=(life1, life1, life1 + 1),
                  price_usd=(4.0, price, 6.0))
 rows = []
 for code in sel:
@@ -48,7 +50,7 @@ for code in sel:
     m = i["materials"]
     rows.append({"code": code, "Country": i["entity"],
                  "Learning-years recovered per cohort": i["learning"]["learning_years_recovered_per_cohort"][1],
-                 "Spending on schooling not becoming learning (US$/yr)": i["spending"]["spent_on_schooling_not_learning_usd"] if i["spending"] else np.nan,
+                 "Indicative spending linked to the learning shortfall (US$/yr)": i["spending"]["spent_on_schooling_not_learning_usd"] if i["spending"] else np.nan,
                  "Books saved/yr": m["books_saved_per_year"][1] if m else np.nan,
                  "US$ saved/yr": m["usd_saved_per_year"][1] if m else np.nan,
                  "tCO2e avoided/yr": m["tco2e_saved_per_year"][1] if m else np.nan,
@@ -63,8 +65,6 @@ if R.empty:
 with st.container(horizontal=True):
     st.metric("Learning-years recovered per cohort", fmt_m(R["Learning-years recovered per cohort"].sum()), border=True,
               help=f"Range {fmt_m(R.low_l.sum())}–{fmt_m(R.high_l.sum())} (half to double the share you set)")
-    st.metric("Public spending on schooling not becoming learning", f"US${fmt_m(R['Spending on schooling not becoming learning (US$/yr)'].sum())}/yr", border=True,
-              help=f"{R['Spending on schooling not becoming learning (US$/yr)'].notna().sum()} of {len(R)} countries have spending data. Not a saving: shows what's at stake")
     st.metric("Textbook spending avoided by reuse", f"US${fmt_m(R['US$ saved/yr'].sum())}/yr", border=True,
               help=f"Range US${fmt_m(R.low_u.sum())}–{fmt_m(R.high_u.sum())}")
     st.metric("Emissions avoided by reuse", f"{fmt_m(R['tCO2e avoided/yr'].sum())} tCO₂e/yr", border=True,
@@ -78,7 +78,7 @@ st.download_button("Download scenario table (CSV)", R.to_csv(index=False).encode
 with st.expander("How each number is computed", icon=":material/functions:"):
     st.markdown(
         "- **Learning-years recovered** = (expected years − learning-adjusted years) × share closed × one cohort (school-age population ÷ 12).\n"
-        "- **Spending on schooling not becoming learning** = public spending per student (WDI, latest year from 2010) × enrolled students × share of "
+        "- **Indicative spending linked to the learning shortfall** (not a saving) = public spending per student (WDI, latest year from 2010) × enrolled students × share of "
         "expected schooling that doesn't become learning. Assumes spending is spread evenly across years.\n"
         "- **Textbook reuse** = enrolled students × books per student × (1 ÷ life without reuse − 1 ÷ life with reuse), × price, × 2.71 kg CO₂e.\n"
         "- **Why a planner should care:** the materials range is driven most by current book life, which is rarely measured. "
