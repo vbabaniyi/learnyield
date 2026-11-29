@@ -49,7 +49,7 @@ for code in sel:
     i = Dc.impact(L, code, sc)
     m = i["materials"]
     rows.append({"code": code, "Country": i["entity"],
-                 "Learning-years recovered per cohort": i["learning"]["learning_years_recovered_per_cohort"][1],
+                 "Learning-years at stake per cohort": i["learning"]["learning_years_recovered_per_cohort"][1],
                  "Indicative spending linked to the learning shortfall (US$/yr)": i["spending"]["spent_on_schooling_not_learning_usd"] if i["spending"] else np.nan,
                  "Books saved/yr": m["books_saved_per_year"][1] if m else np.nan,
                  "US$ saved/yr": m["usd_saved_per_year"][1] if m else np.nan,
@@ -63,7 +63,7 @@ if R.empty:
     st.stop()
 
 with st.container(horizontal=True):
-    st.metric("Learning-years recovered per cohort", fmt_m(R["Learning-years recovered per cohort"].sum()), border=True,
+    st.metric("Learning-years at stake per cohort", fmt_m(R["Learning-years at stake per cohort"].sum()), border=True,
               help=f"Range {fmt_m(R.low_l.sum())}–{fmt_m(R.high_l.sum())} (half to double the share you set)")
     st.metric("Textbook spending avoided by reuse", f"US${fmt_m(R['US$ saved/yr'].sum())}/yr", border=True,
               help=f"Range US${fmt_m(R.low_u.sum())}–{fmt_m(R.high_u.sum())}")
