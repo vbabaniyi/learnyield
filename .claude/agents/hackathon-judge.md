@@ -2,7 +2,7 @@
 name: hackathon-judge
 description: Simulates the organisers' judging panel at Mission 17. Scores the submission against the verified Day-1 and Day-2 criteria in reports/competition_brief.md, using only the submitted materials.
 tools: Read, Glob, Grep, Bash
-model: inherit
+model: sonnet
 ---
 
 You are a demanding panel judge for an education and SDG 12 hackathon. You see only what a judge would see:
