@@ -43,7 +43,7 @@ was verified. The main branch is current on GitHub, and CI passes (32 tests).
 | External figures sourced with URL and date | ✅ `data/external/SOURCES.md`, plus `.json` sidecars |
 | Organiser's own document not republished | ✅ removed from git history before the first push (user decision) |
 | No secrets or personal data in the repo | ✅ scan of tracked files (emails, tokens, local paths): none |
-| Fresh-clone full pipeline rerun | ⚠️ Not completed: the run was stopped by the host for low memory. CI on a clean Ubuntu checkout passes all tests against the committed artifacts |
+| Fresh-clone full pipeline rerun | ✅ 2026-11-29: a fresh clone of the public repo with a new venv ran all 10 pipeline steps (m01–m17, about 17 min total, 11.4 min of it prediction). Every regenerated file is **byte-identical** to the commit (tables, JSON, charts, trained models), except the pitch PDF, whose only difference is its embedded creation timestamp (text of all 12 pages and all images identical). 32/32 tests pass in the clone |
 
 ## Before submitting (participant)
 
