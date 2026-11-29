@@ -12,7 +12,7 @@ was verified. The main branch is current on GitHub, and CI passes (32 tests).
 | All deliverables, analysis, scripts and visualisations publicly accessible | ✅ | Repo https://github.com/vbabaniyi/learnyield returns HTTP 200 anonymously; the PDF raw link returns 200 |
 | GitHub README explains deployment | ✅ | README → *Deployment* (Streamlit Community Cloud steps) and *Run it locally* |
 | Interactive dashboard / working prototype, public | ✅ | https://learnyield.streamlit.app: health endpoint `ok`; an anonymous browser session reaches `/nigeria` (HTTP 200) |
-| Demo video under 10 MB, MP4/MOV/MKV | ⏳ **Participant** | Not recorded yet. `presentation/demo_guide.md` has the path, an ffmpeg compression command and a size check |
+| Demo video under 10 MB, MP4/MOV/MKV | ✅ | `presentation/LearnYield_demo.mp4`: 3.13 MB, MP4 (H.264/AAC), 1280×720, 2:42. Recorded 2026-11-29 by a scripted browser on the live app, following `presentation/demo_video_script.md`, with synthetic (Windows TTS) narration. Every narrated number checked against the live app before recording; key frames inspected |
 | No late submission | ⏳ **Participant** | Deadline assumed 2026-11-29 ~23:00 local (DECISIONS D001). Submit early |
 
 ## Deliverables (organiser list)
@@ -28,7 +28,7 @@ was verified. The main branch is current on GitHub, and CI passes (32 tests).
 | 7 | GitHub repo with README and documentation | https://github.com/vbabaniyi/learnyield |
 | 8 | Impact assessment | `reports/decision_framework.md` §5; the app's *Impact scenarios* page; slide 11 |
 | 9 | Final presentation | `presentation/LearnYield_pitch.pdf`, `presentation/presentation_script.md`, `presentation/judges_questions.md` |
-| 10 | Demo video (<10 MB) | ⏳ Participant records it (guide: `presentation/demo_guide.md`) |
+| 10 | Demo video (<10 MB) | `presentation/LearnYield_demo.mp4` (3.13 MB) |
 | — | Data collection and preparation documented | `reports/data_quality_report.md`, `reports/transformation_ledger.md`, `data/external/SOURCES.md` |
 | — | Project documentation (problem, methodology, solution, outcomes) | README, `reports/` (statistical findings, decision framework, responsible AI, prediction experiments) |
 
@@ -48,5 +48,5 @@ was verified. The main branch is current on GitHub, and CI passes (32 tests).
 ## Before submitting (participant)
 
 1. Open https://learnyield.streamlit.app in a **private/incognito window** to confirm it loads without signing in.
-2. Record the demo video and check that it is under 10 MB.
+2. Watch `presentation/LearnYield_demo.mp4` once with sound (3.13 MB, under the 10 MB cap). Optionally re-record with your own voice using `presentation/demo_guide.md`.
 3. Upload the PDF, the video, the repo link and the app link to the portal well before the deadline.
