@@ -13,6 +13,7 @@ Follow the Master Mission (`~/.ai/MASTER_MISSION.md`). Re-read `PLANS.md` at the
 - **Hard constraints:** pitch is a single PDF of 12 slides or fewer, with team "Snickers" and member
   Victor Babaniyi on the title slide; demo video under 10 MB; public GitHub repo with deployment README;
   publicly deployed Streamlit app.
+- **Live app:** https://learnyield.streamlit.app (Streamlit Community Cloud, main file `app/Home.py`). Repo: https://github.com/vbabaniyi/learnyield
 - **Stack:** Python 3.12 (`.venv`), pandas, statsmodels, scikit-learn, plotly, Streamlit.
 - **Data:** `data/raw/` is read-only (OS flag plus settings deny). Join on ISO3 `Code`, never on name.
   Drop aggregate rows except `OWID_WRL` and `OWID_KOS`. External downloads go to `data/external/` with a

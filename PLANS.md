@@ -20,11 +20,11 @@ Status: TODO / IN PROGRESS / DONE / N/A. Evidence lives in `reports/`, `artifact
 | 12 | Robustness and responsible AI (critic review) | Yes | DONE (critic: 2 critical, 11 major resolved) | Fragility of rankings to weights, imputation and coverage; coverage-bias audit (who is missing); critic review resolved |
 | 13 | Visualisation and storytelling | Yes | DONE (charts revised after critics; signature: F1, F2, P1) | Signature chart(s); consistent palette; all charts carry the footer |
 | 14 | Streamlit app ★ | Yes | DONE | Overview, country explorer, priority map, Nigeria spotlight, impact page; a planner gets the answer in under 2 minutes |
-| 15 | Integration, deployment, testing ★ | Yes | IN PROGRESS (repo public, CI green; Streamlit Cloud deploy needs user login) | pytest green; app smoke test (AppTest); public GitHub repo; Streamlit Cloud deploy steps |
+| 15 | Integration, deployment, testing ★ | Yes | DONE (live: learnyield.streamlit.app; CI green) | pytest green; app smoke test (AppTest); public GitHub repo; Streamlit Cloud deploy steps |
 | 16 | Adversarial review (critic) | Yes | DONE (3 reviews resolved; open: app URL + video = participant) | Fresh-context critic on the evidence packet; second-model (sonnet) review; resolution ledger |
 | 17 | Presentation and judging simulation ★ | Yes | DONE (judge sim Day-1 5–8/10; open: app URL on slides) | PDF of 12 slides or fewer with team/member on the title slide; script for 8–9 minutes; likely-questions sheet; judge simulation |
 | 18 | Final substantive improvements | Yes | TODO | Improvement register; top fixes applied |
-| 19 | Submission verification ★ | Yes | TODO | Clean-clone pipeline run; tests; links public; checklist |
+| 19 | Submission verification ★ | Yes | DONE except participant items (demo video, portal upload); fresh-clone rerun not completed (host memory) | Clean-clone pipeline run; tests; links public; checklist |
 
 Not applicable (brief §12): causal inference (observational country aggregates; no identification strategy)
 and survival analysis (no time-to-event data). Extended ML benchmarking is reduced to Missions 7–9 "Light".

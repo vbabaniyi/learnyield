@@ -10,7 +10,7 @@ money and learning materials. For each country it shows:
 3. **where to act first and how**: a priority rank with its uncertainty, a matched intervention, and the
    learning, money and materials that action could recover (as clearly labelled scenarios).
 
-> **Live app:** _added after deployment, see [Deployment](#deployment)_ · **Pitch deck:** `presentation/LearnYield_pitch.pdf`
+> **Live app: [learnyield.streamlit.app](https://learnyield.streamlit.app)** · Nigeria spotlight: [learnyield.streamlit.app/nigeria](https://learnyield.streamlit.app/nigeria) · **Pitch deck:** [`presentation/LearnYield_pitch.pdf`](presentation/LearnYield_pitch.pdf)
 
 ## The finding in one picture
 

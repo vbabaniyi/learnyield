@@ -2,8 +2,8 @@
 
 ## Before going live (5 minutes before)
 
-1. Open the deployed app. Click through all six pages once to warm the cache.
-2. Open a second tab at `<app-url>/country?country=Nigeria` as a direct fallback link.
+1. Open the deployed app at https://learnyield.streamlit.app. Click through all six pages once to warm the cache.
+2. Open a second tab at `https://learnyield.streamlit.app/country?country=Nigeria` as a direct fallback link.
 3. Close other tabs and notifications; set browser zoom to 110%.
 4. Offline fallbacks, in order:
    - run `streamlit run app/Home.py` locally (works with no internet, since all data is committed);

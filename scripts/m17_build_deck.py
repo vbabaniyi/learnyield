@@ -21,7 +21,7 @@ from learnyield import analysis as A
 OUT = ROOT / "presentation"
 OUT.mkdir(exist_ok=True)
 FIG = "../reports/figures"
-APP_URL = sys.argv[sys.argv.index("--app-url") + 1] if "--app-url" in sys.argv else "see README: github.com/vbabaniyi/learnyield"
+APP_URL = sys.argv[sys.argv.index("--app-url") + 1] if "--app-url" in sys.argv else "learnyield.streamlit.app"
 REPO = "github.com/vbabaniyi/learnyield"
 
 r5 = json.loads((ROOT / "artifacts/m05_results.json").read_text(encoding="utf-8"))
